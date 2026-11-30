@@ -129,6 +129,33 @@ As perguntas do briefing ([briefing-design.md](briefing-design.md)) viraram func
 
 **Teste de leveza:** a primeira tela responde "como foi a semana?" em 10 segundos, sem rolar.
 
+## O número vivo (versão 9)
+
+O problema por trás de anotar, explicar, prever e alertar é um só: **a relação do diretor com um número**. Diante de qualquer número, ele se pergunta: posso confiar? Por que está assim? O que eu acho disso? E daqui para frente?
+
+Por isso, todo número virou um objeto com um gesto só: **tocar no número**, na frase do cartão, no número grande, numa barra ou no detalhe.
+
+**1. Anotar em um valor ("marca-texto digital")**
+- O balão do número traz as marcas rápidas **✓ ok**, **? perguntar** e **! atenção**, mais uma nota opcional, "Só eu" ou "Mesa".
+- O número ganha um pontinho da cor da marca, e cada nota guarda o valor da época.
+- As marcas aparecem no detalhe do cartão e na busca.
+
+**2. Gráficos que explicam e deixam aprofundar**
+- **Legenda "o que olhar"** em cada gráfico do detalhe, por exemplo "o previsto desta semana é menor que o da anterior".
+- **Ponte** em "Onde está a queda": do total da semana em 2025 ao de 2026, filial por filial.
+- **Explodir:** tocar numa filial abre a filial (as quatro semanas, produção e carteira), com o caminho de volta no topo e "Ver os números" só daquele recorte.
+
+**3. Próximas semanas (previsão)**
+- Uma faixa provável para a semana que falta, o quanto falta para o previsto do mês e onde o mês tende a fechar.
+- **Como calculamos:** ritmo por dia útil aplicado aos dias que faltam, e o acerto recente da faixa.
+- **Sugestões de venda:** linhas com boa MC para empurrar, filiais com carteira curta, dezembro descoberto, marcas para rever preço ou mix.
+- **Sua aposta:** o diretor registra o valor que espera, para comparar com a previsão e com o realizado.
+
+**4. Para verificar (inconsistências)**
+- Conferências automáticas: variação fora do normal, soma que não fecha, dado zerado, diferenças da conferência Mapa × POI, item do ranking sem foto.
+- **Erro de dado** fica com a Controladoria (conferido, corrigir ou explicar), antes da mesa. **Surpresa do negócio** vai à mesa.
+- **Orçamento de alertas:** o diretor vê no máximo três, como um ⚠ discreto no número e no cartão.
+
 ## Limites do protótipo
 
 - Anotações e decisões ficam só no navegador de quem usa. Na versão real, elas são compartilhadas entre os diretores, com o que é privado separado do que é da mesa.
