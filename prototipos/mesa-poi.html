@@ -426,7 +426,7 @@ main{padding-bottom:170px;min-height:100vh}
       <div class="col" id="mine-pauta"></div>
       <div class="col" id="mine-pend"></div>
     </div>
-    <p class="foot">Só você vê esta página. No protótipo ela fica neste aparelho, separada por papel; na versão final, acompanha o seu login em qualquer aparelho.</p>
+    <p class="foot">Este é o seu jogo da semana, em versão digital. Só você vê esta página. No protótipo ela fica neste aparelho, separada por papel; na versão final, acompanha o seu login em qualquer aparelho.</p>
   </section>
 
   <section data-pane="semana">
@@ -951,7 +951,7 @@ function edicaoHTML(){
   const status=c=>c.conf==="fin"?(pecaRecebida("caixa")?"chegou · entregue à parte pelo Financeiro":"aguardando · entregue à parte pelo Financeiro"):c.conf==="rh"?"chegou na sexta":c.conf==="com"?`chegou · ${RANKING_CHECK.linhas} linhas${RANKING_CHECK.semFoto?` · ${RANKING_CHECK.semFoto} sem foto`:" · completo"}`:c.conf?"chegou":"gerado pela mesa";
   const difs=CONFERENCIA.flatMap(([g,l])=>l.filter(([,d])=>d!==0).map(([n,d])=>`${g}: ${n} (${nf(d,2)})`)),nInd=CONFERENCIA.reduce((a,[,l])=>a+l.length,0);
   return`<div class="col ed"><div class="colhead"><h3>Edição da semana · 19 a 25 de outubro</h3><button type="button" class="atabtn" id="publicar">${e.publicada?"Publicar de novo":"Publicar edição"}</button></div>
-    <p class="sub">${e.publicada?`Publicada às ${esc(new Date(e.at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}))}. `:"Ainda não publicada. "}A ordem segue o manual da Controladoria; mude, tire ou inclua peças. Os diretores veem a edição como está aqui. ${e.order?`<button type="button" class="linkbtn" id="ordem-manual">Voltar à ordem do manual</button>`:""}</p>
+    <p class="sub">${e.publicada?`Publicada às ${esc(new Date(e.at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}))}. `:"Ainda não publicada. "}Esta é a base comum dos jogos; o que é exclusivo de cada diretor entra no jogo dele (Minha mesa). A ordem segue o manual dos jogos; mude, tire ou inclua peças. Os diretores veem a edição como está aqui. ${e.order?`<button type="button" class="linkbtn" id="ordem-manual">Voltar à ordem do manual</button>`:""}</p>
     <div class="verif"><b>Para verificar antes da mesa</b>${computeFlags().map(f=>{const st=flagState(f.id);return`<div class="vitem ${f.tipo}"><div><span class="vt">${f.tipo==="negocio"?"Surpresa do negócio · vai à mesa":"Dado"}</span><b>${esc(f.titulo)}</b><span class="meta2">${esc(f.motivo)}</span>${st.status!=="aberto"?`<span class="vst">${esc(FLAG_ST[st.status])}${st.nota?`: ${esc(st.nota)}`:""}</span>`:""}</div>
       ${f.tipo==="dado"?`<div class="pbtns"><button type="button" class="levar" data-flag="${esc(f.id)}" data-st="conferido">Conferido</button><button type="button" class="levar" data-flag="${esc(f.id)}" data-st="corrigir">Corrigir</button><button type="button" class="levar" data-flag="${esc(f.id)}" data-st="explicado">Explicar</button></div>`:""}</div>`}).join("")}
       <p class="meta2">Erros de dado ficam aqui até serem resolvidos; os diretores veem no máximo três pontos, marcados como "em verificação". Surpresas do negócio vão à mesa.</p></div>

@@ -18,6 +18,7 @@ Síntese da apresentação "POI Digital: Conversa inicial com o Design", de 30/1
 | Ranking | Ranking semanal de vendas por marca e linha, enviado pelo Comercial. |
 | LL | Lucro líquido. O POI leva o resumo por marca. |
 | MI / ME | Mercado interno / mercado externo. |
+| Jogo | O conjunto de relatórios montado pela Controladoria para cada diretor, na ordem e com as peças daquele diretor. No protótipo, o jogo de cada um é a **Minha mesa** somada à edição da semana. |
 
 **Termos técnicos**
 
