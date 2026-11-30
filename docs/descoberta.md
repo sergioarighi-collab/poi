@@ -58,3 +58,11 @@ Repensar **sem amarras** como a diretoria consome a informação do POI: antes d
 - **Meu jogo:** uma base vem pronta da Controladoria, e o diretor reordena, fixa ou oculta blocos e anexa material próprio.
 - **Camada de anotações** ligada à semana, ao bloco e à célula, com histórico ("o que anotei sobre a filial 10?").
 - **Assistente de perguntas (IA)** com consulta ao vivo quando houver rede, ou fila de perguntas para responder depois.
+
+## Pendente com a área de negócio (número vivo)
+
+Perguntas que calibram o número vivo. Sergio leva à área de negócio.
+
+- [ ] **O que acontece hoje com a marca feita no papel?** Memória pessoal, pedido de explicação ou registro de opinião? Define se a marca fica com o diretor, vira pendência com dono ou entra no histórico da mesa.
+- [ ] **Que decisão a previsão deve mudar na terça, e quanto ela pode errar antes de perder a confiança?** Define o que prever e a largura aceitável da faixa.
+- [ ] **Quando um número está estranho, quem descobre, em que momento, e quanto custa ele chegar errado à mesa?** Define o limiar dos alertas, o dono de cada um e o tom.
