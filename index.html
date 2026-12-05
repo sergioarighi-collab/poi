@@ -1082,8 +1082,9 @@ async function actSetEdit(id,t){
   if(t==null)delete S.edits[id];else S.edits[id]=t;save();renderAll();
 }
 async function actMark(id){
-  if(live())return guard(()=>writeCard(id,{marks:{[LIVE.me]:!markedByMe(id)}}));
+  if(live()){const on=!markedByMe(id);await guard(()=>writeCard(id,{marks:{[LIVE.me]:on}}));setHint(on?"Marcado para a conversa: todos veem que você quer falar deste cartão, e ele entra na ata.":"Marcação retirada.");return}
   S.marked[id]=!S.marked[id];save();renderAll();
+  setHint(S.marked[id]?"Marcado para a conversa: na reunião ao vivo, todos veem quem marcou, e o cartão entra na ata.":"Marcação retirada.");
 }
 async function actNote(id,t,vis){
   const snap=findCard(id)?.big||"",at=Date.now();
@@ -1177,7 +1178,7 @@ function tileHTML(c,x){
       ${(c.chips||[]).slice(0,2).map(([t,k])=>`<span class="chip ${esc(k)}">${esc(t)}</span>`).join("")}
       <span class="spacer"></span>
       ${ns.length?`<span class="count">${IC.chat}${ns.length}</span>`:""}
-      <button type="button" class="round" data-act="mark" aria-pressed="${mine}" aria-label="${mine?"Desmarcar":"Marcar"}">${IC.mark}</button>
+      <button type="button" class="round" data-act="mark" aria-pressed="${mine}" aria-label="${mine?"Desmarcar: não quero mais falar deste cartão":"Marcar: quero falar deste cartão na reunião"}" title="${mine?"Você marcou este cartão para a conversa. Toque para desmarcar.":"Marcar para a conversa: todos veem quem marcou e o cartão entra na ata."}">${IC.mark}</button>
     </div>
   </article>`;
 }
