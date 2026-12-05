@@ -105,8 +105,8 @@ Com dados **fictícios** e respeitando a regra da leveza:
 | LL resumo | Cartão "Resultado por marca · LL" (MI no gráfico; ME e acumulado no detalhe) |
 | Página 7 (por dia útil) | "Ritmo por dia útil" no detalhe de pedidos e de faturamento |
 | Quadro do faturamento líquido | Detalhe do faturamento |
-| Estrutura do fluxo de caixa | Detalhe do caixa; Informativo na Minha mesa da Presidência |
-| Devolução de transportadora por motivo | Minha mesa do Clóvis |
+| Estrutura do fluxo de caixa | Detalhe do caixa; Informativo no Meu jogo da Presidência |
+| Devolução de transportadora por motivo | Meu jogo do Clóvis |
 | GER4002 | Quadro de conferência no perfil da Controladoria |
 | Ranking por categoria, com MC e checagem | Detalhe do ranking; checagem no perfil da Controladoria |
 | Pessoas por unidade e afastados | Detalhe de Pessoas |

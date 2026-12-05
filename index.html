@@ -380,7 +380,7 @@ main{padding-bottom:170px;min-height:100vh}
   <div class="wrap">
     <span class="brand">POI</span>
     <nav class="nav" aria-label="Seções">
-      <button type="button" data-tab="minha" aria-pressed="false">Minha mesa <span class="n" id="n-minha" hidden></span></button>
+      <button type="button" data-tab="minha" aria-pressed="false">Meu jogo <span class="n" id="n-minha" hidden></span></button>
       <button type="button" data-tab="semana" aria-pressed="true">Semana</button>
       <button type="button" data-tab="insights" aria-pressed="false">Insights <span class="n" id="n-insights" hidden></span></button>
       <button type="button" data-tab="saidas" aria-pressed="false">Saídas da reunião <span class="n" id="n-saidas" hidden></span></button>
@@ -404,7 +404,7 @@ main{padding-bottom:170px;min-height:100vh}
     </div>
   </div>
   <div class="wrap">
-    <div class="presbar" id="presbar" hidden><span>Você está mostrando a sua tela: anotações pessoais e Minha mesa estão ocultas.</span><button type="button" class="act" id="pres-off">Parar de mostrar</button></div>
+    <div class="presbar" id="presbar" hidden><span>Você está mostrando a sua tela: anotações pessoais e o Meu jogo estão ocultos.</span><button type="button" class="act" id="pres-off">Parar de mostrar</button></div>
     <div class="livebar" id="livebar" hidden>
       <span class="livedot"></span><b id="livestate" style="font-weight:500">Ao vivo</b><span id="peers"></span>
       <label class="followlbl" for="follow"><input type="checkbox" id="follow" checked> Seguir quem está mostrando</label>
@@ -424,13 +424,13 @@ main{padding-bottom:170px;min-height:100vh}
 <main class="wrap">
   <section data-pane="minha" hidden>
     <div class="minehead">
-      <div><h2 class="hello">Sua mesa, <span id="mine-name"></span></h2><p class="minesub" id="mine-foco"></p></div>
+      <div><h2 class="hello">Seu jogo, <span id="mine-name"></span></h2><p class="minesub" id="mine-foco"></p></div>
       <div class="stats" id="mine-stats"></div>
     </div>
     <div class="cols two" id="edicao" hidden></div>
     <div class="sechead" data-normal><h2>Sua parte na pauta</h2><p>O que você apresenta e o que só você recebe.</p></div>
     <div class="bento" id="mine-cards" data-normal></div>
-    <div class="sechead gap" data-normal><h2>Fixados por você</h2><p>Abra qualquer cartão e toque em “Fixar na minha mesa”.</p></div>
+    <div class="sechead gap" data-normal><h2>Fixados por você</h2><p>Abra qualquer cartão e toque em “Fixar no meu jogo”.</p></div>
     <div class="bento" id="mine-pins" data-normal></div>
     <div class="cols two gap" id="mine-cols" data-normal>
       <div class="col" id="mine-pauta"></div>
@@ -961,7 +961,7 @@ function edicaoHTML(){
   const status=c=>c.conf==="fin"?(pecaRecebida("caixa")?"chegou · entregue à parte pelo Financeiro":"aguardando · entregue à parte pelo Financeiro"):c.conf==="rh"?"chegou na sexta":c.conf==="com"?`chegou · ${RANKING_CHECK.linhas} linhas${RANKING_CHECK.semFoto?` · ${RANKING_CHECK.semFoto} sem foto`:" · completo"}`:c.conf?"chegou":"gerado pela mesa";
   const difs=CONFERENCIA.flatMap(([g,l])=>l.filter(([,d])=>d!==0).map(([n,d])=>`${g}: ${n} (${nf(d,2)})`)),nInd=CONFERENCIA.reduce((a,[,l])=>a+l.length,0);
   return`<div class="col ed"><div class="colhead"><h3>Edição da semana · 19 a 25 de outubro</h3><button type="button" class="atabtn" id="publicar">${e.publicada?"Publicar de novo":"Publicar edição"}</button></div>
-    <p class="sub">${e.publicada?`Publicada às ${esc(new Date(e.at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}))}. `:"Ainda não publicada. "}Esta é a base comum dos jogos; o que é exclusivo de cada diretor entra no jogo dele (Minha mesa). A ordem segue o manual dos jogos; mude, tire ou inclua peças. Os diretores veem a edição como está aqui. ${e.order?`<button type="button" class="linkbtn" id="ordem-manual">Voltar à ordem do manual</button>`:""}</p>
+    <p class="sub">${e.publicada?`Publicada às ${esc(new Date(e.at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}))}. `:"Ainda não publicada. "}Esta é a base comum dos jogos; o que é exclusivo de cada diretor entra no jogo dele (Meu jogo). A ordem segue o manual dos jogos; mude, tire ou inclua peças. Os diretores veem a edição como está aqui. ${e.order?`<button type="button" class="linkbtn" id="ordem-manual">Voltar à ordem do manual</button>`:""}</p>
     <div class="verif"><b>Para verificar antes da mesa</b>${computeFlags().map(f=>{const st=flagState(f.id);return`<div class="vitem ${f.tipo}"><div><span class="vt">${f.tipo==="negocio"?"Surpresa do negócio · vai à mesa":"Dado"}</span><b>${esc(f.titulo)}</b><span class="meta2">${esc(f.motivo)}</span>${st.status!=="aberto"?`<span class="vst">${esc(FLAG_ST[st.status])}${st.nota?`: ${esc(st.nota)}`:""}</span>`:""}</div>
       ${f.tipo==="dado"?`<div class="pbtns"><button type="button" class="levar" data-flag="${esc(f.id)}" data-st="conferido">Conferido</button><button type="button" class="levar" data-flag="${esc(f.id)}" data-st="corrigir">Corrigir</button><button type="button" class="levar" data-flag="${esc(f.id)}" data-st="explicado">Explicar</button></div>`:""}</div>`}).join("")}
       <p class="meta2">Erros de dado ficam aqui até serem resolvidos; os diretores veem no máximo três pontos, marcados como "em verificação". Surpresas do negócio vão à mesa.</p></div>
@@ -971,7 +971,7 @@ function edicaoHTML(){
       <div class="pbtns">${o?"":`<button type="button" class="round" data-mv="-1" data-pid="${esc(c.id)}" aria-label="Subir">↑</button><button type="button" class="round" data-mv="1" data-pid="${esc(c.id)}" aria-label="Descer">↓</button>`}
       ${c.conf==="fin"&&!pecaRecebida("caixa")?`<button type="button" class="levar" data-recebido="caixa">Marcar como recebido</button>`:""}
       <button type="button" class="levar" data-tg="${esc(c.id)}">${o?"Incluir":"Retirar"}</button></div></li>`}).join("")}</ol></div>
-    <div class="col ed"><div class="colhead"><h3>Mesa desta reunião</h3></div><p class="sub">Filial 20. Quem vai e onde senta; integrantes e lugares podem mudar a cada reunião.</p><div id="mesa"></div></div>`;
+    <div class="col ed"><div class="colhead"><h3>Lugares da reunião</h3></div><p class="sub">Filial 20. Quem vai e onde senta; integrantes e lugares podem mudar a cada reunião.</p><div id="mesa"></div></div>`;
 }
 const findCard=id=>(String(id||"").startsWith("f:")?filialCard(+String(id).slice(2)):null)||baseAll().find(c=>c.id===id)||personalCards().find(c=>c.id===id)||extras().find(x=>x.card?.id===id)?.card;
 
@@ -1178,7 +1178,7 @@ function drawerHTML(c,x){
     ${traceHTML(x?.trace,x?.role)}
     <div class="dactions">
       <button type="button" class="act" data-act="mark" aria-pressed="${mine}">${mine?"Marcado":"Marcar"}</button>
-      ${c.excl?"":`<button type="button" class="act" data-act="pin" aria-pressed="${meu().pins.includes(id)}">${meu().pins.includes(id)?"Fixado na minha mesa":"Fixar na minha mesa"}</button>`}
+      ${c.excl?"":`<button type="button" class="act" data-act="pin" aria-pressed="${meu().pins.includes(id)}">${meu().pins.includes(id)?"Fixado no meu jogo":"Fixar no meu jogo"}</button>`}
       <button type="button" class="act" data-act="why">Por quê?</button>
       <button type="button" class="act" data-act="topend">Virar pendência</button>
       ${live()?`<button type="button" class="act" data-act="foco">Mostrar a todos</button>`:""}
@@ -1277,7 +1277,7 @@ function renderMine(){
   const st=(n,l)=>`<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`;
   document.getElementById("mine-stats").innerHTML=st(parte.length,"cartões na sua parte")+st(minhas.filter(o=>!o.done).length,"pendências suas abertas")+st(m.pauta.filter(p=>!p.done).length,"itens na sua pauta");
   document.getElementById("mine-cards").innerHTML=parte.length?parte.map(c=>tileHTML(c)).join(""):`<div class="emptybox">Você não apresenta blocos nesta semana. Fixe os cartões que quiser acompanhar.</div>`;
-  document.getElementById("mine-pins").innerHTML=pins.length?pins.map(({c,x})=>tileHTML(c,x)).join(""):`<div class="emptybox">Nada fixado ainda. Na aba Semana ou Insights, abra um cartão e toque em “Fixar na minha mesa”.</div>`;
+  document.getElementById("mine-pins").innerHTML=pins.length?pins.map(({c,x})=>tileHTML(c,x)).join(""):`<div class="emptybox">Nada fixado ainda. Na aba Semana ou Insights, abra um cartão e toque em “Fixar no meu jogo”.</div>`;
   document.getElementById("mine-pauta").innerHTML=`<div class="colhead"><h3>Minha pauta para terça</h3><div class="colbtns">
       <button type="button" class="sharebtn" id="sharepauta" aria-pressed="${!!m.shared}">${m.shared?"Compartilhada com a mesa":"Compartilhar com a mesa"}</button>
       <button type="button" class="prep" id="prep">${IC.spark}A IA sugere</button></div></div>
@@ -1710,7 +1710,7 @@ document.querySelector('[data-pane="minha"]').addEventListener("click",e=>{
   if(tg){const off=new Set(edicao().off||[]);off.has(tg.dataset.tg)?off.delete(tg.dataset.tg):off.add(tg.dataset.tg);actEdicao({off:[...off]})}
 });
 document.getElementById("drawer").addEventListener("click",e=>{const v=e.target.closest("[data-vis]");if(!v)return;NOTEVIS=v.dataset.vis;const inp=document.getElementById("note-in"),keep=inp?.value||"";renderDrawer();const n=document.getElementById("note-in");if(n){n.value=keep;n.focus()}});
-document.getElementById("pres-toggle").addEventListener("click",()=>{S.presenting=!S.presenting;save();renderAll();setHint(S.presenting?"Modo apresentação: suas anotações pessoais e a Minha mesa estão ocultas.":"Modo apresentação desligado.")});
+document.getElementById("pres-toggle").addEventListener("click",()=>{S.presenting=!S.presenting;save();renderAll();setHint(S.presenting?"Modo apresentação: suas anotações pessoais e o Meu jogo estão ocultos.":"Modo apresentação desligado.")});
 document.getElementById("pres-off").addEventListener("click",()=>{S.presenting=false;save();renderAll();setHint("Modo apresentação desligado.")});
 document.querySelectorAll("[data-peca]").forEach(b=>b.addEventListener("click",()=>actPeca("caixa",b.dataset.peca==="1")));
 document.querySelector('[data-pane="minha"]').addEventListener("change",e=>{const s=e.target.closest("[data-seat]");if(s)actMesa(s.dataset.seat,s.value)});
@@ -1750,7 +1750,7 @@ document.addEventListener("click",e=>{
   if(!b){if(holder.classList.contains("tile"))openCard(id);return}
   const act=b.dataset.act,text=getEdit(id)??c.sentence;
   if(act==="open")openCard(id);
-  else if(act==="pin"){const m=meu();m.pins=m.pins.includes(id)?m.pins.filter(p=>p!==id):[...m.pins,id];save();renderDrawer();renderMine();setHint(m.pins.includes(id)?"Fixado na sua mesa.":"Removido da sua mesa.")}
+  else if(act==="pin"){const m=meu();m.pins=m.pins.includes(id)?m.pins.filter(p=>p!==id):[...m.pins,id];save();renderDrawer();renderMine();setHint(m.pins.includes(id)?"Fixado no seu jogo.":"Removido do seu jogo.")}
   else if(act==="close")closeCard();
   else if(act==="mark")actMark(id);
   else if(act==="savenote"){const inp=document.getElementById("note-in");const t=inp.value.trim();if(!t)return;inp.value="";inp.blur();actNote(id,t,NOTEVIS);setHint(NOTEVIS==="eu"?"Anotação pessoal salva: só você vê.":live()?"Anotação enviada para a mesa.":"Anotação da mesa salva.")}

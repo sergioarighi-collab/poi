@@ -18,7 +18,7 @@ Síntese da apresentação "POI Digital: Conversa inicial com o Design", de 30/1
 | Ranking | Ranking semanal de vendas por marca e linha, enviado pelo Comercial. |
 | LL | Lucro líquido. O POI leva o resumo por marca. |
 | MI / ME | Mercado interno / mercado externo. |
-| Jogo | O conjunto de relatórios montado pela Controladoria para cada diretor, na ordem e com as peças daquele diretor. No protótipo, o jogo de cada um é a **Minha mesa** somada à edição da semana. |
+| Jogo | O conjunto de relatórios montado pela Controladoria para cada diretor, na ordem e com as peças daquele diretor. No protótipo, o jogo de cada um é o **Meu jogo** somado à edição da semana. |
 
 **Termos técnicos**
 
@@ -88,8 +88,8 @@ Cada peça tem o seu dono, o seu prazo e o seu formato. Tudo converge na terça.
 | Entrada de pedidos | Quanto entrou de pedido, por filial e por marca, contra o previsto? | Sim (por filial) |
 | Carteira | Quanto temos para faturar nos próximos meses? | Sim |
 | Produção | Quantos pares produzimos, por filial e por dia útil? | Sim |
-| Matéria-prima | Quanto compramos, consumimos e temos em estoque? | Sim (Minha mesa do João) |
-| Estoque e devoluções | Quanto produto pronto está disponível ou empenhado, e quanto voltou? | Parcial (devoluções, na Minha mesa do Clóvis) |
+| Matéria-prima | Quanto compramos, consumimos e temos em estoque? | Sim (Meu jogo do João) |
+| Estoque e devoluções | Quanto produto pronto está disponível ou empenhado, e quanto voltou? | Parcial (devoluções, no Meu jogo do Clóvis) |
 | Pessoas | Quantos funcionários diretos e indiretos temos, e quantos afastados? | Sim |
 | Caixa | Como o realizado se compara ao previsto? | Sim (resumo para todos; Informativo só da Presidência) |
 | Produto e resultado | O que mais vende, com que margem, e qual o lucro por marca? | Sim (ranking com MC e cartão de LL por marca) |
@@ -151,7 +151,7 @@ Legenda: ✅ respondida no protótipo · 🟡 parcialmente · ⬜ ainda não. Si
 | 4 | **O mesmo assunto por dois caminhos:** como evitar que a mesa discuta duas versões do mesmo número? | 🟡 | O fluxo da mesa é um só, com o selo "batido com o Clóvis". Falta marcar explicitamente a versão oficial. |
 | 5 | **Volume e margem no ranking:** como mostrar o que vende muito e o que vende bem? | ✅ | O cartão de ranking cruza pares e margem e destaca margem negativa. |
 | 6 | **Mostrar que está conferido:** como transmitir confiança sem mostrar a conferência? | ✅ | Selo "Conferido com a base" em cada cartão; o detalhe diz de onde vem e como foi conferido. |
-| 7 | **Mover e trocar as peças:** como a Controladoria muda a ordem e inclui ou retira peças sem depender de TI? | ✅ | Perfil da Controladoria: a Minha mesa dela é a bancada da edição (ordem, incluir e retirar, status de cada peça, publicar). Os diretores veem só o resultado. |
+| 7 | **Mover e trocar as peças:** como a Controladoria muda a ordem e inclui ou retira peças sem depender de TI? | ✅ | Perfil da Controladoria: o Meu jogo dela é a bancada da edição (ordem, incluir e retirar, status de cada peça, publicar). Os diretores veem só o resultado. |
 
 **O uso**
 
@@ -169,9 +169,9 @@ Legenda: ✅ respondida no protótipo · 🟡 parcialmente · ⬜ ainda não. Si
 |---|---|---|---|
 | 13 | **Acompanhar quem está falando:** seguir deve ser opcional ou automático? | ✅ | "Mostrar a todos" leva a mesa ao cartão; seguir é opcional. |
 | 14 | **Mostrar a todos o que estou vendo:** com e sem TV, quem assume a tela? | ✅ | Sem TV, cada tablet segue quem mostra. Com TV, o modo TV mostra um cartão por vez em letra grande; ao vivo, a TV acompanha quem tocou por último em "Mostrar a todos" (é assim que a vez passa). |
-| 15 | **O que não vai para a tela:** como separar o que vai para a mesa do que é só de quem mostra? | ✅ | Modo apresentação: ao mostrar, as anotações pessoais e a Minha mesa ficam ocultas. |
+| 15 | **O que não vai para a tela:** como separar o que vai para a mesa do que é só de quem mostra? | ✅ | Modo apresentação: ao mostrar, as anotações pessoais e o Meu jogo ficam ocultos. |
 | 16 | **Sem internet:** o que precisa estar com o diretor antes da reunião? | 🟡 | A edição da semana fica no aparelho, e as perguntas entram numa fila. Falta definir o pacote offline da versão real. |
-| 17 | **Quem vai e onde senta:** como a Controladoria monta a mesa de cada reunião? | ✅ | "Mesa desta reunião", no perfil da Controladoria: seis lugares e a cabeceira, editáveis, com quem está conectado em destaque. |
+| 17 | **Quem vai e onde senta:** como a Controladoria monta a mesa de cada reunião? | ✅ | "Lugares da reunião", no perfil da Controladoria: seis lugares e a cabeceira, editáveis, com quem está conectado em destaque. |
 
 ## Pontos em aberto
 
