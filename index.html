@@ -258,6 +258,7 @@ main{padding-bottom:170px;min-height:100vh}
 .snap{font-size:.74rem;color:var(--muted)}
 .vis{display:flex;gap:4px;background:var(--track);border-radius:999px;padding:3px;align-self:flex-start}
 .vis button{border:0;background:none;border-radius:999px;padding:5px 12px;font-size:.8rem;color:var(--muted);display:inline-flex;gap:5px;align-items:center}
+.vishint{margin:-4px 0 0}
 .vis button[aria-pressed="true"]{background:var(--solid);color:var(--ink);box-shadow:var(--shadow)}
 .presbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;background:var(--yellow);color:var(--on-yellow);border-radius:999px;padding:6px 6px 6px 16px;margin-top:12px;font-size:.84rem}
 .presbar .act{background:rgba(0,0,0,.08)}
@@ -1187,6 +1188,7 @@ function drawerHTML(c,x){
     ${ns.length?ns.map(n=>`<div class="note${n.priv?" priv":""}"><span class="who">${n.priv?IC.lock:""}${esc(n.priv?"Só você":who(n.by))}</span><span class="nt">${esc(n.t)}${n.snap?`<span class="snap">Anotado quando o número era ${esc(n.snap)}${c.big&&c.big!==n.snap?` · hoje: ${esc(c.big)}`:""}</span>`:""}</span>${(n.priv||canDel(n))?`<button type="button" class="x" data-act="delnote" data-n="${esc(n.id)}" aria-label="Apagar">×</button>`:""}</div>`).join(""):`<p class="meta2">${presenting()?"Suas anotações pessoais estão ocultas enquanto você mostra a tela.":"Nenhuma anotação ainda."}</p>`}
     ${(()=>{const vn=vnotesCard(c.id);return vn.length?`<div class="vnlist">${vn.map(n=>`<div class="note${n.priv?" priv":""}"><span class="who mk-${esc(n.mark||"n")}">${esc(MARKS[n.mark||"n"][0])}</span><span class="nt">${n.t?esc(n.t):esc(MARKS[n.mark||"n"][1])}<span class="snap">${esc(n.priv?"Só você":who(n.by))} · em ${esc(n.label)}: ${esc(n.snap||"")}</span></span></div>`).join("")}</div>`:""})()}
     <div class="vis" role="group" aria-label="Quem vê a anotação"><button type="button" data-vis="eu" aria-pressed="${NOTEVIS==="eu"}">${IC.lock}Só eu</button><button type="button" data-vis="mesa" aria-pressed="${NOTEVIS==="mesa"}">${IC.users}Mesa</button></div>
+    <p class="meta2 vishint">${NOTEVIS==="eu"?"Só você vê. Fica oculta quando você mostra a tela.":live()?"Todos os diretores veem agora, com o seu nome. Entra na ata.":"Para todos os diretores. No protótipo, fora da reunião ao vivo, fica só neste aparelho."}</p>
     <div class="add"><input type="text" id="note-in" placeholder="${NOTEVIS==="eu"?"Anotação pessoal: só você vê":"Anotação para a mesa: todos veem"}"><button type="button" data-act="savenote" aria-label="Enviar">+</button></div>
   </div>`;
 }
@@ -1393,6 +1395,7 @@ function renderNV(){
     <div class="marks" role="group" aria-label="Marca rápida">${["ok","q","at"].map(k=>`<button type="button" data-mk="${k}" class="mk-${k}"><b>${MARKS[k][0]}</b>${MARKS[k][1]}</button>`).join("")}</div>
     <div class="add"><input type="text" id="nv-in" placeholder="Nota sobre este número (opcional)"><button type="button" data-mk="n" aria-label="Salvar nota">+</button></div>
     <div class="vis" role="group" aria-label="Quem vê"><button type="button" data-nvvis="eu" aria-pressed="${NVVIS==="eu"}">${IC.lock}Só eu</button><button type="button" data-nvvis="mesa" aria-pressed="${NVVIS==="mesa"}">${IC.users}Mesa</button></div>
+    <p class="meta2 vishint">${NVVIS==="eu"?"Só você vê. Fica oculta quando você mostra a tela.":live()?"Todos os diretores veem agora, com o seu nome.":"Para todos os diretores. No protótipo, fora da reunião ao vivo, fica só neste aparelho."}</p>
     ${ns.length?`<div class="nvnotes">${ns.map(n=>`<div class="note${n.priv?" priv":""}"><span class="who mk-${esc(n.mark||"n")}">${esc(MARKS[n.mark||"n"][0])}</span><span class="nt">${n.t?esc(n.t):esc(MARKS[n.mark||"n"][1])}<span class="snap">${esc(n.priv?"Só você":who(n.by))}${n.snap&&n.snap!==NVP.valor?` · valor na época: ${esc(n.snap)}`:""}</span></span>${canDel(n)?`<button type="button" class="x" data-nvdel="${esc(n.id)}" aria-label="Apagar">×</button>`:""}</div>`).join("")}</div>`:""}
     ${c?`<button type="button" class="linkbtn" data-nvopen="${esc(cid)}">Entender este número →</button>`:""}`;
   el.hidden=false;
