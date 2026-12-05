@@ -158,6 +158,17 @@ Por isso, todo número virou um objeto com um gesto só: **tocar no número**, n
 - **Erro de dado** fica com a Controladoria (conferido, corrigir ou explicar), antes da mesa. **Surpresa do negócio** vai à mesa.
 - **Orçamento de alertas:** o diretor vê no máximo três, como um ⚠ discreto no número e no cartão.
 
+## Semanas passadas (versão 10)
+
+Ao lado do título da semana, setas ‹ › e a fileira de semanas do mês (01–04, 05–11, 12–18, 19–25) deixam voltar e avançar.
+
+- **Em pauta × Arquivo:** a semana da reunião leva a etiqueta "Em pauta". Uma semana passada leva "Arquivo" e uma faixa diz que ela aparece como foi para a mesa, com o botão "Voltar para a semana em pauta".
+- **O resumo acompanha:** as barras do mês passam a contar "até o dia 18" (ou 11, ou 4), e os números do topo são os daquela semana.
+- **Para a frente, só até a semana em pauta:** a próxima aparece apagada, com "26–31 · segunda": ela só existe quando a Controladoria publicar.
+- **Anotações por semana:** marcas e notas feitas num número do arquivo ficam presas àquela semana e não se misturam com as da semana em pauta.
+- **O que não muda:** Insights, Saídas da reunião e o Meu jogo seguem na semana em pauta. O arquivo serve para olhar e comparar, não para refazer a reunião.
+- **Limite do protótipo:** só pedidos, produção e faturamento guardam as quatro semanas de outubro, e um cartão avisa isso. Na versão real, cada edição fica guardada inteira, com as anotações e as decisões daquela terça.
+
 ## Limites do protótipo
 
 - Anotações e decisões ficam só no navegador de quem usa. Na versão real, elas são compartilhadas entre os diretores, com o que é privado separado do que é da mesa.

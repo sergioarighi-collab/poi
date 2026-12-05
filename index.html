@@ -89,6 +89,20 @@ svg{width:1em;height:1em;flex:none}
 .hero{padding-block:26px 22px}
 .hero h1{font-weight:400;font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.1;margin:0 0 4px;letter-spacing:-.01em}
 .pubstamp{margin:0 0 18px;font-size:.8rem;color:var(--muted)}
+.weeknav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+.weeknav h1{margin:0}
+.wkbtn{width:40px;height:40px;background:var(--surface);box-shadow:var(--shadow)}
+.wkbtn:disabled{opacity:.35;box-shadow:none;cursor:default}
+.wktag{font-size:.78rem;padding:4px 10px;border-radius:999px;background:var(--yellow);color:var(--on-yellow)}
+.wktag.arq{background:var(--track);color:var(--ink)}
+.wkdots{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+@media (max-width:560px){.wkdots{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.wkdots::-webkit-scrollbar{display:none}.wkdots button{flex:none}}
+.wkdots button{border:0;border-radius:999px;padding:5px 11px;font-size:.78rem;background:var(--track);color:var(--muted);min-height:30px}
+.wkdots button[aria-pressed="true"]{background:var(--dark);color:var(--on-dark)}
+.wkdots button:disabled{opacity:.55;cursor:default}
+.arqbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;background:var(--surface);box-shadow:var(--shadow);border-radius:20px;padding:8px 8px 8px 16px;margin:-6px 0 18px;font-size:.86rem}
+.arqbar .act{background:var(--yellow);color:var(--on-yellow)}
+@media (max-width:560px){.weeknav h1{font-size:1.45rem;flex:1 1 0;min-width:0}.weeknav{gap:8px}.wkbtn{width:36px;height:36px}}
 .herorow{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between}
 .meters{display:flex;flex-direction:column;gap:10px;flex:1 1 420px;min-width:0;max-width:640px}
 .meter .mlabel{font-size:.8rem;color:var(--muted);margin-bottom:5px;display:flex;justify-content:space-between;gap:10px}
@@ -413,8 +427,15 @@ main{padding-bottom:170px;min-height:100vh}
 </header>
 
 <section class="hero wrap" id="hero" aria-label="Resumo">
-  <h1>Semana de 19 a 25 de outubro</h1>
+  <div class="weeknav">
+    <button type="button" class="round wkbtn" id="wk-prev" aria-label="Semana anterior"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h1 id="wk-title">Semana de 19 a 25 de outubro</h1>
+    <button type="button" class="round wkbtn" id="wk-next" aria-label="Próxima semana"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span class="wktag" id="wk-tag">Em pauta</span>
+  </div>
+  <div class="wkdots" id="wk-dots" role="group" aria-label="Semanas de outubro"></div>
   <p class="pubstamp" id="pubstamp"></p>
+  <div class="arqbar" id="arqbar" hidden><span id="arq-txt"></span><button type="button" class="act" id="arq-back">Voltar para a semana em pauta</button></div>
   <div class="herorow">
     <div class="meters" id="meters"></div>
     <div class="stats" id="stats"></div>
@@ -613,37 +634,40 @@ const toneP=p=>p>=98?"ok":p>=85?"warn":"bad";
 const toneD=d=>d>=0?"ok":d>=-10?"warn":"bad";
 const W=3; // semana em pauta: 19–25
 const tot=(B,w,k)=>sum(B[w][k]);
-const mtd=(B,k)=>sum([0,1,2,3].map(w=>tot(B,w,k)));
+const mtd=(B,k,ate=W)=>sum([0,1,2,3].filter(w=>w<=ate).map(w=>tot(B,w,k)));
+const SEMLONG=["1 a 4","5 a 11","12 a 18","19 a 25"],SEMFIM=[4,11,18,25];
+let VIEW=W; // semana que a pessoa está olhando (arquivo quando VIEW<W)
+const arquivo=()=>VIEW<W;
 
 /* ---------- frases da semana (geradas na publicação da edição) ---------- */
-function baseCards(){
-  const pR=tot(PED,W,1),pP=tot(PED,W,0),pA=tot(PED,W,2);
-  const rR=tot(PROD,W,1),rP=tot(PROD,W,0),rA=tot(PROD,W,2);
+function baseCards(WK=W){
+  const pR=tot(PED,WK,1),pP=tot(PED,WK,0),pA=tot(PED,WK,2);
+  const rR=tot(PROD,WK,1),rP=tot(PROD,WK,0),rA=tot(PROD,WK,2);
   const cQ=sum(CART.qAtual),cQa=sum(CART.qAnt),cV=sum(CART.vAtual),cVa=sum(CART.vAnt);
-  const quedas=FIL.map((f,i)=>({l:f[1],i,d:dlt(PED[W][1][i],PED[W][2][i])})).sort((a,b)=>a.d-b.d);
+  const quedas=FIL.map((f,i)=>({l:f[1],i,d:dlt(PED[WK][1][i],PED[WK][2][i])})).sort((a,b)=>a.d-b.d);
   const fl10=[2,3].map(w=>pct(PED[w][1][4],PED[w][0][4]));
-  const mR=mtd(PED,1),mP=mtd(PED,0),mA=mtd(PED,2),mpR=mtd(PROD,1),mpP=mtd(PROD,0);
+  const mR=mtd(PED,1,WK),mP=mtd(PED,0,WK),mA=mtd(PED,2,WK),mpR=mtd(PROD,1,WK),mpP=mtd(PROD,0,WK);
   return [
    {id:"pedidos",kicker:"Entrada de pedidos · lê Maribel",tone:toneP(pct(pR,pP)),
-    sentence:`Entraram R$ ${mi(pR)} mi em pedidos: ${pct(pR,pP)}% do previsto, mas ${Math.abs(dlt(pR,pA))}% abaixo da mesma semana de 2025.`,
+    sentence:`Entraram R$ ${mi(pR)} mi em pedidos: ${pct(pR,pP)}% do previsto${dlt(pR,pA)<0?`, mas ${Math.abs(dlt(pR,pA))}% abaixo`:` e ${dlt(pR,pA)}% acima`} da mesma semana de 2025.`,
     big:"R$ "+mi(pR)+" mi",bigU:"na semana",
     chips:[[`${pct(pR,pP)}% do previsto`,toneP(pct(pR,pP))],[`${sg(dlt(pR,pA))} vs 2025`,toneD(dlt(pR,pA))]],
-    ev:{cap:["Semanas de outubro, R$ mi","traço = 2025"],rows:SEM.map((s,w)=>({l:s,v:tot(PED,w,1)/1e6,ref:tot(PED,w,2)/1e6,t:toneP(pct(tot(PED,w,1),tot(PED,w,0))),txt:mi(tot(PED,w,1)),hl:w===W}))},
-    explain:`O previsto desta semana é ${Math.abs(dlt(pP,tot(PED,2,0)))}% ${pP<tot(PED,2,0)?"menor":"maior"} que o da anterior: por isso o "% do previsto" ${pP<tot(PED,2,0)?"parece melhor do que é":"parece pior do que é"}. Compare em reais com a semana anterior.`},
+    ev:{cap:["Semanas de outubro, R$ mi","traço = 2025"],rows:SEM.map((s,w)=>({l:s,v:tot(PED,w,1)/1e6,ref:tot(PED,w,2)/1e6,t:toneP(pct(tot(PED,w,1),tot(PED,w,0))),txt:mi(tot(PED,w,1)),hl:w===WK}))},
+    explain:WK>0?`O previsto desta semana é ${Math.abs(dlt(pP,tot(PED,WK-1,0)))}% ${pP<tot(PED,WK-1,0)?"menor":"maior"} que o da anterior: por isso o "% do previsto" ${pP<tot(PED,WK-1,0)?"parece melhor do que é":"parece pior do que é"}. Compare em reais com a semana anterior.`:"Primeira semana do mês: só 2 dias úteis. Compare com a mesma semana de 2025, não com a semana seguinte."},
    {id:"queda",kicker:"Onde está a queda",tone:"bad",
-    sentence:`${quedas[0].l} (${sg(quedas[0].d)}) e ${quedas[1].l} (${sg(quedas[1].d)}) explicam a maior parte da queda de pedidos contra 2025.`,
+    sentence:`${quedas[0].l} (${sg(quedas[0].d)}) e ${quedas[1].l} (${sg(quedas[1].d)}) ${tot(PED,WK,1)<tot(PED,WK,2)?"explicam a maior parte da queda de pedidos contra 2025.":"foram as filiais que mais caíram contra 2025, mesmo com o total acima."}`,
     big:sg(quedas[0].d),bigU:quedas[0].l+" vs 2025",
     chips:[[`${quedas.filter(q=>q.d<-10).length} de ${FIL.length} filiais com queda acima de 10%`,"bad"]],
     ev:{cap:["Pedidos na semana vs 2025",""],diverge:true,rows:quedas.slice(0,6).map(q=>({l:q.l,fi:q.i,v:q.d,t:toneD(q.d),txt:sg(q.d)}))},
     explain:"A ponte vai do total da semana em 2025 ao de agora: cada barra é quanto uma filial somou ou tirou. Toque numa filial para abrir.",
-    evx:(()=>{const a25=tot(PED,W,2),r26=tot(PED,W,1);const ds=FIL.map((f,i)=>({l:f[1],fi:i,d:PED[W][1][i]-PED[W][2][i]})).sort((x,y)=>x.d-y.d);const top=ds.slice(0,5),rest=ds.slice(5).reduce((t,x)=>t+x.d,0);
+    evx:(()=>{const a25=tot(PED,WK,2),r26=tot(PED,WK,1);const ds=FIL.map((f,i)=>({l:f[1],fi:i,d:PED[WK][1][i]-PED[WK][2][i]})).sort((x,y)=>x.d-y.d);const top=ds.slice(0,5),rest=ds.slice(5).reduce((t,x)=>t+x.d,0);
       let acc=a25;const rows=[{l:"Em 2025",a:0,b:a25,t:"info",txt:mi(a25)}];
       for(const x of top){rows.push({l:x.l,fi:x.fi,a:acc,b:acc+x.d,t:x.d<0?"bad":"ok",txt:(x.d<0?"−":"+")+mi(Math.abs(x.d))});acc+=x.d}
       rows.push({l:"Demais filiais",a:acc,b:acc+rest,t:rest<0?"bad":"ok",txt:(rest<0?"−":"+")+mi(Math.abs(rest))});acc+=rest;
       rows.push({l:"Em 2026",a:0,b:r26,t:"warn",txt:mi(r26),hl:true});
       return{cap:["Da semana em 2025 à de 2026, R$ mi",""],bridge:true,rows}})()},
    {id:"producao",kicker:"Produção · lê João",tone:toneP(pct(rR,rP)),
-    sentence:`A fábrica rodou no plano: ${nf(rR/1e6,2)} mi pares, ${pct(rR,rP)}% do previsto e ${sg(dlt(rR,rA))} sobre 2025.`,
+    sentence:`${pct(rR,rP)>=95?"A fábrica rodou no plano":"A fábrica ficou abaixo do plano"}: ${nf(rR/1e6,2)} mi pares, ${pct(rR,rP)}% do previsto e ${sg(dlt(rR,rA))} sobre 2025.`,
     big:nf(rR/1e6,2)+" mi",bigU:"pares na semana",
     chips:[[`${pct(rR,rP)}% do previsto`,toneP(pct(rR,rP))],[`${sg(dlt(rR,rA))} vs 2025`,toneD(dlt(rR,rA))]],
     ev:{cap:["Semanas de outubro, mi pares","traço = 2025"],rows:SEM.map((s,w)=>({l:s+(w===0?" (2 dias)":""),v:tot(PROD,w,1)/1e6,ref:tot(PROD,w,2)/1e6,t:toneP(pct(tot(PROD,w,1),tot(PROD,w,0))),txt:nf(tot(PROD,w,1)/1e6,2),hl:w===0}))},
@@ -654,12 +678,12 @@ function baseCards(){
     chips:[[`${sg(dlt(cQ,cQa))} em pares`,toneD(dlt(cQ,cQa))],[`${sg(dlt(cV,cVa))} em valor (R$ ${nf(cV/1e6,0)} mi)`,toneD(dlt(cV,cVa))]],
     ev:{cap:["Maiores variações por filial","vs out/2025"],diverge:true,rows:FIL.map((f,i)=>({l:f[1],fi:i,v:dlt(CART.qAtual[i],CART.qAnt[i])})).sort((a,b)=>a.v-b.v).slice(0,5).map(r=>({...r,t:toneD(r.v),txt:sg(r.v)}))},
     explain:"Barras para a esquerda: filiais com menos pares em carteira que há um ano. Toque numa filial para abrir."},
-   (()=>{const fT=FAT.mi.real[W]+FAT.me.real[W],fP=FAT.mi.prev[W]+FAT.me.prev[W];const dMI=dlt(FAT.mi.real[W],FAT.mi.a25[W]),dME=dlt(FAT.me.real[W],FAT.me.a25[W]);
+   (()=>{const fT=FAT.mi.real[WK]+FAT.me.real[WK],fP=FAT.mi.prev[WK]+FAT.me.prev[WK];const dMI=dlt(FAT.mi.real[WK],FAT.mi.a25[WK]),dME=dlt(FAT.me.real[WK],FAT.me.a25[WK]);
      return{id:"faturamento",kicker:"Faturamento · lê João",corte:"op",conf:"base",tone:toneP(pct(fT,fP)),
-     sentence:`Faturamos R$ ${mi(fT)} mi na semana, ${pct(fT,fP)}% do previsto: o mercado interno fez ${pct(FAT.mi.real[W],FAT.mi.prev[W])}% do previsto e o externo ${pct(FAT.me.real[W],FAT.me.prev[W])}%.`,
+     sentence:`Faturamos R$ ${mi(fT)} mi na semana, ${pct(fT,fP)}% do previsto: o mercado interno fez ${pct(FAT.mi.real[WK],FAT.mi.prev[WK])}% do previsto e o externo ${pct(FAT.me.real[WK],FAT.me.prev[WK])}%.`,
      big:"R$ "+mi(fT)+" mi",bigU:"faturados na semana (MI + ME)",
      chips:[[`MI ${sg(dMI)} vs 2025`,toneD(dMI)],[`ME ${sg(dME)} vs 2025`,toneD(dME)]],
-     ev:{cap:["Semanas, R$ mi (MI + ME)","traço = previsto"],rows:SEM.map((s,w)=>{const r=FAT.mi.real[w]+FAT.me.real[w],pv=FAT.mi.prev[w]+FAT.me.prev[w];return{l:s,v:r/1e6,ref:pv/1e6,t:toneP(pct(r,pv)),txt:mi(r)}})}}})(),
+     ev:{cap:["Semanas, R$ mi (MI + ME)","traço = previsto"],rows:SEM.map((s,w)=>{const r=FAT.mi.real[w]+FAT.me.real[w],pv=FAT.mi.prev[w]+FAT.me.prev[w];return{l:s,v:r/1e6,ref:pv/1e6,t:toneP(pct(r,pv)),txt:mi(r),hl:w===WK}})}}})(),
    (()=>{const D=sum(PESSOAS.dir),I=sum(PESSOAS.ind),A=sum(PESSOAS.afast),V=sum(PESSOAS.varSem);
      return{id:"pessoas",kicker:"Pessoas",corte:"rh",conf:"rh",tone:V<0?"warn":"ok",
      sentence:`O quadro tem ${nf(D+I)} funcionários (${nf(D)} diretos e ${nf(I)} indiretos), ${V>=0?"+":"−"}${Math.abs(V)} na semana. ${nf(A)} estão afastados, a maioria por ${PESSOAS.motivos[0][0].toLowerCase()}.`,
@@ -677,11 +701,11 @@ function baseCards(){
      big:nf(LL.totMI,1)+"%",bigU:"LL no mercado interno",chips:[[`ME ${nf(LL.totME,1)}%`,"ok"],[neg.length?`${neg.length} negativas no MI`:"MI todo positivo",neg.length?"bad":"ok"]],
      explain:"Barras à esquerda do eixo: marcas com lucro líquido negativo no mercado interno. O ME e o acumulado ficam abaixo.",
      ev:{cap:["LL % por marca, MI",""],diverge:true,rows:[...LL.mi].sort((a,b)=>a[1]-b[1]).map(([l,v])=>({l,v,t:v<0?"bad":v<2?"warn":"ok",txt:sg(Math.round(v*10)/10).replace(".",",")}))}}})(),
-   {id:"mes",kicker:"Mês até o dia 25",tone:toneP(pct(mR,mP)),
-    sentence:`No mês, os pedidos estão em ${pct(mR,mP)}% do previsto e ${Math.abs(dlt(mR,mA))}% abaixo de 2025. A produção está em ${pct(mpR,mpP)}%.`,
+   {id:"mes",kicker:`Mês até o dia ${SEMFIM[WK]}`,tone:toneP(pct(mR,mP)),
+    sentence:`No mês, os pedidos estão em ${pct(mR,mP)}% do previsto e ${Math.abs(dlt(mR,mA))}% ${dlt(mR,mA)<0?"abaixo":"acima"} de 2025. A produção está em ${pct(mpR,mpP)}%.`,
     big:"R$ "+nf(mR/1e6,0)+" mi",bigU:"em pedidos no mês",
-    chips:[["Só o que já aconteceu: o previsto da semana 26–31 fica de fora","info"]],
-    ev:{cap:["Acumulado até 25/10, % do previsto","traço = 100%"],rows:[
+    chips:[[`Só o que já aconteceu: o previsto depois do dia ${SEMFIM[WK]} fica de fora`,"info"]],
+    ev:{cap:[`Acumulado até ${SEMFIM[WK]}/10, % do previsto`,"traço = 100%"],rows:[
       {l:"Pedidos",v:pct(mR,mP),ref:100,t:toneP(pct(mR,mP)),txt:pct(mR,mP)+"%"},
       {l:"Produção",v:pct(mpR,mpP),ref:100,t:toneP(pct(mpR,mpP)),txt:pct(mpR,mpP)+"%"}]}}
   ];
@@ -937,14 +961,14 @@ function apostaHTML(){const v=S.apostas?.[S.user];return`<div class="dblock"><h4
 
 /* ---------- explodir: uma filial ---------- */
 function filialCard(i){
-  const n=FIL[i][1],r=PED[W][1][i],pv=PED[W][0][i],a=PED[W][2][i];
+  const n=FIL[i][1],r=PED[VIEW][1][i],pv=PED[VIEW][0][i],a=PED[VIEW][2][i];
   return{id:"f:"+i,fil:i,parent:DRILL_FROM||"queda",crumb:[(findCard(DRILL_FROM||"queda")||{kicker:"Semana"}).kicker.split(" · ")[0],n],kicker:`${n} · ${FIL[i][0]}`,tone:toneP(pct(r,pv)),
     sentence:`${n} recebeu R$ ${mi(r)} mi em pedidos na semana: ${pct(r,pv)}% do previsto e ${sg(dlt(r,a))} contra 2025. A carteira está ${sg(dlt(CART.qAtual[i],CART.qAnt[i]))} contra um ano atrás.`,
     big:"R$ "+mi(r)+" mi",bigU:"pedidos na semana",chips:[[`${pct(r,pv)}% do previsto`,toneP(pct(r,pv))],[`${sg(dlt(r,a))} vs 2025`,toneD(dlt(r,a))]],
     explain:"As quatro semanas da filial, contra o mesmo período de 2025 (traço).",
-    ev:{cap:[`${n}: pedidos por semana, R$ mi`,"traço = 2025"],rows:SEM.map((s,w)=>({l:s,v:PED[w][1][i]/1e6,ref:PED[w][2][i]/1e6,t:toneP(pct(PED[w][1][i],PED[w][0][i])),txt:mi(PED[w][1][i]),hl:w===W}))},
+    ev:{cap:[`${n}: pedidos por semana, R$ mi`,"traço = 2025"],rows:SEM.map((s,w)=>({l:s,v:PED[w][1][i]/1e6,ref:PED[w][2][i]/1e6,t:toneP(pct(PED[w][1][i],PED[w][0][i])),txt:mi(PED[w][1][i]),hl:w===VIEW}))},
     numeros:[{t:"Ver os números",rows:[...SEM.map((s,w)=>[`Pedidos ${s}`,`prev. ${mi(PED[w][0][i])} · real ${mi(PED[w][1][i])} · 2025 ${mi(PED[w][2][i])}`]),
-      [`Produção ${SEM[W]}`,`${nf(PROD[W][1][i]/1e3,0)} mil pares · ${pct(PROD[W][1][i],PROD[W][0][i])}% do previsto`],["Carteira atual",`${nf(CART.qAtual[i]/1e3,0)} mil pares · ${sg(dlt(CART.qAtual[i],CART.qAnt[i]))}`]]}]};
+      [`Produção ${SEM[VIEW]}`,`${nf(PROD[VIEW][1][i]/1e3,0)} mil pares · ${pct(PROD[VIEW][1][i],PROD[VIEW][0][i])}% do previsto`],["Carteira atual",`${nf(CART.qAtual[i]/1e3,0)} mil pares · ${sg(dlt(CART.qAtual[i],CART.qAnt[i]))}`]]}]};
 }
 let DRILL_FROM=null;
 const baseRaw=()=>[...BASE.filter(c=>c.id!=="mes"),caixaCard(),proximasCard(),acompCard()];
@@ -973,7 +997,7 @@ function edicaoHTML(){
       <button type="button" class="levar" data-tg="${esc(c.id)}">${o?"Incluir":"Retirar"}</button></div></li>`}).join("")}</ol></div>
     <div class="col ed"><div class="colhead"><h3>Lugares da reunião</h3></div><p class="sub">Filial 20. Quem vai e onde senta; integrantes e lugares podem mudar a cada reunião.</p><div id="mesa"></div></div>`;
 }
-const findCard=id=>(String(id||"").startsWith("f:")?filialCard(+String(id).slice(2)):null)||baseAll().find(c=>c.id===id)||personalCards().find(c=>c.id===id)||extras().find(x=>x.card?.id===id)?.card;
+const findCard=id=>(String(id||"").startsWith("f:")?filialCard(+String(id).slice(2)):null)||(/^w\d:/.test(String(id||""))?archiveCards(+String(id)[1]).find(c=>c.id===id):null)||baseAll().find(c=>c.id===id)||personalCards().find(c=>c.id===id)||extras().find(x=>x.card?.id===id)?.card;
 
 /* ---------- Minha mesa: o que cada papel apresenta e recebe ---------- */
 const PAPEIS={
@@ -1139,7 +1163,7 @@ const askedOf=x=>!x||x.kind==="insight"?"":x.kind==="descoberta"?`${who(x.by)} p
 function tileHTML(c,x){
   const id=c.id,mk=markers(id),mine=markedByMe(id),ed=getEdit(id),ns=notesOf(id);
   const foco=live()&&LIVE.foco?.card===id;
-  return `<article class="tile${c.id==="queda"||c.dark?" dark":""}${c.id==="pedidos"||c.id==="acomp"?" wide":""}${c.pend?" pend":""}${x?" extra":""}${mk.length?" marked":""}${foco?" foco":""}" data-id="${esc(id)}" id="c-${esc(id)}" tabindex="0">
+  return `<article class="tile${c.id==="queda"||c.dark?" dark":""}${c.id==="pedidos"||c.id==="acomp"||c.base==="pedidos"?" wide":""}${c.pend?" pend":""}${x?" extra":""}${mk.length?" marked":""}${foco?" foco":""}" data-id="${esc(id)}" id="c-${esc(id)}" tabindex="0">
     ${foco?`<span class="focotag">${esc(who(LIVE.foco.by))} está mostrando</span>`:""}
     <div class="thead"><span class="kicker"><span class="tone ${esc(c.tone||"info")}"></span>${esc(kickerOf(c,x))}${c.conf?`<span class="ci${CONF[c.conf].ok?" ok":""}" title="${esc(CONF[c.conf].c)}" aria-label="${esc(CONF[c.conf].c)}">${CONF[c.conf].ok?IC.check:IC.info}</span>`:""}${c.excl?' <span class="excl">Só para você</span>':""}${(()=>{const n=flagsVisiveis().filter(f=>f.card===c.id).length;return n?`<span class="fbadge" title="Pontos para verificar">⚠ ${n}</span>`:""})()}</span><button type="button" class="round" data-act="open" aria-label="Abrir detalhe">${IC.open}</button></div>
     ${x&&askedOf(x)?`<div class="asked">${esc(askedOf(x))}</div>`:""}
@@ -1192,17 +1216,36 @@ function drawerHTML(c,x){
     <div class="add"><input type="text" id="note-in" placeholder="${NOTEVIS==="eu"?"Anotação pessoal: só você vê":"Anotação para a mesa: todos veem"}"><button type="button" data-act="savenote" aria-label="Enviar">+</button></div>
   </div>`;
 }
+function renderWeek(){
+  const v=VIEW,arq=arquivo();
+  document.getElementById("wk-title").textContent=`Semana de ${SEMLONG[v]} de outubro`;
+  const pv=document.getElementById("wk-prev"),nx=document.getElementById("wk-next");
+  pv.disabled=v<=0;pv.title=v<=0?"No protótipo, o histórico começa em 1º de outubro":`Ver ${SEMLONG[v-1]} de outubro`;
+  nx.disabled=v>=W;nx.title=v>=W?"A próxima edição sai na segunda, 26 de outubro":`Ver ${SEMLONG[v+1]} de outubro`;
+  const tg=document.getElementById("wk-tag");tg.textContent=arq?"Arquivo":"Em pauta";tg.classList.toggle("arq",arq);
+  document.getElementById("wk-dots").innerHTML=SEM.map((s,w)=>`<button type="button" data-wk="${w}" aria-pressed="${w===v}">${s}${w===W?" · em pauta":""}</button>`).join("")+`<button type="button" disabled title="A próxima edição sai na segunda, 26 de outubro">26–31 · segunda</button>`;
+  const ab=document.getElementById("arqbar");ab.hidden=!arq;
+  if(arq)document.getElementById("arq-txt").textContent=`Você está vendo a semana de ${SEMLONG[v]} como foi para a mesa. Insights, saídas e o Meu jogo seguem na semana em pauta.`;
+  renderHero();
+}
+function setWeek(v){VIEW=Math.max(0,Math.min(W,v));if(TAB!=="semana")setTab("semana");if(OPEN&&!String(OPEN).startsWith("__"))OPEN=null;renderWeek();renderCards();renderPub();renderDrawer()}
 function renderHero(){
-  const mR=mtd(PED,1),mP=mtd(PED,0),rR=mtd(PROD,1),rP=mtd(PROD,0);
+  const V=VIEW,fim=SEMFIM[V];
+  const mR=mtd(PED,1,V),mP=mtd(PED,0,V),rR=mtd(PROD,1,V),rP=mtd(PROD,0,V);
   const m=(label,p,cls,detail)=>`<div class="meter"><div class="mlabel"><span>${label}</span><span>${detail}</span></div><div class="mbar"><span class="done ${cls}" style="width:${Math.min(p,100)}%">${p}%</span>${p<100?`<span class="rest">${p<=88?`falta ${100-p}%`:""}</span>`:""}</div></div>`;
   document.getElementById("meters").innerHTML=
-    m("Pedidos no mês, até o dia 25",pct(mR,mP),"",`R$ ${nf(mR/1e6,0)} mi de R$ ${nf(mP/1e6,0)} mi previstos`)+
-    m("Produção no mês, até o dia 25",pct(rR,rP),"y",`${nf(rR/1e6,1)} mi de ${nf(rP/1e6,1)} mi pares previstos`);
+    m(`Pedidos no mês, até o dia ${fim}`,pct(mR,mP),"",`R$ ${nf(mR/1e6,0)} mi de R$ ${nf(mP/1e6,0)} mi previstos`)+
+    m(`Produção no mês, até o dia ${fim}`,pct(rR,rP),"y",`${nf(rR/1e6,1)} mi de ${nf(rP/1e6,1)} mi pares previstos`);
   const st=(n,l)=>`<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`;
   document.getElementById("stats").innerHTML=
-    st(mi(tot(PED,W,1)),"R$ mi em pedidos na semana")+st(nf(tot(PROD,W,1)/1e6,2),"mi pares produzidos")+st(nf(sum(CART.qAtual)/1e6,1),"mi pares em carteira");
+    st(mi(tot(PED,V,1)),"R$ mi em pedidos na semana")+st(nf(tot(PROD,V,1)/1e6,2),"mi pares produzidos")+(V<W?st(mi(FAT.mi.real[V]+FAT.me.real[V]),"R$ mi faturados"):st(nf(sum(CART.qAtual)/1e6,1),"mi pares em carteira"));
 }
+const ARQ_IDS=["pedidos","queda","producao","faturamento"];
+function archiveCards(v=VIEW){if(v>=W)return[];return baseCards(v).filter(c=>ARQ_IDS.includes(c.id)).map(c=>({...c,id:`w${v}:${c.id}`,base:c.id,kicker:c.kicker,arq:v,dark:c.id==="queda"}))}
 function renderCards(){
+  if(arquivo()){
+    document.getElementById("cards").innerHTML=archiveCards().map(c=>tileHTML(c)).join("")+`<article class="tile arqnote"><div class="thead"><span class="kicker"><span class="tone info"></span>Sobre o arquivo</span></div><p class="sentence">No protótipo, só pedidos, produção e faturamento guardam as quatro semanas de outubro. Na versão real, cada edição fica guardada inteira, com as anotações e as decisões daquela terça.</p></article>`;
+    document.getElementById("hiddenrow").innerHTML="";return}
   const all=baseAll();
   const vis=all.filter(c=>!S.hidden[c.id]),hid=all.filter(c=>S.hidden[c.id]);
   document.getElementById("cards").innerHTML=vis.map(c=>tileHTML(c)).join("");
@@ -1443,7 +1486,7 @@ function renderTV(){
       <div class="tvbody">${c.big?`<div class="tvbig">${esc(c.big)}<span>${esc(c.bigU||"")}</span></div>`:""}${ev}</div></div>
     <div class="tvnav"><button type="button" class="round" id="tvprev" aria-label="Anterior">←</button><span>${list.indexOf(c)+1} de ${list.length}</span><button type="button" class="round" id="tvnext" aria-label="Próximo">→</button></div>`;
 }
-function renderPub(){const e=edicao();document.getElementById("pubstamp").textContent=e.publicada?`Edição publicada pela Controladoria às ${new Date(e.at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}`:"Edição em montagem pela Controladoria"}
+function renderPub(){const e=edicao();if(arquivo()){document.getElementById("pubstamp").textContent=`Edição publicada pela Controladoria para a reunião da semana de ${SEMLONG[VIEW]}`;return}document.getElementById("pubstamp").textContent=e.publicada?`Edição publicada pela Controladoria às ${new Date(e.at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}`:"Edição em montagem pela Controladoria"}
 function renderPresenting(){
   const on=presenting();
   document.querySelector('[data-tab="minha"]').hidden=on;
@@ -1788,7 +1831,11 @@ document.getElementById("outs").addEventListener("submit",async e=>{
   await actAddOut({k:f.dataset.add,t,who:"—",done:false});
 });
 
-renderHero();
+renderWeek();
+document.getElementById("wk-prev").addEventListener("click",()=>setWeek(VIEW-1));
+document.getElementById("wk-next").addEventListener("click",()=>setWeek(VIEW+1));
+document.getElementById("arq-back").addEventListener("click",()=>{setWeek(W);setHint("De volta à semana em pauta.")});
+document.getElementById("wk-dots").addEventListener("click",e=>{const b=e.target.closest("[data-wk]");if(b)setWeek(+b.dataset.wk)});
 renderAll();
 
 /* ---------- capacidades: IA, voz, mesa compartilhada ---------- */
