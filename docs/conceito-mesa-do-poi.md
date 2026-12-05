@@ -66,7 +66,7 @@ Código do protótipo: [`prototipos/mesa-poi.html`](../prototipos/mesa-poi.html)
 
 ## Meu jogo: uma página por diretor (versão 5)
 
-**Regra de nomes:** "meu jogo" é meu, "mesa" é de todos. Até a versão 9 esta camada se chamava "Minha mesa"; foi renomeada para não confundir com a Mesa compartilhada. Pelo mesmo motivo, "Mesa desta reunião" passou a ser "Lugares da reunião".
+**Regra de nomes:** "meu jogo" é meu, "mesa" é de todos. Até a versão 9 esta camada se chamava "Minha mesa"; foi renomeada para não confundir com a Mesa compartilhada. Pelo mesmo motivo, "Mesa desta reunião" passou a ser "Lugares da reunião". "Mesa" ficou como o nome do momento em que todos olham a mesma coisa: "Abrir a Mesa na TV" (antes "modo TV") e "Levar minha tela à Mesa" (antes "modo apresentação").
 
 Três camadas, cada uma com um papel:
 
@@ -117,7 +117,7 @@ As perguntas do briefing ([briefing-design.md](briefing-design.md)) viraram func
 - **Peça que chega por último:** o fluxo de caixa aparece como "Aguardando o Financeiro" até chegar, e todos são avisados.
 - **Núcleo completo:** faturamento (MI e ME), pessoas, ranking com volume e margem, e caixa resumido para todos; o Informativo do caixa é só da Presidência.
 - **Anotação "Só eu" ou "Mesa",** guardando o valor do número no momento em que foi escrita.
-- **Modo apresentação:** ao mostrar a tela, as anotações pessoais e o Meu jogo ficam ocultos.
+- **Levar minha tela à Mesa:** ao mostrar o tablet aos outros, as anotações pessoais e o Meu jogo ficam ocultos. "Sair da Mesa" volta ao normal.
 - **Lugares da reunião:** a Controladoria define quem vai e onde senta (Filial 20: três lugares de um lado, dois do outro, Presidência na cabeceira).
 
 ## Leveza como regra (versão 8)
@@ -127,7 +127,7 @@ As perguntas do briefing ([briefing-design.md](briefing-design.md)) viraram func
 - **Cartão mais limpo:** o selo de conferência virou um ícone ao lado do título (✓ conferido com a base, ⓘ chega por Excel ou e-mail), com a explicação no detalhe. A data de corte só aparece quando é diferente do normal (Pessoas, até quinta).
 - **Perfil da Controladoria:** o Meu jogo dela é a bancada da edição (ordem das peças, incluir e retirar, status de cada peça, mesa da reunião e "Publicar edição"). Os diretores veem só o resultado e a linha "Edição publicada pela Controladoria às…".
 - **Busca:** lupa no topo; procura em cartões, anotações, decisões e ata.
-- **Modo TV:** tela separada para a TV da sala, com um cartão por vez em letra grande. Ao vivo, acompanha quem está mostrando.
+- **Mesa na TV:** tela separada para a TV da sala, com um cartão por vez em letra grande. Ao vivo, acompanha quem está mostrando.
 
 **Teste de leveza:** a primeira tela responde "como foi a semana?" em 10 segundos, sem rolar.
 

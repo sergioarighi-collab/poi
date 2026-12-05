@@ -386,8 +386,8 @@ main{padding-bottom:170px;min-height:100vh}
       <div class="cfg" id="cfg" hidden>
         <div><label for="user">Papel (define o que a IA pode mostrar)</label><select id="user"></select></div>
         <div><span class="lbl">Conexão</span><div class="seg" role="group" aria-label="Conexão"><button type="button" id="net-on">Online</button><button type="button" id="net-off">Sem internet</button></div></div>
-        <div><span class="lbl">Tela da sala</span><div class="seg"><button type="button" id="tvbtn">Abrir modo TV</button></div></div>
-        <div><span class="lbl">Apresentação</span><div class="seg"><button type="button" id="pres-toggle" aria-pressed="false">Estou mostrando minha tela</button></div></div>
+        <div><span class="lbl">Tela da sala</span><div class="seg"><button type="button" id="tvbtn">Abrir a Mesa na TV</button></div></div>
+        <div><span class="lbl">Na reunião</span><div class="seg"><button type="button" id="pres-toggle" aria-pressed="false">Levar minha tela à Mesa</button></div></div>
         <div><span class="lbl">Simulação: fluxo de caixa</span><div class="seg" role="group" aria-label="Fluxo de caixa"><button type="button" data-peca="0">Aguardando</button><button type="button" data-peca="1">Chegou</button></div></div>
         <div><span class="lbl">Tamanho do texto</span><div class="seg" role="group" aria-label="Tamanho do texto"><button type="button" data-scale="1">A</button><button type="button" data-scale="1.15">A+</button><button type="button" data-scale="1.3">A++</button></div></div>
         <div class="net"><span class="dot" id="netdot"></span><span id="nettxt"></span></div>
@@ -395,7 +395,7 @@ main{padding-bottom:170px;min-height:100vh}
     </div>
   </div>
   <div class="wrap">
-    <div class="presbar" id="presbar" hidden><span>Você está mostrando a sua tela: anotações pessoais e o Meu jogo estão ocultos.</span><button type="button" class="act" id="pres-off">Parar de mostrar</button></div>
+    <div class="presbar" id="presbar" hidden><span>Sua tela está na Mesa: anotações pessoais e o Meu jogo estão ocultos.</span><button type="button" class="act" id="pres-off">Sair da Mesa</button></div>
     <div class="livebar" id="livebar" hidden>
       <span class="livedot"></span><b id="livestate" style="font-weight:500">Ao vivo</b><span id="peers"></span>
       <label class="followlbl" for="follow"><input type="checkbox" id="follow" checked> Seguir quem está mostrando</label>
@@ -1428,7 +1428,7 @@ function renderTV(){
   let c=list[((TVI%list.length)+list.length)%list.length],quem="";
   if(live()&&LIVE.foco){const f=findCard(LIVE.foco.card);if(f){c=f;quem=who(LIVE.foco.by)}}
   const ev=c.ev?evHTML(c.ev):"";
-  el.innerHTML=`<div class="tvtop"><span>POI · semana de 19 a 25 de outubro</span><span>${quem?`Mostrando: <b>${esc(quem)}</b>`:live()?"Ninguém está mostrando: navegue pelas setas":"Use as setas para passar"}</span><button type="button" class="round" id="tvclose" aria-label="Fechar modo TV">${IC.close}</button></div>
+  el.innerHTML=`<div class="tvtop"><span>POI · semana de 19 a 25 de outubro</span><span>${quem?`Mostrando: <b>${esc(quem)}</b>`:live()?"Ninguém está mostrando: navegue pelas setas":"Use as setas para passar"}</span><button type="button" class="round" id="tvclose" aria-label="Fechar a Mesa na TV">${IC.close}</button></div>
     <div class="tvcard"><div class="kicker"><span class="tone ${esc(c.tone||"info")}"></span>${esc(c.kicker)}</div>
       <p class="tvs">${esc(getEdit(c.id)??c.sentence)}</p>
       <div class="tvbody">${c.big?`<div class="tvbig">${esc(c.big)}<span>${esc(c.bigU||"")}</span></div>`:""}${ev}</div></div>
@@ -1440,7 +1440,7 @@ function renderPresenting(){
   document.querySelector('[data-tab="minha"]').hidden=on;
   if(on&&TAB==="minha")setTab("semana");
   document.getElementById("presbar").hidden=!on;
-  const b=document.getElementById("pres-toggle");b.setAttribute("aria-pressed",String(on));
+  const b=document.getElementById("pres-toggle");b.setAttribute("aria-pressed",String(on));b.textContent=on?"Sua tela está na Mesa":"Levar minha tela à Mesa";
 }
 function renderNet(){
   document.querySelectorAll("[data-peca]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.peca==="1")===pecaRecebida("caixa"))));
@@ -1701,8 +1701,8 @@ document.querySelector('[data-pane="minha"]').addEventListener("click",e=>{
   if(tg){const off=new Set(edicao().off||[]);off.has(tg.dataset.tg)?off.delete(tg.dataset.tg):off.add(tg.dataset.tg);actEdicao({off:[...off]})}
 });
 document.getElementById("drawer").addEventListener("click",e=>{const v=e.target.closest("[data-vis]");if(!v)return;NOTEVIS=v.dataset.vis;const inp=document.getElementById("note-in"),keep=inp?.value||"";renderDrawer();const n=document.getElementById("note-in");if(n){n.value=keep;n.focus()}});
-document.getElementById("pres-toggle").addEventListener("click",()=>{S.presenting=!S.presenting;save();renderAll();setHint(S.presenting?"Modo apresentação: suas anotações pessoais e o Meu jogo estão ocultos.":"Modo apresentação desligado.")});
-document.getElementById("pres-off").addEventListener("click",()=>{S.presenting=false;save();renderAll();setHint("Modo apresentação desligado.")});
+document.getElementById("pres-toggle").addEventListener("click",()=>{S.presenting=!S.presenting;save();renderAll();setHint(S.presenting?"Sua tela está na Mesa: anotações pessoais e o Meu jogo estão ocultos.":"Você saiu da Mesa. Sua tela voltou a ser só sua.")});
+document.getElementById("pres-off").addEventListener("click",()=>{S.presenting=false;save();renderAll();setHint("Você saiu da Mesa. Sua tela voltou a ser só sua.")});
 document.querySelectorAll("[data-peca]").forEach(b=>b.addEventListener("click",()=>actPeca("caixa",b.dataset.peca==="1")));
 document.querySelector('[data-pane="minha"]').addEventListener("change",e=>{const s=e.target.closest("[data-seat]");if(s)actMesa(s.dataset.seat,s.value)});
 document.getElementById("gerar-ata").addEventListener("click",gerarAta);
