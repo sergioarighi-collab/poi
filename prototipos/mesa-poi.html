@@ -287,6 +287,18 @@ main{padding-bottom:170px;min-height:100vh}
 .peca .pbtns{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .peca .round{width:30px;height:30px;font-size:.85rem}
 .peca.off{opacity:.55}
+.col.ed.receb{grid-column:1/-1}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 28px;margin-top:6px}
+.rbox h4{margin:8px 0 0;font-size:.92rem;font-weight:500}.rbox h4.mt{margin-top:18px}.rbox>.meta2{margin:2px 0 6px}
+.rrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:.9rem}
+.rrow span{display:flex;flex-direction:column;min-width:0}.rrow small{font-size:.74rem;color:var(--muted)}
+.rrow.off>span{color:var(--muted)}
+.sw{flex:none;width:44px;height:26px;border-radius:999px;border:0;background:var(--track);position:relative;padding:0}
+.sw span{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--solid);box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .15s}
+.sw[aria-checked="true"]{background:var(--dark)}.sw[aria-checked="true"] span{left:21px}
+.rfoot{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.wkdots.pessoas{margin-top:4px}
+.naorec{display:block;margin-top:6px;color:var(--muted)}
 .ed #mesa .mesa-grid{max-width:none}
 .confbox{display:flex;flex-direction:column;gap:2px;background:var(--ok-soft);border-radius:14px;padding:10px 12px;font-size:.8rem;margin:8px 0 4px}
 .confbox.warn{background:var(--warn-soft)}.confbox b{font-weight:500}
@@ -528,7 +540,13 @@ const INFORMATIVO={aplicacoes:142.6,acc:38.2,emprestimos:96.4,capitalGiro:7.9}; 
 const CAIXA={semana:"19–25/10",previsto:{entradas:236.0,saidas:231.5},resumo:{saldo_inicial:182.4,entradas:241.7,saidas:228.9,saldo_final:195.2},
  detalhe:{}};
 CAIXA_ESTR.forEach(g=>g.l.forEach(([l,v])=>CAIXA.detalhe[l]=v));
-const PODE_CAIXA_DETALHADO=["Sr. Roberto"];
+const PODE_CAIXA_DETALHADO=["Sr. Roberto"]; // padrão; a Controladoria muda em "Quem recebe o quê"
+const JOGADORES=["Rodrigo","Sr. Roberto","João","Maribel","Clóvis","Luiz","Miran"];
+const EXCL=[["todo","O que está aberto na mesa","Itens abertos das saídas, por responsável"],["caixa","Informativo do caixa","Saldo operacional, capital de giro e aplicações"],["mp","Matéria-prima","Consumo e disponível contra 2025"],["carteira","Carteira por mês de entrega","Pares em carteira por mês"],["devol","Devoluções em transportadora","Saldo, entradas e saídas"]];
+let CFGP="João";
+function recebe(papel){const r=(edicao().receb||{})[papel]||{};const ex=PAPEIS[papel]?.extra;
+  return{off:new Set(r.off||[]),extras:new Set(r.extras||(ex?[ex]:[])),caixa:r.caixa||(PODE_CAIXA_DETALHADO.includes(papel)?"detalhado":"resumo")}}
+const ehDiretor=()=>JOGADORES.includes(S.user);
 // FICTÍCIO: lucro líquido por marca (LL %), mercado interno e externo (estrutura do LL resumo)
 const LL={mi:[["Actvitta",-3.2],["Beira Rio",4.1],["Bolsas",2.6],["BR Sport",-1.4],["Meias",5.0],["Modare",3.3],["Moleca",1.9],["Molekinha",-0.8],["Molekinho",2.2],["Vizzano",6.1]],
   me:[["Actvitta",4.4],["Beira Rio",3.9],["Modare",5.6],["Moleca",2.8],["Molekinha",6.2],["Molekinho",1.1],["Vizzano",4.7]],totMI:2.4,totME:4.3,acumMI:1.8,anoAntMI:-0.6};
@@ -597,9 +615,9 @@ const BACKEND={
   consultar_previsao:()=>{const p=projecao();return{semana:"26–31",faixa_provavel_reais:[Math.round(p.lo),Math.round(p.hi)],mediana:Math.round(p.med),falta_para_previsto_do_mes:Math.round(p.falta),acerto_recente:`${ACERTO.dentro} de ${ACERTO.total} semanas`,sugestoes:sugestoesVenda().map(r=>r[0]+": "+r[1]),resumo:"previsão de pedidos para 26–31"}},
   consultar_lucro_marca:()=>({unidade:"LL %",mercado_interno:Object.fromEntries(LL.mi),mercado_externo:Object.fromEntries(LL.me),total_mi:LL.totMI,total_me:LL.totME,resumo:"lucro líquido por marca, MI e ME"}),
   consultar_fluxo_caixa:()=>{if(!pecaRecebida("caixa"))return{negado:"O fluxo de caixa desta semana ainda não chegou do Financeiro.",resumo:"peça pendente: o fluxo de caixa ainda não chegou"};
-    const det=PODE_CAIXA_DETALHADO.includes(S.user);
+    const det=S.user==="Controladoria"||(ehDiretor()&&recebe(S.user).caixa==="detalhado");
     return det?{semana:CAIXA.semana,unidade:"R$ mi",nivel:"detalhado",resumo_caixa:CAIXA.resumo,linhas:CAIXA.detalhe,resumo:"nível detalhado liberado"}
-      :{semana:CAIXA.semana,unidade:"R$ mi",nivel:"resumo",resumo_caixa:CAIXA.resumo,negado:"O detalhamento por linha é restrito ao Sr. Roberto.",resumo:"só o resumo: detalhe negado para "+S.user}}
+      :{semana:CAIXA.semana,unidade:"R$ mi",nivel:"resumo",resumo_caixa:CAIXA.resumo,negado:"O detalhamento por linha não está no seu jogo. Quem define é a Controladoria.",resumo:"só o resumo: detalhe negado para "+S.user}}
 };
 const TOOLDEFS=[
  ["consultar_pedidos","Entrada de pedidos (R$) com previsto, realizado e 2025. Com filial: as 4 semanas dela. Sem filial: todas as filiais numa semana (padrão 19–25).",{filial:{type:"string",description:"nome ou código, ex.: Novo Hamburgo ou FL16"},semana:{type:"string",enum:SEM}}],
@@ -964,6 +982,7 @@ function filialCard(i){
 let DRILL_FROM=null;
 const baseRaw=()=>[...BASE.filter(c=>c.id!=="mes"),caixaCard(),proximasCard(),acompCard()];
 const edicao=()=>(live()?LIVE.edicao:S.edicao)||{};
+function baseMine(){const all=baseAll();if(!ehDiretor())return all;const r=recebe(S.user);return all.filter(c=>!r.off.has(c.id))}
 function baseAll(){const e=edicao(),ord=e.order||MANUAL_ORDER,off=new Set(e.off||[]);const pos=id=>{const i=ord.indexOf(id);return i<0?999:i};
   return baseRaw().filter(c=>!off.has(c.id)).map((c,i)=>({c,i})).sort((a,b)=>pos(a.c.id)-pos(b.c.id)||a.i-b.i).map(x=>x.c)}
 async function actEdicao(patch){
@@ -986,8 +1005,29 @@ function edicaoHTML(){
       <div class="pbtns">${o?"":`<button type="button" class="round" data-mv="-1" data-pid="${esc(c.id)}" aria-label="Subir">↑</button><button type="button" class="round" data-mv="1" data-pid="${esc(c.id)}" aria-label="Descer">↓</button>`}
       ${c.conf==="fin"&&!pecaRecebida("caixa")?`<button type="button" class="levar" data-recebido="caixa">Marcar como recebido</button>`:""}
       <button type="button" class="levar" data-tg="${esc(c.id)}">${o?"Incluir":"Retirar"}</button></div></li>`}).join("")}</ol></div>
+    ${recebeHTML(ordem.filter(c=>!off.has(c.id)))}
     <div class="col ed"><div class="colhead"><h3>Lugares da reunião</h3></div><p class="sub">Filial 20. Quem vai e onde senta; integrantes e lugares podem mudar a cada reunião.</p><div id="mesa"></div></div>`;
 }
+function recebeHTML(pecas){
+  const p=CFGP,r=recebe(p),nome=p==="Sr. Roberto"?"o Sr. Roberto":p;
+  const sw=(on,attrs,label)=>`<button type="button" class="sw" role="switch" aria-checked="${on}" ${attrs} aria-label="${esc(label)}"><span></span></button>`;
+  const nRec=pecas.filter(c=>!r.off.has(c.id)).length;
+  return`<div class="col ed receb"><div class="colhead"><h3>Quem recebe o quê</h3></div>
+    <p class="sub">Aqui você monta o jogo de cada um. Escolha a pessoa e ligue ou desligue as peças. Fica valendo para as próximas edições até você mudar.</p>
+    <div class="wkdots pessoas" role="group" aria-label="Pessoa">${JOGADORES.map(d=>{const rr=recebe(d);const n=pecas.filter(c=>!rr.off.has(c.id)).length+rr.extras.size;return`<button type="button" data-cfgp="${esc(d)}" aria-pressed="${d===p}">${esc(d)} · ${n}</button>`}).join("")}</div>
+    <div class="rgrid">
+      <div class="rbox"><h4>Da edição da semana</h4><p class="meta2">${nRec} de ${pecas.length} peças</p>
+        ${pecas.map(c=>{const on=!r.off.has(c.id);return`<div class="rrow${on?"":" off"}"><span>${esc(c.kicker.split(" · ")[0])}</span>${sw(on,`data-rpeca="${esc(c.id)}"`,`${c.kicker.split(" · ")[0]} no jogo de ${p}`)}</div>`}).join("")}</div>
+      <div class="rbox"><h4>Só para ${esc(nome)}</h4><p class="meta2">Peças que não estão na edição comum</p>
+        ${EXCL.map(([k,l,d])=>{const on=r.extras.has(k);return`<div class="rrow${on?"":" off"}"><span>${esc(l)}<small>${esc(d)}</small></span>${sw(on,`data-rext="${k}"`,`${l} no jogo de ${p}`)}</div>`}).join("")}
+        <h4 class="mt">Fluxo de caixa</h4><div class="seg" role="group" aria-label="Nível do fluxo de caixa"><button type="button" data-rcaixa="resumo" aria-pressed="${r.caixa==="resumo"}">Resumo</button><button type="button" data-rcaixa="detalhado" aria-pressed="${r.caixa==="detalhado"}">Detalhado, linha a linha</button></div>
+        <p class="meta2">${r.caixa==="detalhado"?"Vê e pergunta à IA sobre cada linha do fluxo.":"Vê o saldo e o total de entradas e saídas. A IA não abre as linhas."}</p></div>
+    </div>
+    <div class="rfoot"><span class="meta2">${esc(p)} recebe ${nRec} peças da edição e ${r.extras.size} só ${p==="Sr. Roberto"?"dele":"para si"}.</span><button type="button" class="act" data-vercomo="${esc(p)}">Ver como ${esc(p)}</button></div>
+  </div>`;
+}
+async function actRecebe(papel,patch){const all={...(edicao().receb||{})},r=recebe(papel);
+  all[papel]={off:[...r.off],extras:[...r.extras],caixa:r.caixa,...patch};return actEdicao({receb:all})}
 const findCard=id=>(String(id||"").startsWith("f:")?filialCard(+String(id).slice(2)):null)||(/^w\d:/.test(String(id||""))?archiveCards(+String(id)[1]).find(c=>c.id===id):null)||baseAll().find(c=>c.id===id)||personalCards().find(c=>c.id===id)||extras().find(x=>x.card?.id===id)?.card;
 
 /* ---------- Minha mesa: o que cada papel apresenta e recebe ---------- */
@@ -1016,26 +1056,26 @@ function syncPauta(){
 }
 const excl=[["Só para você","info"]];
 function personalCards(){
-  const x=PAPEIS[S.user]?.extra;const out=[];
-  if(x==="caixa"&&!pecaRecebida("caixa"))out.push({id:"x-caixa",dark:true,pend:true,kicker:"Informativo do caixa · Presidência",tone:"info",excl:true,corte:"op",conf:"fin",
+  if(!ehDiretor())return[];const xs=recebe(S.user).extras;const out=[];
+  if(xs.has("caixa")&&!pecaRecebida("caixa"))out.push({id:"x-caixa",dark:true,pend:true,kicker:"Informativo do caixa · Presidência",tone:"info",excl:true,corte:"op",conf:"fin",
     sentence:"O Informativo chega junto com o fluxo de caixa do Financeiro. Você será avisado quando chegar.",big:"",bigU:"",chips:[["Aguardando","warn"]],ev:null});
-  else if(x==="caixa"){const r=CAIXA.resumo;out.push({id:"x-caixa",dark:true,kicker:"Informativo do caixa · Presidência",tone:"ok",excl:true,corte:"op",conf:"fin",
+  else if(xs.has("caixa")){const r=CAIXA.resumo;out.push({id:"x-caixa",dark:true,kicker:"Informativo do caixa · Presidência",tone:"ok",excl:true,corte:"op",conf:"fin",
     sentence:`O caixa fechou a semana em R$ ${nf(r.saldo_final,1)} mi, com saldo operacional de R$ ${nf(CAIXA_ESTR[1].tot[1],1)} mi. O capital de giro cresceu R$ ${nf(INFORMATIVO.capitalGiro,1)} mi; as aplicações somam R$ ${nf(INFORMATIVO.aplicacoes,1)} mi.`,
     big:"R$ "+nf(r.saldo_final,1)+" mi",bigU:"saldo final da semana",chips:[["Dado fictício","info"]],
     ev:{cap:["Linhas do fluxo, R$ mi",""],diverge:true,rows:Object.entries(CAIXA.detalhe).map(([l,v])=>({l,v,t:v>=0?"ok":"bad",txt:nf(v,1)}))}})}
-  if(x==="devol"){const n=DEVOL.saldoQ.length-1;out.push({id:"x-devol",dark:true,kicker:"Devoluções em transportadora",tone:"warn",excl:true,
+  if(xs.has("devol")){const n=DEVOL.saldoQ.length-1;out.push({id:"x-devol",dark:true,kicker:"Devoluções em transportadora",tone:"warn",excl:true,
     sentence:`O saldo de devoluções disponíveis subiu para ${nf(DEVOL.saldoQ[n]/1e3,1)} mil pares (R$ ${mi(DEVOL.saldoV[n])} mi): entraram ${nf(DEVOL.entQ[n]/1e3,0)} mil e saíram só ${nf(DEVOL.saiQ[n]/1e3,0)} mil. O principal motivo é "${DEVOL_MOTIVOS[0][0].toLowerCase()}".`,
     big:sg(dlt(DEVOL.saldoQ[n],DEVOL.saldoQ[n-1])),bigU:"no saldo contra a semana anterior",chips:[["Saídas abaixo das entradas","warn"]],
     ev:{cap:["Saldo, mil pares",""],rows:DEVOL.sem.map((s,i)=>({l:s,v:DEVOL.saldoQ[i]/1e3,t:i===n?"warn":"info",txt:nf(DEVOL.saldoQ[i]/1e3,0)}))}})}
-  if(x==="mp"){const c=MP.consumo[3],c25=MP.consumo25[3];out.push({id:"x-mp",dark:true,kicker:"Matéria-prima",tone:"ok",excl:true,
+  if(xs.has("mp")){const c=MP.consumo[3],c25=MP.consumo25[3];out.push({id:"x-mp",dark:true,kicker:"Matéria-prima",tone:"ok",excl:true,
     sentence:`O consumo de matéria-prima na semana foi R$ ${mi(c)} mi, ${Math.abs(dlt(c,c25))}% acima de 2025, acompanhando a produção. O disponível está em R$ ${nf(MP.disp/1e6,0)} mi (${sg(dlt(MP.disp,MP.disp25))} contra 2025).`,
     big:"R$ "+mi(c)+" mi",bigU:"consumo na semana",chips:[[`${sg(dlt(c,c25))} vs 2025`,toneD(dlt(c,c25))]],
     ev:{cap:["Consumo por semana, R$ mi","traço = 2025"],rows:SEM.map((s,w)=>({l:s,v:MP.consumo[w]/1e6,ref:MP.consumo25[w]/1e6,t:MP.consumo[w]>=MP.consumo25[w]?"ok":"info",txt:mi(MP.consumo[w])}))}})}
-  if(x==="carteira"){const nov=CART_MES[2],dez=CART_MES[3];out.push({id:"x-cartmes",dark:true,kicker:"Carteira por mês de entrega",tone:"warn",excl:true,
+  if(xs.has("carteira")){const nov=CART_MES[2],dez=CART_MES[3];out.push({id:"x-cartmes",dark:true,kicker:"Carteira por mês de entrega",tone:"warn",excl:true,
     sentence:`A maior parte da carteira é para novembro: ${nf(nov[1]/1e6,1)} mi pares (R$ ${nf(nov[2]/1e6,0)} mi). Dezembro tem só ${nf(dez[1]/1e6,1)} mi pares até agora; é o mês a vender.`,
     big:nf(dez[1]/1e6,1)+" mi",bigU:"pares para dezembro",chips:[["Dezembro descoberto","warn"]],
     ev:{cap:["Pares em carteira, mi",""],rows:CART_MES.map(([m,q])=>({l:m,v:q/1e6,t:m==="Dez/26"?"warn":"info",txt:nf(q/1e6,1)}))}})}
-  if(x==="todo"){const ab=outs().filter(o=>!o.done);const by={};ab.forEach(o=>{by[o.who]=(by[o.who]||0)+1});
+  if(xs.has("todo")){const ab=outs().filter(o=>!o.done);const by={};ab.forEach(o=>{by[o.who]=(by[o.who]||0)+1});
     const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([l,v])=>({l:l==="—"?"Sem dono":l,v,t:l==="—"?"warn":"info",txt:String(v)}));
     out.push({id:"x-todo",dark:true,kicker:"O que está aberto na mesa",tone:ab.some(o=>o.who==="—")?"warn":"ok",excl:true,
     sentence:ab.length?`Há ${ab.length} ${ab.length>1?"itens abertos":"item aberto"} nas saídas da reunião${by["—"]?`, ${by["—"]} sem responsável`:""}. Vale fechar ou dar dono antes de terça.`:"Nada aberto nas saídas da reunião.",
@@ -1235,13 +1275,14 @@ function renderHero(){
 const ARQ_IDS=["pedidos","queda","producao","faturamento"];
 function archiveCards(v=VIEW){if(v>=W)return[];return baseCards(v).filter(c=>ARQ_IDS.includes(c.id)).map(c=>({...c,id:`w${v}:${c.id}`,base:c.id,kicker:c.kicker,arq:v,dark:c.id==="queda"}))}
 function renderCards(){
+  const naoRecebe=ehDiretor()?baseAll().filter(c=>recebe(S.user).off.has(c.id)):[];
   if(arquivo()){
     document.getElementById("cards").innerHTML=archiveCards().map(c=>tileHTML(c)).join("")+`<article class="tile arqnote"><div class="thead"><span class="kicker"><span class="tone info"></span>Sobre o arquivo</span></div><p class="sentence">No protótipo, só pedidos, produção e faturamento guardam as quatro semanas de outubro. Na versão real, cada edição fica guardada inteira, com as anotações e as decisões daquela terça.</p></article>`;
     document.getElementById("hiddenrow").innerHTML="";return}
-  const all=baseAll();
+  const all=baseMine();
   const vis=all.filter(c=>!S.hidden[c.id]),hid=all.filter(c=>S.hidden[c.id]);
   document.getElementById("cards").innerHTML=vis.map(c=>tileHTML(c)).join("");
-  document.getElementById("hiddenrow").innerHTML=hid.length?`Ocultos só para você: ${hid.map(c=>`<button type="button" class="act" data-show="${esc(c.id)}">${esc(c.kicker.split(" · ")[0])}</button>`).join(" ")}`:"";
+  document.getElementById("hiddenrow").innerHTML=(hid.length?`Ocultos só para você: ${hid.map(c=>`<button type="button" class="act" data-show="${esc(c.id)}">${esc(c.kicker.split(" · ")[0])}</button>`).join(" ")}`:"")+(naoRecebe.length?`<span class="naorec">Fora do seu jogo, por escolha da Controladoria: ${esc(naoRecebe.map(c=>c.kicker.split(" · ")[0]).join(", "))}.</span>`:"");
 }
 let pending="";
 function renderExtras(){
@@ -1305,7 +1346,7 @@ function renderMine(){
   const papel=PAPEIS[S.user]||{foco:"",le:[]},m=meu();
   document.getElementById("mine-name").textContent=S.user;
   document.getElementById("mine-foco").textContent=papel.foco;
-  const parte=[...personalCards(),...baseAll().filter(c=>papel.le.includes(c.id))];
+  const parte=[...personalCards(),...baseMine().filter(c=>papel.le.includes(c.id))];
   const naParte=new Set(parte.map(c=>c.id));
   const pins=m.pins.filter(id=>!naParte.has(id)).map(id=>{const x=extras().find(e=>e.card?.id===id);return x?{c:x.card,x}:(BASE.find(b=>b.id===id)?{c:BASE.find(b=>b.id===id)}:null)}).filter(Boolean);
   const minhas=outs().filter(o=>o.who===S.user);
@@ -1738,6 +1779,11 @@ document.querySelector('[data-pane="minha"]').addEventListener("click",e=>{
   const mv=e.target.closest("[data-mv]");const tg=e.target.closest("[data-tg]");const rc=e.target.closest("[data-recebido]");
   const fb=e.target.closest("[data-flag]");if(fb){let nota="";if(fb.dataset.st==="explicado"){const it=fb.closest(".vitem");let inp=it.querySelector("input");if(!inp){it.insertAdjacentHTML("beforeend",`<div class="add"><input type="text" placeholder="Explicação curta para a mesa"><button type="button" data-flag="${fb.dataset.flag}" data-st="explicado">+</button></div>`);it.querySelector("input").focus();return}nota=inp.value.trim();if(!nota)return}
     actFlag(fb.dataset.flag,fb.dataset.st,nota);setHint("Status atualizado.");return}
+  const cp=e.target.closest("[data-cfgp]");if(cp){CFGP=cp.dataset.cfgp;renderMine();return}
+  const rp=e.target.closest("[data-rpeca]");if(rp){const off=recebe(CFGP).off;off.has(rp.dataset.rpeca)?off.delete(rp.dataset.rpeca):off.add(rp.dataset.rpeca);actRecebe(CFGP,{off:[...off]});setHint(`Jogo de ${CFGP} atualizado.`);return}
+  const rx=e.target.closest("[data-rext]");if(rx){const ex=recebe(CFGP).extras;ex.has(rx.dataset.rext)?ex.delete(rx.dataset.rext):ex.add(rx.dataset.rext);actRecebe(CFGP,{extras:[...ex]});setHint(`Jogo de ${CFGP} atualizado.`);return}
+  const rcx=e.target.closest("[data-rcaixa]");if(rcx){actRecebe(CFGP,{caixa:rcx.dataset.rcaixa});setHint(rcx.dataset.rcaixa==="detalhado"?`${CFGP} passa a ver o fluxo de caixa linha a linha.`:`${CFGP} passa a ver só o resumo do fluxo de caixa.`);return}
+  const vc=e.target.closest("[data-vercomo]");if(vc){const u=document.getElementById("user");u.value=vc.dataset.vercomo;u.dispatchEvent(new Event("change"));setTab("minha");setHint(`Você está vendo como ${vc.dataset.vercomo}. Para voltar, troque o papel no menu para Controladoria.`);return}
   if(e.target.closest("#ordem-manual")){actEdicao({order:null});setHint("A edição voltou à ordem do manual.");return}
   if(e.target.closest("#publicar")){actEdicao({publicada:true,at:Date.now(),order:baseAll().map(c=>c.id)});setHint("Edição publicada: os diretores já veem esta versão.");return}
   if(rc){actPeca(rc.dataset.recebido,true);return}

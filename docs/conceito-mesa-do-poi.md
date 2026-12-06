@@ -169,6 +169,21 @@ Ao lado do título da semana, setas ‹ › e a fileira de semanas do mês (01�
 - **O que não muda:** Insights, Saídas da reunião e o Meu jogo seguem na semana em pauta. O arquivo serve para olhar e comparar, não para refazer a reunião.
 - **Limite do protótipo:** só pedidos, produção e faturamento guardam as quatro semanas de outubro, e um cartão avisa isso. Na versão real, cada edição fica guardada inteira, com as anotações e as decisões daquela terça.
 
+## Quem recebe o quê (versão 11)
+
+Na bancada da Controladoria, um bloco define o jogo de cada pessoa. A regra fica explícita:
+
+**Jogo de cada diretor = edição da semana (base comum) + o que a Controladoria liga só para ele.**
+
+- **Uma pessoa por vez:** a Controladoria escolhe a pessoa (Rodrigo, Sr. Roberto, João, Maribel, Clóvis, Luiz, Miran). Ao lado de cada nome aparece quantas peças ela recebe.
+- **Peças da edição:** um interruptor por peça. Desligada, a peça some da aba Semana e do Meu jogo daquela pessoa, e uma linha discreta avisa: "Fora do seu jogo, por escolha da Controladoria".
+- **Peças só dela:** o que não está na edição comum (informativo do caixa, matéria-prima, devoluções em transportadora, carteira por mês de entrega, o que está aberto na mesa). O padrão repete o que cada um já recebe hoje.
+- **Nível do fluxo de caixa:** resumo ou detalhado, linha a linha. Vale também para a IA: quem está no resumo pergunta sobre o caixa e recebe só o resumo.
+- **Ver como:** mostra a tela exatamente como aquela pessoa vai ver, antes de publicar.
+- **Vale até mudar:** a configuração acompanha as próximas edições; a Controladoria não refaz o jogo toda semana.
+
+Substitui a lista fixa de "quem pode ver o caixa detalhado" que estava no código. Quem decide passa a ser a Controladoria, como no papel.
+
 ## Limites do protótipo
 
 - Anotações e decisões ficam só no navegador de quem usa. Na versão real, elas são compartilhadas entre os diretores, com o que é privado separado do que é da mesa.
