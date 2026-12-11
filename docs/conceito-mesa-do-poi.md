@@ -73,7 +73,7 @@ Três camadas, cada uma com um papel:
 | Camada | Para quê | Quem vê |
 |---|---|---|
 | **Meu jogo** | Preparar-se antes e acompanhar depois | Só o diretor |
-| **Semana / Insights / Saídas** | A leitura comum da semana | Todos |
+| **Semana / Relatórios / Anotações da reunião** | A leitura comum da semana | Todos |
 | **Reunião ao vivo** | Discutir e decidir juntos, na hora | Todos, ao mesmo tempo |
 
 O Meu jogo de cada diretor tem:
@@ -166,7 +166,7 @@ Ao lado do título da semana, setas ‹ › e a fileira de semanas do mês (01�
 - **O resumo acompanha:** as barras do mês passam a contar "até o dia 18" (ou 11, ou 4), e os números do topo são os daquela semana.
 - **Para a frente, só até a semana em pauta:** a próxima aparece apagada, com "26–31 · segunda": ela só existe quando a Controladoria publicar.
 - **Anotações por semana:** marcas e notas feitas num número do arquivo ficam presas àquela semana e não se misturam com as da semana em pauta.
-- **O que não muda:** Insights, Anotações da reunião e o Meu jogo seguem na semana em pauta. O arquivo serve para olhar e comparar, não para refazer a reunião.
+- **O que não muda:** o que foi trazido para a mesa, as Anotações da reunião e o Meu jogo seguem na semana em pauta. O arquivo serve para olhar e comparar, não para refazer a reunião.
 - **Limite do protótipo:** só pedidos, produção e faturamento guardam as quatro semanas de outubro, e um cartão avisa isso. Na versão real, cada edição fica guardada inteira, com as anotações e as decisões daquela terça.
 
 ## Quem recebe o quê (versão 11)
@@ -208,6 +208,17 @@ Uma aba nova, **Relatórios**, com um submenu: **POI · Lucro líquido · POI de
 - **Filtros:** Tudo · Decisões · Pendências. Os itens concluídos descem para o fim.
 - **Ata ao lado:** o resumo da ata fica visível ao lado das anotações, com "Abrir ata" e "Gerar de novo".
 - **Sem microfone** (por exemplo, numa visualização sem permissão de áudio), dá para colar a transcrição e a IA separa do mesmo jeito.
+
+## Insights: o que é meu no Meu jogo, o que é da Mesa na Semana (versão 13)
+
+A aba Insights deixou de existir. O conteúdo dela foi dividido pela regra de nomes ("meu jogo" é meu, "Mesa" é de todos):
+
+- **Minhas perguntas (no Meu jogo):** as respostas da IA às minhas perguntas e os insights que ela encontrou quando eu pedi. Só eu vejo, com a etiqueta "Só você".
+- **Levar à Mesa:** um botão em cada resposta. Com um toque, ela vai para todos.
+- **Trazido para a mesa (no fim da Semana):** as respostas levadas à mesa e os insights publicados pelos diretores. Todos veem. Um atalho no topo da Semana mostra quantos são ("3 trazidos para a mesa ↓").
+- **Quando a tela está na Mesa** (apresentando), a resposta já vai direto para todos.
+- **A ata** usa só o que está na Mesa; o que ficou em "Minhas perguntas" não entra.
+- **Por quê:** antes, na reunião ao vivo, toda pergunta aparecia para todos na hora. Agora o diretor pode testar uma pergunta e só mostrar o que vale a pena, o que deve deixar a diretoria mais à vontade para usar a IA. E as abas caem para quatro, que cabem no tablet sem rolar.
 
 ## Limites do protótipo
 

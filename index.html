@@ -217,6 +217,10 @@ main{padding-bottom:170px;min-height:100vh}
 .minesub{margin:8px 0 0;color:var(--muted);font-size:.92rem}
 .sechead.gap,.cols.gap{margin-top:30px}
 .cols.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#perg-wrap{margin:0 0 30px}
+.jump{border:0;border-radius:999px;padding:6px 12px;font-size:.8rem;background:var(--yellow);color:var(--on-yellow);min-height:32px}
+.levarx{background:var(--yellow)!important;color:var(--on-yellow)!important}
+.privtag{font-size:.7rem;color:var(--muted);display:inline-flex;align-items:center;gap:4px;margin-left:6px}
 .rtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 16px;padding:4px;background:var(--surface);box-shadow:var(--shadow);border-radius:999px;width:max-content;max-width:100%}
 .rtabs::-webkit-scrollbar{display:none}
 .rtabs button{flex:none;border:0;background:transparent;border-radius:999px;padding:8px 14px;font-size:.88rem;color:var(--muted);min-height:36px}
@@ -453,7 +457,6 @@ table.rt{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeri
       <button type="button" data-tab="minha" aria-pressed="false">Meu jogo <span class="n" id="n-minha" hidden></span></button>
       <button type="button" data-tab="semana" aria-pressed="true">Semana</button>
       <button type="button" data-tab="relatorios" aria-pressed="false">Relatórios</button>
-      <button type="button" data-tab="insights" aria-pressed="false">Insights <span class="n" id="n-insights" hidden></span></button>
       <button type="button" data-tab="saidas" aria-pressed="false">Anotações da reunião <span class="n" id="n-saidas" hidden></span></button>
     </nav>
     <div class="right">
@@ -506,6 +509,13 @@ table.rt{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeri
       <div class="stats" id="mine-stats"></div>
     </div>
     <div class="cols two" id="edicao" hidden></div>
+    <div id="perg-wrap">
+      <div class="sechead"><div><h2>Minhas perguntas</h2><p>Só você vê o que pergunta à IA. Toque em “Levar à Mesa” para mostrar a todos.</p></div>
+        <button type="button" class="ghost" id="discover">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/></svg>
+          A IA procura novos insights</button></div>
+      <div class="bento two" id="answers" aria-live="polite"></div>
+    </div>
     <div class="sechead" data-normal><h2>Sua parte na pauta</h2><p>O que você apresenta e o que só você recebe.</p></div>
     <div class="bento" id="mine-cards" data-normal></div>
     <div class="sechead gap" data-normal><h2>Fixados por você</h2><p>Abra qualquer cartão e toque em “Fixar no meu jogo”.</p></div>
@@ -518,23 +528,15 @@ table.rt{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeri
   </section>
 
   <section data-pane="semana">
-    <div class="sechead"><h2>O que mudou na semana</h2><p>Toque num cartão para ver o detalhe, corrigir a frase ou comentar.</p></div>
+    <div class="sechead"><h2>O que mudou na semana</h2><p>Toque num cartão para ver o detalhe, corrigir a frase ou comentar.</p><button type="button" class="jump" id="jump-mesa" hidden></button></div>
     <div class="bento" id="cards"></div>
     <p class="foot" id="hiddenrow"></p>
-    <p class="foot">Protótipo de conceito com <b>dados fictícios</b>, na mesma estrutura do relatório do POI. Nenhum número representa a empresa. Fora da reunião ao vivo, marcações e anotações ficam só neste aparelho.</p>
-  </section>
-
-  <section data-pane="insights" hidden>
-    <div class="sechead">
-      <h2>Insights e respostas</h2>
-      <div class="toolsrow">
-        <button type="button" class="ghost" id="discover">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/></svg>
-          A IA procura novos insights</button>
-        <form class="composer" id="mine" autocomplete="off"><input type="text" id="mine-t" placeholder="Escreva o seu insight para a mesa" aria-label="Seu insight"><button class="btn">Publicar</button></form>
-      </div>
+    <div id="mesa-x-wrap">
+      <div class="sechead gap" id="mesa-x-head"><div><h2>Trazido para a mesa</h2><p>Respostas da IA e insights que os diretores levaram à mesa. Todos veem.</p></div>
+        <form class="composer" id="mine" autocomplete="off"><input type="text" id="mine-t" placeholder="Escreva o seu insight para a mesa" aria-label="Seu insight"><button class="btn">Publicar</button></form></div>
+      <div class="bento two" id="mesa-x"></div>
     </div>
-    <div class="bento two" id="answers" aria-live="polite"></div>
+    <p class="foot">Protótipo de conceito com <b>dados fictícios</b>, na mesma estrutura do relatório do POI. Nenhum número representa a empresa. Fora da reunião ao vivo, marcações e anotações ficam só neste aparelho.</p>
   </section>
 
   <section data-pane="relatorios" hidden>
@@ -920,7 +922,10 @@ const notesOf=id=>{
   const priv=presenting()?[]:(S.priv?.[id]||[]).map((n,i)=>({id:"p"+i,by:live()?LIVE.me:S.user,t:n.t,snap:n.snap,at:n.at,priv:true,mine:true}));
   return[...mesa,...priv];
 };
-const extras=()=>live()?LIVE.extras:S.answers;
+const mesaExtras=()=>live()?LIVE.extras:S.answers.filter(a=>a.mesa!==false);
+const meusExtras=()=>S.answers.filter(a=>a.mesa===false&&a.role===S.user);
+const extras=()=>[...meusExtras(),...mesaExtras()];
+const isPriv=x=>x?.mesa===false;
 const outs=()=>live()?LIVE.outs:S.outs;
 const who=x=>live()?(x===LIVE.me?"Você":(LIVE.names[x]||"Alguém")):(x||"");
 let BASE=baseCards().map(c=>["pedidos","queda","producao","carteira"].includes(c.id)?{corte:"op",conf:"base",...c}:c);
@@ -1270,11 +1275,19 @@ async function actDelNote(id,nid){
   if(live())return guard(()=>LIVE.db.doc(`${P}/notas/${nid}`).delete());
   S.notes[id].splice(+nid,1);save();renderAll();
 }
-async function actAddExtra(x){
-  if(live())return guard(()=>LIVE.db.collection(`${P}/extras`).add(plain({...x,by:LIVE.me,role:S.user,at:Date.now()})));
-  x.card.id="a"+uid();S.answers.unshift(plain({...x,by:S.user,role:S.user,at:Date.now()}));save();renderAll();
+async function actAddExtra(x,opt){
+  const mesa=!!opt?.mesa||presenting();
+  if(mesa&&live())return guard(()=>LIVE.db.collection(`${P}/extras`).add(plain({...x,by:LIVE.me,role:S.user,at:Date.now()})));
+  x.card.id="a"+uid();S.answers.unshift(plain({...x,by:S.user,role:S.user,at:Date.now(),mesa}));save();renderAll();
+}
+async function actLevarMesa(id){
+  const x=S.answers.find(a=>a.card?.id===id&&a.mesa===false);if(!x)return;
+  if(live()){const {mesa,...rest}=x;await guard(()=>LIVE.db.collection(`${P}/extras`).add(plain({...rest,by:LIVE.me,at:Date.now()})));S.answers=S.answers.filter(a=>a!==x);save();renderAll()}
+  else{x.mesa=true;x.at=Date.now();save();renderAll()}
+  setHint("Levado à Mesa: agora todos veem na aba Semana, em “Trazido para a mesa”.");
 }
 async function actDropExtra(id){
+  if(S.answers.some(a=>a.card?.id===id&&a.mesa===false)){S.answers=S.answers.filter(a=>a.card?.id!==id);save();renderAll();return}
   if(live())return guard(()=>LIVE.db.doc(`${P}/extras/${id}`).delete());
   S.answers=S.answers.filter(a=>a.card.id!==id);save();renderAll();
 }
@@ -1319,6 +1332,7 @@ const IC={
   users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5a3 3 0 0 1 0 6M18 14c2 .8 3 2.8 3 6"/></svg>',
   close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
 function setTab(t){
+  if(t==="insights")t="minha";
   if(t==="minha"&&presenting())t="semana";
   TAB=t;
   document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tab===t)));
@@ -1339,7 +1353,7 @@ function tileHTML(c,x){
   const foco=live()&&LIVE.foco?.card===id;
   return `<article class="tile${c.id==="queda"||c.dark?" dark":""}${c.id==="pedidos"||c.id==="acomp"||c.base==="pedidos"?" wide":""}${c.pend?" pend":""}${x?" extra":""}${mk.length?" marked":""}${foco?" foco":""}" data-id="${esc(id)}" id="c-${esc(id)}" tabindex="0">
     ${foco?`<span class="focotag">${esc(who(LIVE.foco.by))} está mostrando</span>`:""}
-    <div class="thead"><span class="kicker"><span class="tone ${esc(c.tone||"info")}"></span>${esc(kickerOf(c,x))}${c.conf?`<span class="ci${CONF[c.conf].ok?" ok":""}" title="${esc(CONF[c.conf].c)}" aria-label="${esc(CONF[c.conf].c)}">${CONF[c.conf].ok?IC.check:IC.info}</span>`:""}${c.excl?' <span class="excl">Só para você</span>':""}${(()=>{const n=flagsVisiveis().filter(f=>f.card===c.id).length;return n?`<span class="fbadge" title="Pontos para verificar">⚠ ${n}</span>`:""})()}</span><button type="button" class="round" data-act="open" aria-label="Abrir detalhe">${IC.open}</button></div>
+    <div class="thead"><span class="kicker"><span class="tone ${esc(c.tone||"info")}"></span>${esc(kickerOf(c,x))}${isPriv(x)?`<span class="privtag">${IC.lock}Só você</span>`:""}${c.conf?`<span class="ci${CONF[c.conf].ok?" ok":""}" title="${esc(CONF[c.conf].c)}" aria-label="${esc(CONF[c.conf].c)}">${CONF[c.conf].ok?IC.check:IC.info}</span>`:""}${c.excl?' <span class="excl">Só para você</span>':""}${(()=>{const n=flagsVisiveis().filter(f=>f.card===c.id).length;return n?`<span class="fbadge" title="Pontos para verificar">⚠ ${n}</span>`:""})()}</span><button type="button" class="round" data-act="open" aria-label="Abrir detalhe">${IC.open}</button></div>
     ${x&&askedOf(x)?`<div class="asked">${esc(askedOf(x))}</div>`:""}
     <p class="sentence">${wrapNums(esc(ed??c.sentence),c.id)}</p>
     <div class="tbody">
@@ -1350,6 +1364,7 @@ function tileHTML(c,x){
     <div class="tfoot">
       ${(c.chips||[]).slice(0,2).map(([t,k])=>`<span class="chip ${esc(k)}">${esc(t)}</span>`).join("")}
       <span class="spacer"></span>
+      ${isPriv(x)?`<button type="button" class="act levarx" data-levarx>Levar à Mesa</button>`:""}
       ${ns.length?`<span class="count">${IC.chat}${ns.length}</span>`:""}
       <button type="button" class="round" data-act="mark" aria-pressed="${mine}" aria-label="${mine?"Desmarcar: não quero mais falar deste cartão":"Marcar: quero falar deste cartão na reunião"}" title="${mine?"Você marcou este cartão para a conversa. Toque para desmarcar.":"Marcar para a conversa: todos veem quem marcou e o cartão entra na ata."}">${IC.mark}</button>
     </div>
@@ -1380,7 +1395,7 @@ function drawerHTML(c,x){
       <button type="button" class="act" data-act="why">Por quê?</button>
       <button type="button" class="act" data-act="topend">Virar pendência</button>
       ${live()?`<button type="button" class="act" data-act="foco">Mostrar a todos</button>`:""}
-      ${x?`<button type="button" class="act" data-act="drop">Tirar da mesa</button>`:`<button type="button" class="act" data-act="hide">Ocultar</button>`}
+      ${isPriv(x)?`<button type="button" class="act levarx" data-levarx>Levar à Mesa</button><button type="button" class="act" data-act="drop">Apagar</button>`:x?`<button type="button" class="act" data-act="drop">Tirar da mesa</button>`:`<button type="button" class="act" data-act="hide">Ocultar</button>`}
     </div>
     <h4>Anotações</h4>
     ${ns.length?ns.map(n=>`<div class="note${n.priv?" priv":""}"><span class="who">${n.priv?IC.lock:""}${esc(n.priv?"Só você":who(n.by))}</span><span class="nt">${esc(n.t)}${n.snap?`<span class="snap">Anotado quando o número era ${esc(n.snap)}${c.big&&c.big!==n.snap?` · hoje: ${esc(c.big)}`:""}</span>`:""}</span>${(n.priv||canDel(n))?`<button type="button" class="x" data-act="delnote" data-n="${esc(n.id)}" aria-label="Apagar">×</button>`:""}</div>`).join(""):`<p class="meta2">${presenting()?"Suas anotações pessoais estão ocultas enquanto você mostra a tela.":"Nenhuma anotação ainda."}</p>`}
@@ -1399,10 +1414,10 @@ function renderWeek(){
   const tg=document.getElementById("wk-tag");tg.textContent=arq?"Arquivo":"Em pauta";tg.classList.toggle("arq",arq);
   document.getElementById("wk-dots").innerHTML=SEM.map((s,w)=>`<button type="button" data-wk="${w}" aria-pressed="${w===v}">${s}${w===W?" · em pauta":""}</button>`).join("")+`<button type="button" disabled title="A próxima edição sai na segunda, 26 de outubro">26–31 · segunda</button>`;
   const ab=document.getElementById("arqbar");ab.hidden=!arq;
-  if(arq)document.getElementById("arq-txt").textContent=`Você está vendo a semana de ${SEMLONG[v]} como foi para a mesa. Insights, anotações e o Meu jogo seguem na semana em pauta.`;
+  if(arq)document.getElementById("arq-txt").textContent=`Você está vendo a semana de ${SEMLONG[v]} como foi para a mesa. O que foi trazido para a mesa, as anotações e o Meu jogo seguem na semana em pauta.`;
   renderHero();
 }
-function setWeek(v){VIEW=Math.max(0,Math.min(W,v));if(TAB!=="semana"&&TAB!=="relatorios")setTab("semana");renderRel();if(OPEN&&!String(OPEN).startsWith("__"))OPEN=null;renderWeek();renderCards();renderPub();renderDrawer()}
+function setWeek(v){VIEW=Math.max(0,Math.min(W,v));if(TAB!=="semana"&&TAB!=="relatorios")setTab("semana");renderRel();renderExtras();if(OPEN&&!String(OPEN).startsWith("__"))OPEN=null;renderWeek();renderCards();renderPub();renderDrawer()}
 function renderHero(){
   const V=VIEW,fim=SEMFIM[V];
   const mR=mtd(PED,1,V),mP=mtd(PED,0,V),rR=mtd(PROD,1,V),rP=mtd(PROD,0,V);
@@ -1428,11 +1443,13 @@ function renderCards(){
 }
 let pending="";
 function renderExtras(){
-  const xs=extras();
+  const xs=meusExtras(),mx=mesaExtras();
+  const wrap=document.getElementById("mesa-x-wrap");wrap.hidden=arquivo();
+  document.getElementById("mesa-x").innerHTML=mx.length?mx.filter(x=>x.card).map(x=>tileHTML(x.card,x)).join(""):`<div class="emptybox">Nada trazido para a mesa ainda. Publique um insight acima ou leve uma resposta da IA a partir do seu jogo.</div>`;
+  const jb=document.getElementById("jump-mesa");jb.hidden=!mx.length||arquivo();jb.textContent=`${mx.length} ${mx.length===1?"trazido":"trazidos"} para a mesa ↓`;
   const q=S.queue.length?`<div class="state queue"><b>Sem internet:</b> ${S.queue.length} pergunta${S.queue.length>1?"s":""} na fila. Respondo assim que a conexão voltar.<ul>${S.queue.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:"";
   const p=pending?`<div class="state">${esc(pending)}</div>`:"";
-  document.getElementById("answers").innerHTML=q+p+(xs.length?xs.map(x=>x.card?tileHTML(x.card,x):"").join(""):(q||p?"":`<div class="emptybox">Ainda não há insights nesta mesa.<br>Pergunte algo na barra abaixo, peça novos insights à IA ou publique o seu.</div>`));
-  const n=document.getElementById("n-insights");n.hidden=!xs.length;n.textContent=xs.length;
+  document.getElementById("answers").innerHTML=q+p+(xs.length?xs.map(x=>x.card?tileHTML(x.card,x):"").join(""):(q||p?"":`<div class="emptybox">Nenhuma pergunta ainda. Pergunte na barra abaixo ou peça novos insights à IA: a resposta aparece aqui, só para você.</div>`));
 }
 const KINDS=[["decisao","Decisões"],["pendencia","Pendências"],["pergunta","Perguntas abertas"]];
 function acompHTML(o){
@@ -1539,7 +1556,7 @@ function renderMine(){
   const st=(n,l)=>`<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`;
   document.getElementById("mine-stats").innerHTML=st(parte.length,"cartões na sua parte")+st(minhas.filter(o=>!o.done).length,"pendências suas abertas")+st(m.pauta.filter(p=>!p.done).length,"itens na sua pauta");
   document.getElementById("mine-cards").innerHTML=parte.length?parte.map(c=>tileHTML(c)).join(""):`<div class="emptybox">Você não apresenta blocos nesta semana. Fixe os cartões que quiser acompanhar.</div>`;
-  document.getElementById("mine-pins").innerHTML=pins.length?pins.map(({c,x})=>tileHTML(c,x)).join(""):`<div class="emptybox">Nada fixado ainda. Na aba Semana ou Insights, abra um cartão e toque em “Fixar no meu jogo”.</div>`;
+  document.getElementById("mine-pins").innerHTML=pins.length?pins.map(({c,x})=>tileHTML(c,x)).join(""):`<div class="emptybox">Nada fixado ainda. Na aba Semana, abra um cartão e toque em “Fixar no meu jogo”.</div>`;
   document.getElementById("mine-pauta").innerHTML=`<div class="colhead"><h3>Minha pauta para terça</h3><div class="colbtns">
       <button type="button" class="sharebtn" id="sharepauta" aria-pressed="${!!m.shared}">${m.shared?"Compartilhada com a mesa":"Compartilhar com a mesa"}</button>
       <button type="button" class="prep" id="prep">${IC.spark}A IA sugere</button></div></div>
@@ -1587,9 +1604,9 @@ function materialDaReuniao(){
   const txt=id=>{const c=findCard(id);return c?(getEdit(id)??c.sentence):""};
   const os=outs();
   const acompTxt=o=>{const a=acompanhamento(o);return a?(a.nova?`Acompanhando ${a.ind.l}: ${a.agora}${a.ind.u} hoje`:`${a.ind.l}: ${a.bv}${a.ind.u} na decisão → ${a.agora}${a.ind.u} agora`):""};
-  const marcados=[...baseAll(),...extras().map(x=>x.card).filter(Boolean)].filter(c=>markers(c.id).length).map(c=>`${getEdit(c.id)??c.sentence} (marcado por ${markers(c.id).map(who).join(", ")})`);
-  const comentarios=[...baseAll(),...extras().map(x=>x.card).filter(Boolean)].flatMap(c=>notesOf(c.id).map(n=>`${who(n.by)} sobre "${c.kicker}": ${n.t}`));
-  const insights=extras().filter(x=>x.card).map(x=>(x.kind==="insight"?`Insight de ${who(x.by)}: `:"")+(getEdit(x.card.id)??x.card.sentence));
+  const marcados=[...baseAll(),...mesaExtras().map(x=>x.card).filter(Boolean)].filter(c=>markers(c.id).length).map(c=>`${getEdit(c.id)??c.sentence} (marcado por ${markers(c.id).map(who).join(", ")})`);
+  const comentarios=[...baseAll(),...mesaExtras().map(x=>x.card).filter(Boolean)].flatMap(c=>notesOf(c.id).map(n=>`${who(n.by)} sobre "${c.kicker}": ${n.t}`));
+  const insights=mesaExtras().filter(x=>x.card).map(x=>(x.kind==="insight"?`Insight de ${who(x.by)}: `:"")+(getEdit(x.card.id)??x.card.sentence));
   const participantes=live()?[...new Set(LIVE.peers.map(p=>p.isMe?(LIVE.names[LIVE.me]||"Você"):(LIVE.names[p.by]||"")).filter(Boolean))]:[];
   return{
     semana:[txt("pedidos"),txt("producao"),txt("carteira"),txt("queda")].filter(Boolean),
@@ -1747,7 +1764,7 @@ function sched(){
   });
 }
 function followTo(id){
-  setTab(BASE.some(c=>c.id===id)?"semana":"insights");
+  setTab(BASE.some(c=>c.id===id)||mesaExtras().some(x=>x.card?.id===id)?"semana":"minha");
   setTimeout(()=>{const el=document.querySelector(`[data-pane="${TAB}"] [id="c-${CSS.escape(id)}"]`);if(!el)return;
     el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});},80);
 }
@@ -1798,7 +1815,7 @@ function anotarLocal(q){
 }
 async function ask(q,key){
   q=(q||"").trim();if(!q)return;
-  setTab(/^(anot|registr|combin)/i.test(q)?"saidas":"insights");
+  setTab(/^(anot|registr|combin)/i.test(q)?"saidas":presenting()?"semana":"minha");
   const local=key?localAnswer(key):null;
   if(!S.online){
     if(local){await actAddExtra({kind:"ia",q,card:local.card,trace:local.trace});setHint("Respondido com a edição da semana guardada no tablet.");return}
@@ -1889,7 +1906,7 @@ Responda com um único objeto JSON: {"cards": [card, card, card]}, cada card no 
 Use "diverge": true para variações %. No máximo 6 linhas em "rows".`;
 }
 async function discover(){
-  const btn=document.getElementById("discover");btn.disabled=true;setTab("insights");
+  const btn=document.getElementById("discover");btn.disabled=true;setTab(presenting()?"semana":"minha");
   try{
     if(sample&&S.online&&toolsOK){
       const trace=[];pending="A IA está cruzando pedidos, produção e carteira…";renderExtras();
@@ -1916,8 +1933,11 @@ document.getElementById("sugs").innerHTML=SUGS.map(([t],i)=>`<button type="butto
 document.getElementById("sugs").addEventListener("click",e=>{const b=e.target.closest("[data-sug]");if(!b)return;const [t,k]=SUGS[+b.dataset.sug];if(k==="__discover")discover();else ask(t,k)});
 document.getElementById("askform").addEventListener("submit",e=>{e.preventDefault();const i=document.getElementById("ask");const q=i.value;i.value="";i.blur();ask(q)});
 document.getElementById("discover").addEventListener("click",discover);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-levarx]");if(!b)return;e.preventDefault();e.stopPropagation();
+  const id=b.closest("[data-id]")?.dataset.id;if(!id)return;if(OPEN===id)closeCard();actLevarMesa(id)},true);
+document.getElementById("jump-mesa").addEventListener("click",()=>document.getElementById("mesa-x-head").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"}));
 document.getElementById("mine").addEventListener("submit",async e=>{e.preventDefault();const i=document.getElementById("mine-t");const t=i.value.trim();if(!t)return;i.value="";i.blur();
-  await actAddExtra({kind:"insight",q:"",card:{kicker:"Insight",tone:"info",sentence:t,big:"",bigU:"",chips:[],ev:null},trace:null});
+  await actAddExtra({kind:"insight",q:"",card:{kicker:"Insight",tone:"info",sentence:t,big:"",bigU:"",chips:[],ev:null},trace:null},{mesa:true});
   setHint(live()?"Seu insight está na mesa de todos.":"Insight adicionado à mesa.");});
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
 document.querySelectorAll("[data-scale]").forEach(b=>b.addEventListener("click",()=>{S.scale=+b.dataset.scale;save();applyScale()}));
@@ -1953,7 +1973,7 @@ document.getElementById("drawer").addEventListener("click",e=>{
   const r=e.target.closest("[data-res]");if(r){
     const norm2=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();const q=norm2(BUSCA.q).trim();
     const lista=buscaItens().filter(i=>(BUSCA.f==="tudo"||i.tipo===BUSCA.f)&&(!q||norm2(i.t+" "+i.ctx).includes(q)));const g=lista[+r.dataset.res]?.go;if(!g)return;
-    if(g.card){const isBase=baseAll().some(c=>c.id===g.card);setTab(isBase?"semana":"insights");openCard(g.card)}
+    if(g.card){const isBase=baseAll().some(c=>c.id===g.card)||mesaExtras().some(x=>x.card?.id===g.card);setTab(isBase?"semana":"minha");openCard(g.card)}
     else if(g.tab){closeCard();setTab(g.tab)}else if(g.ata){OPEN="__ata";renderDrawer()}}
 });
 document.getElementById("tvbtn").addEventListener("click",()=>{const t=document.getElementById("tv");t.hidden=false;document.getElementById("cfg").hidden=true;renderTV();try{t.requestFullscreen?.().catch(()=>{})}catch(e){}});
