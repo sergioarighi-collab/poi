@@ -13,7 +13,7 @@ Digitalizar as tabelas só muda o problema de lugar: a diretoria continuaria len
 | Ler a grade e descobrir o que importa | **A semana chega lida**: 5 ou 6 frases com o que mudou, cada uma com o número principal e um gráfico mínimo de prova |
 | Pergunta sem resposta ("o pedido X faturou?") | **Pergunta à IA na hora**, falando ou escrevendo. A resposta vira um cartão na mesa |
 | Anotação no papel, perdida na semana seguinte | **Marcar, anotar e editar** a própria frase. Tudo fica guardado |
-| A reunião termina sem registro | **Saídas da reunião**: decisões, pendências e perguntas abertas, cada uma com um responsável. O que fica aberto volta na semana seguinte |
+| A reunião termina sem registro | **Anotações da reunião**: decisões e pendências num bloco único, cada uma com um responsável, escritas ou gravadas. O que fica aberto volta na semana seguinte |
 | Promessas ditas na mesa se perdem | **"Promessa da semana passada"**: a Mesa confere o que foi dito contra o que aconteceu (ex.: uma filial que ia recuperar com pedidos a liberar: recuperou ou não?) |
 | Mudança de layout pedida na segunda de manhã | Pedir à IA ("separa bolsas de produção e revenda") em vez de abrir manutenção de report |
 
@@ -51,7 +51,7 @@ Código do protótipo: [`prototipos/mesa-poi.html`](../prototipos/mesa-poi.html)
 **Reunião ao vivo:** um botão coloca todos na mesma mesa.
 
 - Barra "Na mesa" mostra quem está na reunião.
-- Marcações, frases editadas, comentários, insights e saídas da reunião aparecem para todos na hora, com o nome de quem fez.
+- Marcações, frases editadas, comentários, insights e anotações da reunião aparecem para todos na hora, com o nome de quem fez.
 - **Mostrar a todos:** quem está falando leva a mesa para um cartão. Quem marcou "Seguir quem está mostrando" vai junto; quem quiser continua lendo no próprio ritmo.
 - Fora do modo ao vivo, tudo continua individual, só no aparelho.
 
@@ -89,8 +89,8 @@ O Meu jogo de cada diretor tem:
   - Rodrigo: o que está aberto na mesa, por responsável.
 - **Fixados por você:** qualquer cartão da semana ou insight que ele queira acompanhar.
 - **Minha pauta para terça:** os pontos que ele quer levar. A IA sugere itens a partir dos números da parte dele, e "Levar à mesa" transforma um item em pergunta aberta para todos.
-- **Minhas pendências:** os itens das saídas da reunião em nome dele.
-- **Compartilhar com a mesa:** a pauta é privada por padrão. Se o diretor quiser, ele a compartilha, e ela aparece para todos em "Pautas da reunião", no topo da aba Saídas. Na reunião ao vivo, a pauta sincroniza na hora e pode voltar a ser privada a qualquer momento.
+- **Minhas pendências:** os itens das anotações da reunião em nome dele.
+- **Compartilhar com a mesa:** a pauta é privada por padrão. Se o diretor quiser, ele a compartilha, e ela aparece para todos em "Pautas da reunião", no topo da aba Anotações da reunião. Na reunião ao vivo, a pauta sincroniza na hora e pode voltar a ser privada a qualquer momento.
 
 No protótipo, troque o papel no menu do topo para ver a página de cada um.
 
@@ -104,7 +104,7 @@ No protótipo, troque o papel no menu do topo para ver a página de cada um.
 
 **Ata automática:**
 
-- O botão **"Gerar ata da reunião"** monta a ata com resumo da semana, decisões (com responsável e indicador), pendências, perguntas abertas, destaques (cartões marcados, comentários e insights) e pautas compartilhadas.
+- O botão **"Gerar ata da reunião"** monta a ata com resumo da semana, decisões (com responsável e indicador), pendências, destaques (cartões marcados, comentários e insights) e pautas compartilhadas.
 - A IA escreve só o resumo e os destaques. Decisões e responsáveis vêm direto do que foi registrado, sem reescrita.
 - Na reunião ao vivo, a ata fica publicada para todos. O botão "Copiar texto" leva a ata para um e-mail. Na versão final, ela será enviada automaticamente.
 
@@ -166,7 +166,7 @@ Ao lado do título da semana, setas ‹ › e a fileira de semanas do mês (01�
 - **O resumo acompanha:** as barras do mês passam a contar "até o dia 18" (ou 11, ou 4), e os números do topo são os daquela semana.
 - **Para a frente, só até a semana em pauta:** a próxima aparece apagada, com "26–31 · segunda": ela só existe quando a Controladoria publicar.
 - **Anotações por semana:** marcas e notas feitas num número do arquivo ficam presas àquela semana e não se misturam com as da semana em pauta.
-- **O que não muda:** Insights, Saídas da reunião e o Meu jogo seguem na semana em pauta. O arquivo serve para olhar e comparar, não para refazer a reunião.
+- **O que não muda:** Insights, Anotações da reunião e o Meu jogo seguem na semana em pauta. O arquivo serve para olhar e comparar, não para refazer a reunião.
 - **Limite do protótipo:** só pedidos, produção e faturamento guardam as quatro semanas de outubro, e um cartão avisa isso. Na versão real, cada edição fica guardada inteira, com as anotações e as decisões daquela terça.
 
 ## Quem recebe o quê (versão 11)
@@ -183,6 +183,31 @@ Na bancada da Controladoria, um bloco define o jogo de cada pessoa. A regra fica
 - **Vale até mudar:** a configuração acompanha as próximas edições; a Controladoria não refaz o jogo toda semana.
 
 Substitui a lista fixa de "quem pode ver o caixa detalhado" que estava no código. Quem decide passa a ser a Controladoria, como no papel.
+
+## Relatórios e Anotações da reunião (versão 12)
+
+### Relatórios: os números separados, em tabela
+
+Uma aba nova, **Relatórios**, com um submenu: **POI · Lucro líquido · POI de funcionários · Ranking · Fluxo de caixa**. São os mesmos números dos cartões, separados como no jogo de papel, para quem quer ler linha a linha.
+
+- **POI:** faturamento (MI, ME e total), entrada de pedidos, produção e carteira por filial, com previsto, realizado, % do previsto, 2025 e variação. Um seletor troca entre **a semana** e **o mês até o dia**.
+- **Lucro líquido:** LL % por marca, mercado interno e externo, com total, acumulado do ano e 2025.
+- **POI de funcionários:** diretos, indiretos, total, afastados e variação na semana por unidade; áreas de apoio; afastados por motivo.
+- **Ranking:** linhas por pares, com marca, categoria e margem.
+- **Fluxo de caixa:** resumo (saldo inicial, entradas, saídas, saldo final) e, para quem a Controladoria liberou, linha a linha.
+- **Continua tudo ligado:** cada número da tabela é um número vivo (marca, nota). O seletor de semana vale aqui também. Um relatório que a Controladoria tirou do jogo de alguém aparece com o aviso "não está no seu jogo".
+- **Por que tabela aqui:** os cartões continuam sendo a porta de entrada. A tabela é a lupa: atende o hábito de anos de leitura linha a linha, sem obrigar ninguém a começar por ela.
+
+### Anotações da reunião: um bloco único + ata
+
+"Saídas da reunião" virou **Anotações da reunião**. Em vez de três colunas, um bloco só:
+
+- **Duas categorias:** **Decisão** e **Pendência**. Perguntas abertas passam a ser pendências (alguém precisa trazer a resposta). Um toque na etiqueta troca a categoria.
+- **Escrever:** escolhe a categoria, escreve, escolhe o responsável.
+- **Gravar a conversa:** o microfone transcreve a fala. Ao parar, a IA separa o que foi decisão e o que ficou pendente, com responsável quando a fala indica. Ninguém anota nada sem conferir: os itens aparecem como sugestão, com categoria e responsável editáveis, e só entram com "Anotar".
+- **Filtros:** Tudo · Decisões · Pendências. Os itens concluídos descem para o fim.
+- **Ata ao lado:** o resumo da ata fica visível ao lado das anotações, com "Abrir ata" e "Gerar de novo".
+- **Sem microfone** (por exemplo, numa visualização sem permissão de áudio), dá para colar a transcrição e a IA separa do mesmo jeito.
 
 ## Limites do protótipo
 

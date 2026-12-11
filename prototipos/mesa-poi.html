@@ -208,6 +208,50 @@ main{padding-bottom:170px;min-height:100vh}
 .minesub{margin:8px 0 0;color:var(--muted);font-size:.92rem}
 .sechead.gap,.cols.gap{margin-top:30px}
 .cols.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 16px;padding:4px;background:var(--surface);box-shadow:var(--shadow);border-radius:999px;width:max-content;max-width:100%}
+.rtabs::-webkit-scrollbar{display:none}
+.rtabs button{flex:none;border:0;background:transparent;border-radius:999px;padding:8px 14px;font-size:.88rem;color:var(--muted);min-height:36px}
+.rtabs button[aria-pressed="true"]{background:var(--dark);color:var(--on-dark)}
+.rsec{background:var(--surface);border-radius:26px;box-shadow:var(--shadow);padding:18px 18px 14px;margin:0 0 14px}
+.rsec .rhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;justify-content:space-between;margin:0 0 8px}
+.rsec h3{margin:0;font-size:1rem;font-weight:500}.rsec .rnote{font-size:.78rem;color:var(--muted)}
+.rgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.rgrid2 .rsec{margin:0}
+.tscroll{overflow-x:auto;margin:0 -18px;padding:0 18px}
+table.rt{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+.rt th{font-weight:400;font-size:.74rem;color:var(--muted);text-align:right;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.rt th:first-child,.rt td:first-child{text-align:left;padding-left:0}
+@media (max-width:700px){.rt th:first-child,.rt td:first-child{position:sticky;left:0;background:var(--solid);z-index:1}}
+.rt td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.rt td:first-child{white-space:normal;min-width:120px}
+.rt tr.tot td{font-weight:500;border-bottom:0;border-top:2px solid var(--line)}
+.rt tr.grp td{font-size:.76rem;color:var(--muted);padding-top:14px;border-bottom:0}
+.rt tr.sub td{font-weight:500}
+.rt .ok{color:var(--ok)}.rt .bad{color:var(--bad)}.rt .warn{color:var(--warn)}
+.rt tbody tr:hover td{background:var(--bg2)}
+.rmsg{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:14px 16px;margin:0 0 14px;font-size:.88rem}
+.anot{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.anot{grid-template-columns:minmax(0,1fr)}}
+.capbox{background:var(--bg2);border-radius:20px;padding:12px;margin:0 0 12px}
+.caprow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 8px}
+.capbox .add{display:flex;gap:6px}.capbox .add input{flex:1;min-width:0}
+.capbox .add select{border:0;background:var(--solid);border-radius:999px;font-size:.8rem;padding:0 8px;max-width:120px}
+.recbtn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:8px 14px;background:var(--solid);font-size:.86rem;min-height:36px;color:var(--ink)}
+.recbtn[aria-pressed="true"]{background:var(--bad);color:#fff}
+.recbtn[aria-pressed="true"] svg{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.recbox{margin-top:10px;background:var(--solid);border-radius:16px;padding:12px;font-size:.88rem}
+.recbox textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;padding:8px;font:inherit;background:var(--bg2);color:var(--ink);box-sizing:border-box}
+.recbox .live{color:var(--muted);font-style:italic}
+.sug{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.kchip{border:0;border-radius:999px;font-size:.72rem;padding:3px 9px;white-space:nowrap}
+.kchip.decisao{background:var(--dark);color:var(--on-dark)}.kchip.pendencia{background:var(--warn-soft);color:var(--ink)}
+.fchips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 4px}
+.fchips button{border:0;border-radius:999px;padding:5px 11px;font-size:.78rem;background:var(--track);color:var(--muted);min-height:30px}
+.fchips button[aria-pressed="true"]{background:var(--dark);color:var(--on-dark)}
+.item .head{display:flex;gap:8px;align-items:flex-start}
+.anot-ata h3{margin:0 0 6px;font-size:1rem;font-weight:500}
+.anot-ata .resumo{font-size:.9rem;line-height:1.45}
+.anot-ata .dactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 @media (max-width:860px){.cols.two{grid-template-columns:minmax(0,1fr)}}
 .col .sub{margin:-4px 0 10px;color:var(--muted);font-size:.8rem}
 .prep{border:0;background:var(--yellow);color:var(--on-yellow);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:500;display:inline-flex;gap:6px;align-items:center}
@@ -399,8 +443,9 @@ main{padding-bottom:170px;min-height:100vh}
     <nav class="nav" aria-label="Seções">
       <button type="button" data-tab="minha" aria-pressed="false">Meu jogo <span class="n" id="n-minha" hidden></span></button>
       <button type="button" data-tab="semana" aria-pressed="true">Semana</button>
+      <button type="button" data-tab="relatorios" aria-pressed="false">Relatórios</button>
       <button type="button" data-tab="insights" aria-pressed="false">Insights <span class="n" id="n-insights" hidden></span></button>
-      <button type="button" data-tab="saidas" aria-pressed="false">Saídas da reunião <span class="n" id="n-saidas" hidden></span></button>
+      <button type="button" data-tab="saidas" aria-pressed="false">Anotações da reunião <span class="n" id="n-saidas" hidden></span></button>
     </nav>
     <div class="right">
       <button type="button" class="pillbtn iconly" id="buscabtn" aria-label="Buscar no histórico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
@@ -483,15 +528,32 @@ main{padding-bottom:170px;min-height:100vh}
     <div class="bento two" id="answers" aria-live="polite"></div>
   </section>
 
+  <section data-pane="relatorios" hidden>
+    <div class="sechead"><div><h2>Relatórios</h2><p>Os mesmos números da semana, separados como no jogo de papel. Toque em qualquer número para marcar ou anotar.</p></div></div>
+    <div class="rtabs" id="rtabs" role="group" aria-label="Relatório"></div>
+    <div id="rel"></div>
+  </section>
   <section data-pane="saidas" hidden>
     <div id="pautas-wrap" hidden>
       <div class="sechead"><h2>Pautas da reunião</h2><p>O que cada diretor escolheu compartilhar antes de terça.</p></div>
       <div class="bento" id="pautas"></div>
     </div>
-    <div id="ata-banner"></div>
-    <div class="sechead" id="outs-head"><div><h2>Saídas da reunião</h2><p id="outs-sub"></p></div>
-      <button type="button" class="atabtn" id="gerar-ata">Gerar ata da reunião</button></div>
-    <div class="cols" id="outs"></div>
+    <div class="sechead" id="outs-head"><div><h2>Anotações da reunião</h2><p id="outs-sub"></p></div></div>
+    <div class="anot">
+      <div class="col anot-main">
+        <div class="capbox">
+          <div class="caprow">
+            <div class="seg" id="anot-k" role="group" aria-label="Categoria"><button type="button" data-k="decisao" aria-pressed="true">Decisão</button><button type="button" data-k="pendencia" aria-pressed="false">Pendência</button></div>
+            <button type="button" class="recbtn" id="rec" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="rec-l">Gravar a conversa</span></button>
+          </div>
+          <form class="add" id="anot-form" autocomplete="off"><input type="text" id="anot-in" placeholder="Escreva uma decisão" aria-label="Nova anotação"><select id="anot-who" aria-label="Responsável"></select><button aria-label="Adicionar">+</button></form>
+          <div class="recbox" id="rec-box" hidden></div>
+        </div>
+        <div class="fchips" id="anot-f" role="group" aria-label="Filtrar"></div>
+        <div id="outs"></div>
+      </div>
+      <div class="col anot-ata" id="ata-banner"></div>
+    </div>
   </section>
 </main>
 
@@ -542,7 +604,7 @@ const CAIXA={semana:"19–25/10",previsto:{entradas:236.0,saidas:231.5},resumo:{
 CAIXA_ESTR.forEach(g=>g.l.forEach(([l,v])=>CAIXA.detalhe[l]=v));
 const PODE_CAIXA_DETALHADO=["Sr. Roberto"]; // padrão; a Controladoria muda em "Quem recebe o quê"
 const JOGADORES=["Rodrigo","Sr. Roberto","João","Maribel","Clóvis","Luiz","Miran"];
-const EXCL=[["todo","O que está aberto na mesa","Itens abertos das saídas, por responsável"],["caixa","Informativo do caixa","Saldo operacional, capital de giro e aplicações"],["mp","Matéria-prima","Consumo e disponível contra 2025"],["carteira","Carteira por mês de entrega","Pares em carteira por mês"],["devol","Devoluções em transportadora","Saldo, entradas e saídas"]];
+const EXCL=[["todo","O que está aberto na mesa","Pendências abertas das anotações, por responsável"],["caixa","Informativo do caixa","Saldo operacional, capital de giro e aplicações"],["mp","Matéria-prima","Consumo e disponível contra 2025"],["carteira","Carteira por mês de entrega","Pares em carteira por mês"],["devol","Devoluções em transportadora","Saldo, entradas e saídas"]];
 let CFGP="João";
 function recebe(papel){const r=(edicao().receb||{})[papel]||{};const ex=PAPEIS[papel]?.extra;
   return{off:new Set(r.off||[]),extras:new Set(r.extras||(ex?[ex]:[])),caixa:r.caixa||(PODE_CAIXA_DETALHADO.includes(papel)?"detalhado":"resumo")}}
@@ -968,6 +1030,77 @@ DETALHES.proximas=()=>{const p=projecao();return[
 function apostaHTML(){const v=S.apostas?.[S.user];return`<div class="dblock"><h4>Sua aposta para 26–31</h4><p class="meta2">Registre quanto você acha que entra. Na semana que vem, a mesa compara a sua aposta, a previsão e o realizado.</p>
   <div class="add"><input type="text" inputmode="decimal" id="aposta-in" placeholder="R$ mi, por exemplo 70,5" value="${v!=null?esc(nf(v,1)):""}"><button type="button" data-aposta aria-label="Registrar aposta">+</button></div>${v!=null?`<p class="meta2">Sua aposta: R$ ${esc(nf(v,1))} mi · a previsão: R$ ${mi(projecao().lo)}–${mi(projecao().hi)} mi.</p>`:""}</div>`}
 
+/* ---------- relatórios em tabela ---------- */
+const REL=[["poi","POI"],["ll","Lucro líquido"],["pessoas","POI de funcionários"],["ranking","Ranking"],["caixa","Fluxo de caixa"]];
+const REL_PECAS={poi:["faturamento","pedidos","carteira","producao"],ll:["ll"],pessoas:["pessoas"],ranking:["ranking"],caixa:["caixa"]};
+let RMODO="semana";
+
+function relDisp(){const ids=new Set(baseMine().map(c=>c.id));return k=>REL_PECAS[k].some(id=>ids.has(id))}
+function rtable(cid,cols,rows,opt){opt=opt||{};
+  const cell=(r,c,j)=>{const v=r.c[j];if(v==null||v==="")return"<td></td>";const o=typeof v==="object"?v:{t:String(v)};
+    const inner=o.nv===false||!cid?`<span class="${o.k||""}">${esc(o.t)}</span>`:nvSpan(cid,`${r.l} · ${c}`,o.t,o.k||"");return`<td>${inner}</td>`};
+  return`<div class="tscroll"><table class="rt"><thead><tr><th>${esc(opt.first||"")}</th>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>
+    ${rows.map(r=>r.grp?`<tr class="grp"><td colspan="${cols.length+1}">${esc(r.grp)}</td></tr>`:`<tr class="${r.cls||""}"><td>${esc(r.l)}</td>${cols.map((c,j)=>cell(r,c,j)).join("")}</tr>`).join("")}
+  </tbody></table></div>`;
+}
+const vsCell=(a,b)=>{const d=dlt(a,b);return{t:sg(d),k:toneD(d)}};
+const pvCell=(a,b)=>{const p=pct(a,b);return{t:p+"%",k:toneP(p)}};
+function relPOI(V,disp){
+  const mes=RMODO==="mes",ws=[0,1,2,3].filter(w=>mes?w<=V:w===V);
+  const sf=(B,k,i)=>ws.reduce((t,w)=>t+B[w][k][i],0),st=(B,k)=>ws.reduce((t,w)=>t+tot(B,w,k),0);
+  const per=mes?`mês até o dia ${SEMFIM[V]}`:`semana ${SEM[V]}`;
+  const linhas=(B,div,dec)=>[...FIL.map((f,i)=>{const p=sf(B,0,i),r=sf(B,1,i),a=sf(B,2,i);return{l:`${f[1]} · ${f[0]}`,c:[nf(p/div,dec),nf(r/div,dec),pvCell(r,p),nf(a/div,dec),vsCell(r,a)]}}),
+    (()=>{const p=st(B,0),r=st(B,1),a=st(B,2);return{l:"Total",cls:"tot",c:[nf(p/div,dec),nf(r/div,dec),pvCell(r,p),nf(a/div,dec),vsCell(r,a)]}})()];
+  const COLS=["Previsto","Realizado","% do previsto","2025","vs 2025"];
+  const fs=k=>ws.reduce((t,w)=>t+FAT[k].real[w],0),fp=k=>ws.reduce((t,w)=>t+FAT[k].prev[w],0),fa=k=>ws.reduce((t,w)=>t+FAT[k].a25[w],0);
+  const fatRow=(l,k)=>({l,c:[nf(fp(k)/1e6,1),nf(fs(k)/1e6,1),pvCell(fs(k),fp(k)),nf(fa(k)/1e6,1),vsCell(fs(k),fa(k))]});
+  const fT={p:fp("mi")+fp("me"),r:fs("mi")+fs("me"),a:fa("mi")+fa("me")};
+  const sec=(id,titulo,nota,html)=>disp(id)?`<div class="rsec"><div class="rhead"><h3>${titulo}</h3><span class="rnote">${nota}</span></div>${html}</div>`:"";
+  return`<div class="rhead" style="margin:0 0 12px"><div class="seg" role="group" aria-label="Período" style="width:max-content;max-width:100%"><button type="button" data-rmodo="semana" aria-pressed="${!mes}">Semana ${SEM[V]}</button><button type="button" data-rmodo="mes" aria-pressed="${mes}">Mês até o dia ${SEMFIM[V]}</button></div></div>
+    ${sec("faturamento","Faturamento",`R$ mi · ${per}`,rtable("r-fat"+(mes?"m":"")+V,COLS,[fatRow("Mercado interno","mi"),fatRow("Mercado externo","me"),{l:"Total",cls:"tot",c:[nf(fT.p/1e6,1),nf(fT.r/1e6,1),pvCell(fT.r,fT.p),nf(fT.a/1e6,1),vsCell(fT.r,fT.a)]}],{first:"Mercado"}))}
+    ${sec("pedidos","Entrada de pedidos por filial",`R$ mi · ${per}`,rtable("r-ped"+(mes?"m":"")+V,COLS,linhas(PED,1e6,2),{first:"Filial"}))}
+    ${sec("producao","Produção por filial",`mil pares · ${per}`,rtable("r-prod"+(mes?"m":"")+V,COLS,linhas(PROD,1e3,0),{first:"Filial"}))}
+    ${V===W?sec("carteira","Carteira de pedidos por filial","pares e valor · posição atual",rtable("r-cart",["Mil pares","Há um ano","Variação","Valor, R$ mi"],[...FIL.map((f,i)=>({l:`${f[1]} · ${f[0]}`,c:[nf(CART.qAtual[i]/1e3,0),nf(CART.qAnt[i]/1e3,0),vsCell(CART.qAtual[i],CART.qAnt[i]),nf(CART.vAtual[i]/1e6,1)]})),
+      {l:"Total",cls:"tot",c:[nf(sum(CART.qAtual)/1e3,0),nf(sum(CART.qAnt)/1e3,0),vsCell(sum(CART.qAtual),sum(CART.qAnt)),nf(sum(CART.vAtual)/1e6,1)]}],{first:"Filial"})):""}`;
+}
+function relLL(){
+  const row=([l,v])=>({l,c:[{t:sg(Math.round(v*10)/10).replace(".",","),k:v<0?"bad":v<2?"warn":"ok"}]});
+  return`<div class="rgrid2"><div class="rsec"><div class="rhead"><h3>Mercado interno</h3><span class="rnote">LL % por marca · semana</span></div>${rtable("r-llmi",["LL %"],[...LL.mi.map(row),{l:"Total MI",cls:"tot",c:[{t:nf(LL.totMI,1)+"%",k:"ok"}]},{l:"Acumulado do ano",c:[{t:nf(LL.acumMI,1)+"%"}]},{l:"Mesmo período de 2025",c:[{t:nf(LL.anoAntMI,1)+"%",k:LL.anoAntMI<0?"bad":""}]}],{first:"Marca"})}</div>
+    <div class="rsec"><div class="rhead"><h3>Mercado externo</h3><span class="rnote">LL % por marca · semana</span></div>${rtable("r-llme",["LL %"],[...LL.me.map(row),{l:"Total ME",cls:"tot",c:[{t:nf(LL.totME,1)+"%",k:"ok"}]}],{first:"Marca"})}</div></div>`;
+}
+function relPessoas(){
+  const rows=FIL.map((f,i)=>({l:`${f[1]} · ${f[0]}`,c:[nf(PESSOAS.dir[i]),nf(PESSOAS.ind[i]),nf(PESSOAS.dir[i]+PESSOAS.ind[i]),nf(PESSOAS.afast[i]),{t:(PESSOAS.varSem[i]>0?"+":PESSOAS.varSem[i]<0?"−":"")+Math.abs(PESSOAS.varSem[i]),k:PESSOAS.varSem[i]<0?"warn":""}]}));
+  const D=sum(PESSOAS.dir),I=sum(PESSOAS.ind),V=sum(PESSOAS.varSem);
+  rows.push({l:"Total das fábricas",cls:"tot",c:[nf(D),nf(I),nf(D+I),nf(sum(PESSOAS.afast)),{t:(V>=0?"+":"−")+Math.abs(V),k:V<0?"warn":""}]});
+  const adm=PESSOAS_ADM.map(([l,d,i])=>({l,c:[nf(d),nf(i),nf(d+i)]}));
+  return`<div class="rsec"><div class="rhead"><h3>Funcionários por unidade</h3><span class="rnote">${esc(CORTES.rh)}</span></div>${rtable("r-pes",["Diretos","Indiretos","Total","Afastados","Na semana"],rows,{first:"Unidade"})}</div>
+    <div class="rgrid2"><div class="rsec"><div class="rhead"><h3>Áreas de apoio</h3><span class="rnote">fora das fábricas</span></div>${rtable("r-pesadm",["Diretos","Indiretos","Total"],adm,{first:"Área"})}</div>
+    <div class="rsec"><div class="rhead"><h3>Afastados por motivo</h3><span class="rnote">fábricas</span></div>${rtable("r-pesaf",["Pessoas"],PESSOAS.motivos.map(([l,v])=>({l,c:[nf(v)]})),{first:"Motivo"})}</div></div>`;
+}
+function relRanking(){
+  const rs=[...RANKING].sort((a,b)=>b.p-a.p);
+  return`<div class="rsec"><div class="rhead"><h3>Ranking de vendas</h3><span class="rnote">semana ${SEM[W]} · ${RANKING_CHECK.linhas} linhas no relatório, as ${rs.length} maiores aqui</span></div>
+    ${rtable("r-rank",["Marca","Categoria","Pares","Margem"],rs.map((r,i)=>({l:`${i+1}. ${r.l}`,c:[{t:r.m,nv:false},{t:r.c,nv:false},nf(r.p),{t:r.mg+"%",k:r.mg<0?"bad":r.mg<10?"warn":"ok"}]})),{first:"Linha"})}</div>`;
+}
+function relCaixa(){
+  if(!pecaRecebida("caixa"))return`<div class="rmsg">O fluxo de caixa desta semana ainda não chegou do Financeiro. Todos são avisados quando chegar.</div>`;
+  const r=CAIXA.resumo,pv=CAIXA.previsto,det=!ehDiretor()||recebe(S.user).caixa==="detalhado";
+  const res=rtable("r-cxres",["Previsto","Realizado","vs previsto"],[{l:"Saldo inicial",c:["",nf(r.saldo_inicial,1),""]},{l:"Entradas",c:[nf(pv.entradas,1),nf(r.entradas,1),vsCell(r.entradas,pv.entradas)]},{l:"Saídas",c:[nf(pv.saidas,1),nf(r.saidas,1),{t:sg(dlt(r.saidas,pv.saidas)),k:r.saidas>pv.saidas?"bad":"ok"}]},{l:"Saldo final",cls:"tot",c:["",nf(r.saldo_final,1),""]}],{first:"R$ mi"});
+  const linhas=[];CAIXA_ESTR.forEach(g=>{linhas.push({grp:g.g});g.l.forEach(([l,v])=>linhas.push({l,c:[{t:nf(v,1),k:v<0?"bad":""}]}));linhas.push({l:g.tot[0],cls:"sub",c:[{t:nf(g.tot[1],1),k:g.tot[1]<0?"bad":"ok"}]})});
+  return`<div class="rsec"><div class="rhead"><h3>Resumo do caixa</h3><span class="rnote">R$ mi · semana ${CAIXA.semana}</span></div>${res}</div>
+    ${det?`<div class="rsec"><div class="rhead"><h3>Linha a linha</h3><span class="rnote">R$ mi · estrutura do Excel do Financeiro</span></div>${rtable("r-cxdet",["Realizado"],linhas,{first:"Linha"})}</div>`:`<div class="rmsg">O detalhamento linha a linha não está no seu jogo. Quem define é a Controladoria.</div>`}`;
+}
+function renderRel(){
+  const el=document.getElementById("rel");if(!el)return;
+  if(!REL.some(([k])=>k===S.rtab))S.rtab="poi";
+  const disp=relDisp(),k=S.rtab;
+  document.getElementById("rtabs").innerHTML=REL.map(([id,l])=>`<button type="button" data-rtab="${id}" aria-pressed="${id===k}">${esc(l)}</button>`).join("");
+  if(!disp(k)){el.innerHTML=`<div class="rmsg">Este relatório não está no seu jogo nesta semana. Quem define é a Controladoria.</div>`;return}
+  const hist=k==="poi"?"":(arquivo()?`<div class="rmsg">No protótipo, este relatório só tem a semana em pauta (${SEMLONG[W]} de outubro).</div>`:"");
+  const ds=new Set(baseMine().map(c=>c.id));
+  el.innerHTML=hist+({poi:()=>relPOI(VIEW,id=>ds.has(id)),ll:relLL,pessoas:relPessoas,ranking:relRanking,caixa:relCaixa})[k]();
+}
+
 /* ---------- explodir: uma filial ---------- */
 function filialCard(i){
   const n=FIL[i][1],r=PED[VIEW][1][i],pv=PED[VIEW][0][i],a=PED[VIEW][2][i];
@@ -1078,7 +1211,7 @@ function personalCards(){
   if(xs.has("todo")){const ab=outs().filter(o=>!o.done);const by={};ab.forEach(o=>{by[o.who]=(by[o.who]||0)+1});
     const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([l,v])=>({l:l==="—"?"Sem dono":l,v,t:l==="—"?"warn":"info",txt:String(v)}));
     out.push({id:"x-todo",dark:true,kicker:"O que está aberto na mesa",tone:ab.some(o=>o.who==="—")?"warn":"ok",excl:true,
-    sentence:ab.length?`Há ${ab.length} ${ab.length>1?"itens abertos":"item aberto"} nas saídas da reunião${by["—"]?`, ${by["—"]} sem responsável`:""}. Vale fechar ou dar dono antes de terça.`:"Nada aberto nas saídas da reunião.",
+    sentence:ab.length?`Há ${ab.length} ${ab.length>1?"itens abertos":"item aberto"} nas anotações da reunião${by["—"]?`, ${by["—"]} sem responsável`:""}. Vale fechar ou dar dono antes de terça.`:"Nada aberto nas anotações da reunião.",
     big:String(ab.length),bigU:"itens abertos",chips:[],ev:rows.length?{cap:["Abertos por responsável",""],rows}:null})}
   return out;
 }
@@ -1257,10 +1390,10 @@ function renderWeek(){
   const tg=document.getElementById("wk-tag");tg.textContent=arq?"Arquivo":"Em pauta";tg.classList.toggle("arq",arq);
   document.getElementById("wk-dots").innerHTML=SEM.map((s,w)=>`<button type="button" data-wk="${w}" aria-pressed="${w===v}">${s}${w===W?" · em pauta":""}</button>`).join("")+`<button type="button" disabled title="A próxima edição sai na segunda, 26 de outubro">26–31 · segunda</button>`;
   const ab=document.getElementById("arqbar");ab.hidden=!arq;
-  if(arq)document.getElementById("arq-txt").textContent=`Você está vendo a semana de ${SEMLONG[v]} como foi para a mesa. Insights, saídas e o Meu jogo seguem na semana em pauta.`;
+  if(arq)document.getElementById("arq-txt").textContent=`Você está vendo a semana de ${SEMLONG[v]} como foi para a mesa. Insights, anotações e o Meu jogo seguem na semana em pauta.`;
   renderHero();
 }
-function setWeek(v){VIEW=Math.max(0,Math.min(W,v));if(TAB!=="semana")setTab("semana");if(OPEN&&!String(OPEN).startsWith("__"))OPEN=null;renderWeek();renderCards();renderPub();renderDrawer()}
+function setWeek(v){VIEW=Math.max(0,Math.min(W,v));if(TAB!=="semana"&&TAB!=="relatorios")setTab("semana");renderRel();if(OPEN&&!String(OPEN).startsWith("__"))OPEN=null;renderWeek();renderCards();renderPub();renderDrawer()}
 function renderHero(){
   const V=VIEW,fim=SEMFIM[V];
   const mR=mtd(PED,1,V),mP=mtd(PED,0,V),rR=mtd(PROD,1,V),rP=mtd(PROD,0,V);
@@ -1315,26 +1448,70 @@ function renderMesa(){
     </div>
     <p class="meta2">${fora.length?`Fora da mesa nesta reunião: ${esc(fora.join(", "))}.`:"Todos os diretores estão na mesa."}${live()?" Quem está conectado aparece em verde.":""}</p>`;
 }
+let OFILT="tudo";
+const kindOf=o=>o.k==="decisao"?"decisao":"pendencia";
+const KLABEL={decisao:"Decisão",pendencia:"Pendência"};
 function renderOuts(){
-  const list=outs();
-  document.getElementById("outs").innerHTML=KINDS.map(([k,label])=>{
-    const items=list.filter(o=>o.k===k);
-    return `<div class="col"><h3><span>${label}</span><span class="n">${items.filter(o=>!o.done).length}</span></h3>
-      ${items.length?items.map(o=>`<div class="item${o.done?" done":""}" data-out="${esc(o.id)}">
+  const list=outs(),n={tudo:list.length,decisao:list.filter(o=>kindOf(o)==="decisao").length,pendencia:list.filter(o=>kindOf(o)==="pendencia").length};
+  document.getElementById("anot-f").innerHTML=[["tudo","Tudo"],["decisao","Decisões"],["pendencia","Pendências"]].map(([k,l])=>`<button type="button" data-ofilt="${k}" aria-pressed="${OFILT===k}">${l} · ${n[k]}</button>`).join("");
+  const ws=document.getElementById("anot-who");if(ws&&!ws.options.length)ws.innerHTML=DIRETORES.map(d=>`<option>${esc(d)}</option>`).join("");
+  const items=list.filter(o=>OFILT==="tudo"||kindOf(o)===OFILT).sort((a,b)=>(a.done?1:0)-(b.done?1:0));
+  document.getElementById("outs").innerHTML=items.length?items.map(o=>{const k=kindOf(o);return`<div class="item${o.done?" done":""}" data-out="${esc(o.id)}">
         <input type="checkbox" ${o.done?"checked":""} aria-label="Concluir">
-        <span class="t" contenteditable="true">${esc(o.t)}</span>
+        <div class="head"><button type="button" class="kchip ${k}" data-swk="${k==="decisao"?"pendencia":"decisao"}" title="Trocar para ${KLABEL[k==="decisao"?"pendencia":"decisao"]}">${KLABEL[k]}</button><span class="t" contenteditable="true">${esc(o.t)}</span></div>
         <div class="meta"><select aria-label="Responsável" data-f="who">${DIRETORES.map(d=>`<option ${d===o.who?"selected":""}>${esc(d)}</option>`).join("")}</select>${o.from?`<span>${esc(o.from)}</span>`:""}${live()&&o.by?`<span>por ${esc(who(o.by))}</span>`:""}</div>
         ${k==="decisao"?acompHTML(o):""}
-      </div>`).join(""):`<div class="empty">Nada ainda.</div>`}
-      <form class="add" data-add="${k}"><input type="text" id="add-${k}" placeholder="Adicionar"><button aria-label="Adicionar">+</button></form></div>`}).join("");
-  document.getElementById("outs-sub").textContent=live()?"Compartilhado com todos na reunião. O que ficar aberto volta na semana que vem.":"O que a mesa decidiu e quem leva adiante. O que ficar aberto volta na semana que vem.";
+      </div>`}).join(""):`<div class="empty">${list.length?"Nada nesta categoria.":"Nada anotado ainda. Escreva acima ou toque em “Gravar a conversa”."}</div>`;
+  document.getElementById("outs-sub").textContent=live()?"Um lugar só para o que a mesa decidiu e o que ficou pendente, compartilhado com todos. O que ficar aberto volta na semana que vem.":"Um lugar só para o que a mesa decidiu e o que ficou pendente. O que ficar aberto volta na semana que vem.";
   const ps=sharedPautas();
   document.getElementById("pautas-wrap").hidden=!ps.length;
   document.getElementById("outs-head").classList.toggle("gap",!!ps.length);
   document.getElementById("pautas").innerHTML=ps.map(p=>{const nome=live()?(p.by===LIVE.me?"Você":(LIVE.names[p.by]||p.papel||"Alguém")):p.papel;
     return `<div class="pauta-card"><h3>Pauta de ${esc(nome)}</h3><p class="sub">${esc(live()&&p.papel?p.papel+" · ":"")}${p.itens.filter(i=>!i.done).length} ponto${p.itens.filter(i=>!i.done).length===1?"":"s"} em aberto</p>
       <ul>${p.itens.map(i=>`<li class="${i.done?"done":""}">${esc(i.t)}</li>`).join("")}</ul></div>`}).join("");
-  const open=list.filter(o=>!o.done).length,n=document.getElementById("n-saidas");n.hidden=!open;n.textContent=open;
+  const open=list.filter(o=>!o.done).length,c=document.getElementById("n-saidas");c.hidden=!open;c.textContent=open;
+}
+/* gravação: a fala vira decisões e pendências */
+let DICT=null,DICT_TARGET="ask";
+const REC={on:false,text:"",partial:"",sugs:null,busy:false,manual:false};
+const EXEMPLO_FALA="Então fica decidido que a gente mantém o ritmo da fábrica até a carteira de novembro fechar. João, você acompanha isso. Maribel precisa trazer na semana que vem o plano comercial para Novo Hamburgo. Vamos liberar os pedidos travados de Candelária ainda esta semana. Clóvis vai conferir com o Financeiro a diferença do caixa antes de terça.";
+function separarLocal(txt){
+  const out=[];for(const x of separarFrases(txt)){const m=x.t.match(/^([A-ZÁÉÍÓÚÂÊÔÃÕÇ][\wÀ-ú. ]{1,20}), voc[eê] (acompanha|cuida|leva|fica com)/);
+    if(m&&out.length){const nm=DIRETORES.find(d=>d!=="—"&&m[1].includes(d.replace("Sr. ","")));if(nm){out.at(-1).who=nm;continue}}out.push(x)}
+  return out;
+}
+function separarFrases(txt){
+  return txt.split(/(?<=[.!?;])\s+|\n+/).map(x=>x.trim()).filter(x=>x.length>12).map(t=>{
+    const k=/decid|fica (definido|combinado|decidido)|vamos|aprovad|mant[eé]m|manter|libera/i.test(t)?"decisao":"pendencia";
+    const w=DIRETORES.find(d=>d!=="—"&&t.includes(d.replace("Sr. ","")))||"—";
+    return{k,t:t.replace(/^(ent[aã]o|e|bom|ok)[, ]+/i,"").replace(/^fica decidido que (a gente )?/i,"").replace(/^./,c=>c.toUpperCase()),who:w,on:true}});
+}
+async function separar(txt){
+  txt=(txt||"").trim();if(!txt){REC.sugs=null;renderRec();return}
+  REC.busy=true;renderRec();let its=null;
+  try{if(sample&&S.online){const r=await sample.json(`${ESTILO}
+Abaixo está a transcrição de um trecho da reunião semanal da diretoria (POI). Separe em itens curtos, um por assunto, e classifique cada um:
+- "decisao": algo que a mesa decidiu ou combinou;
+- "pendencia": algo que alguém precisa fazer, verificar ou trazer depois.
+Responsável: um destes nomes, se a fala indicar: ${DIRETORES.filter(d=>d!=="—").join(", ")}; senão "—". Não invente nada que não esteja na fala.
+Responda com um único objeto JSON: {"itens":[{"k":"decisao"|"pendencia","t":"frase curta","who":"nome ou —"}]}
+
+TRANSCRIÇÃO: ${txt}`,{modelTier:"quick",cache:false});
+      if(Array.isArray(r?.itens))its=r.itens.filter(x=>x&&String(x.t||"").trim()).map(x=>({k:x.k==="decisao"?"decisao":"pendencia",t:String(x.t).trim(),who:DIRETORES.includes(x.who)?x.who:"—",on:true}))}}catch(e){}
+  REC.sugs=its&&its.length?its:separarLocal(txt);REC.busy=false;renderRec();
+}
+function renderRec(){
+  const box=document.getElementById("rec-box"),b=document.getElementById("rec");if(!box)return;
+  b.setAttribute("aria-pressed",String(REC.on));document.getElementById("rec-l").textContent=REC.on?"Parar e separar":"Gravar a conversa";
+  if(REC.on){box.hidden=false;box.innerHTML=`<b>Gravando.</b> Fale normalmente; ao parar, a IA separa o que foi decisão e o que ficou pendente.<p class="live">${esc((REC.text+" "+REC.partial).trim()||"Ouvindo…")}</p>`;return}
+  if(REC.busy){box.hidden=false;box.innerHTML=`<p class="live">Separando decisões e pendências…</p>`;return}
+  if(REC.sugs){box.hidden=false;const n=REC.sugs.filter(x=>x.on).length;
+    box.innerHTML=`<b>${REC.sugs.length?`Encontrei ${REC.sugs.length} ${REC.sugs.length>1?"itens":"item"} na fala.`:"Não encontrei decisões nem pendências na fala."}</b> Confira a categoria e o responsável antes de anotar.
+      ${REC.sugs.map((x,i)=>`<div class="sug"><input type="checkbox" data-sug-on="${i}" ${x.on?"checked":""} aria-label="Incluir"><button type="button" class="kchip ${x.k}" data-sug-k="${i}">${KLABEL[x.k]}</button><span>${esc(x.t)}</span><select data-sug-who="${i}" aria-label="Responsável">${DIRETORES.map(d=>`<option ${d===x.who?"selected":""}>${esc(d)}</option>`).join("")}</select></div>`).join("")}
+      <div class="dactions"><button type="button" class="atabtn" data-sug-add ${n?"":"disabled"}>Anotar ${n} ${n===1?"item":"itens"}</button><button type="button" class="act" data-sug-drop>Descartar</button></div>`;return}
+  if(REC.manual){box.hidden=false;box.innerHTML=`<p class="meta2">O microfone não está disponível nesta visualização. Cole ou escreva o que foi dito, e a IA separa do mesmo jeito.</p><textarea id="rec-txt" placeholder="Transcrição da conversa"></textarea>
+      <div class="dactions"><button type="button" class="atabtn" data-sep>Separar decisões e pendências</button><button type="button" class="act" data-exemplo>Usar um exemplo</button><button type="button" class="act" data-sug-drop>Fechar</button></div>`;return}
+  box.hidden=true;box.innerHTML="";
 }
 function renderMine(){
   const isCtrl=S.user==="Controladoria";
@@ -1357,18 +1534,20 @@ function renderMine(){
   document.getElementById("mine-pauta").innerHTML=`<div class="colhead"><h3>Minha pauta para terça</h3><div class="colbtns">
       <button type="button" class="sharebtn" id="sharepauta" aria-pressed="${!!m.shared}">${m.shared?"Compartilhada com a mesa":"Compartilhar com a mesa"}</button>
       <button type="button" class="prep" id="prep">${IC.spark}A IA sugere</button></div></div>
-    ${m.shared?`<p class="sharednote">Todos veem esta pauta na aba Saídas da reunião${live()?", ao vivo":""}.</p>`:`<p class="sub">Só você vê. Compartilhe se quiser que a mesa veja antes de terça. “Levar à mesa” transforma um item em pergunta aberta.</p>`}
+    ${m.shared?`<p class="sharednote">Todos veem esta pauta na aba Anotações da reunião${live()?", ao vivo":""}.</p>`:`<p class="sub">Só você vê. Compartilhe se quiser que a mesa veja antes de terça. “Levar à mesa” transforma um item em pergunta aberta.</p>`}
     ${m.pauta.length?m.pauta.map(p=>`<div class="item${p.done?" done":""}" data-pauta="${esc(p.id)}"><input type="checkbox" ${p.done?"checked":""} aria-label="Concluir"><span class="t">${esc(p.t)}</span>
       <div class="meta">${p.levado?`<span class="levado">Levado à mesa</span>`:`<button type="button" class="levar" data-levar="${esc(p.id)}">Levar à mesa</button>`}<button type="button" class="levar" data-delpauta="${esc(p.id)}" aria-label="Apagar item">Apagar</button></div></div>`).join(""):`<div class="empty">Nada ainda. Escreva abaixo ou peça sugestões à IA.</div>`}
     <form class="add" id="pauta-add"><input type="text" id="pauta-in" placeholder="O que você quer levar para a reunião"><button aria-label="Adicionar">+</button></form>`;
   document.getElementById("mine-pend").innerHTML=`<h3><span>Minhas pendências</span><span class="n">${minhas.filter(o=>!o.done).length}</span></h3>
-    <p class="sub">Itens das saídas da reunião em seu nome.</p>
+    <p class="sub">Pendências e decisões das anotações da reunião em seu nome.</p>
     ${minhas.length?minhas.map(o=>`<div class="item${o.done?" done":""}" data-mineout="${esc(o.id)}"><input type="checkbox" ${o.done?"checked":""} aria-label="Concluir"><span class="t">${esc(o.t)}</span><div class="meta"><span>${esc(({decisao:"Decisão",pendencia:"Pendência",pergunta:"Pergunta"})[o.k]||"")}</span>${o.from?`<span>${esc(o.from)}</span>`:""}</div></div>`).join(""):`<div class="empty">Nenhuma pendência em seu nome.</div>`}`;
   const n=document.getElementById("n-minha"),k=m.pauta.filter(p=>!p.done).length+minhas.filter(o=>!o.done).length;n.hidden=!k;n.textContent=k;
 }
 function ataAtual(){return live()?LIVE.ata:S.ata}
 function renderAtaBanner(){
   const a=ataAtual();const el=document.getElementById("ata-banner");
+  if(true){el.innerHTML=`<h3>Ata da reunião</h3>`+(a?`<p class="meta2">Gerada${live()&&a.by?` por ${esc(who(a.by))}`:""} às ${esc(new Date(a.at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}))}${a.fonte==="ia"?" com a IA":""}</p><p class="resumo">${esc(a.resumo)}</p><p class="meta2">${a.decisoes.length} ${a.decisoes.length===1?"decisão":"decisões"} · ${a.pendencias.length+(a.perguntas?.length||0)} ${a.pendencias.length+(a.perguntas?.length||0)===1?"pendência":"pendências"}</p><div class="dactions"><button type="button" class="act" id="abrir-ata">Abrir ata</button><button type="button" class="atabtn" id="gerar-ata">Gerar de novo</button></div>`
+    :`<p class="sub">A ata junta as anotações ao lado, o que foi marcado e comentado nos cartões e as pautas compartilhadas. A IA escreve o resumo; você revisa e copia.</p><div class="dactions"><button type="button" class="atabtn" id="gerar-ata">Gerar ata da reunião</button></div>`);return}
   el.innerHTML=a?`<div class="ata-banner"><span>Ata gerada${live()&&a.by?` por ${esc(who(a.by))}`:""} às ${esc(new Date(a.at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}))}${a.fonte==="ia"?" com a IA":""}.</span><button type="button" class="act" id="abrir-ata">Abrir ata</button></div>`:"";
 }
 function ataHTML(a){
@@ -1380,7 +1559,7 @@ function ataHTML(a){
     <h3>Resumo</h3><p class="resumo">${esc(a.resumo)}</p>
     <h3>Decisões</h3>${li(a.decisoes.map(d=>`${esc(d.t)}${resp(d.who)}${d.acomp?`<br><span class="muted">${esc(d.acomp)}</span>`:""}`))}
     <h3>Pendências</h3>${li(a.pendencias.map(d=>`${esc(d.t)}${resp(d.who)}`))}
-    <h3>Perguntas abertas</h3>${li(a.perguntas.map(d=>`${esc(d.t)}${resp(d.who)}`))}
+    ${a.perguntas?.length?`<h3>Perguntas abertas</h3>${li(a.perguntas.map(d=>`${esc(d.t)}${resp(d.who)}`))}`:""}
     <h3>Destaques da discussão</h3>${li(a.destaques.map(esc))}
     ${a.pautas?.length?`<h3>Pautas compartilhadas</h3>${li(a.pautas.map(p=>`<b>${esc(p.de)}:</b> ${esc(p.itens.join("; "))}`))}`:""}
     <div class="dactions"><button type="button" class="act" data-ata="copy">Copiar texto</button><button type="button" class="act" data-ata="regen">Gerar de novo</button></div>
@@ -1406,8 +1585,8 @@ function materialDaReuniao(){
   return{
     semana:[txt("pedidos"),txt("producao"),txt("carteira"),txt("queda")].filter(Boolean),
     decisoes:os.filter(o=>o.k==="decisao").map(o=>({t:o.t+(o.done?" (concluída)":""),who:o.who,acomp:acompTxt(o)})),
-    pendencias:os.filter(o=>o.k==="pendencia"&&!o.done).map(o=>({t:o.t,who:o.who})),
-    perguntas:os.filter(o=>o.k==="pergunta"&&!o.done).map(o=>({t:o.t,who:o.who})),
+    pendencias:os.filter(o=>o.k!=="decisao"&&!o.done).map(o=>({t:o.t,who:o.who})),
+    perguntas:[],
     marcados,comentarios,insights,participantes,
     pautas:sharedPautas().map(p=>({de:live()?(LIVE.names[p.by]||p.papel||"Alguém"):p.papel,itens:p.itens.filter(i=>!i.done).map(i=>i.t)})).filter(p=>p.itens.length)};
 }
@@ -1427,10 +1606,9 @@ MATERIAL: ${JSON.stringify(m)}`,{modelTier:"quick",signal:ctl.signal,cache:false
       if(typeof r?.resumo==="string"&&r.resumo.trim()){resumo=r.resumo.trim();fonte="ia"}
       if(Array.isArray(r?.destaques)&&r.destaques.length)destaques=r.destaques.map(String).slice(0,5);
     }
-  }catch(e){if(e?.code==="cancelled"){btn.disabled=false;btn.textContent="Gerar ata da reunião";return}}
+  }catch(e){if(e?.code==="cancelled"){renderAtaBanner();return}}
   const ata=plain({at:Date.now(),fonte,resumo,destaques,decisoes:m.decisoes,pendencias:m.pendencias,perguntas:m.perguntas,pautas:m.pautas,participantes:m.participantes});
   if(live()){ata.by=LIVE.me;await guard(()=>LIVE.db.doc(`${P}/estado/ata`).set(ata));LIVE.ata=ata}else{S.ata=ata;save()}
-  btn.disabled=false;btn.textContent="Gerar ata da reunião";
   renderAtaBanner();OPEN="__ata";renderDrawer();
   setHint(live()?"Ata publicada para todos na reunião.":"Ata pronta. Você pode copiar o texto.");
 }
@@ -1542,7 +1720,7 @@ function applyScale(){
 const isEditing=()=>{const a=document.activeElement;return !!a&&(a.isContentEditable||a.tagName==="INPUT"||a.tagName==="TEXTAREA")&&!!a.closest("#drawer,#outs,#mine-pauta,#nvpop")};
 function renderAll(){
   if(isEditing()){LIVE.dirty=true;renderLive();return}
-  LIVE.dirty=false;if(NVP)renderNV();renderTV();renderPub();renderPresenting();renderCards();renderExtras();renderOuts();renderAtaBanner();renderMine();renderDrawer();renderLive();renderNet();applyScale();
+  LIVE.dirty=false;if(NVP)renderNV();renderTV();renderPub();renderPresenting();renderCards();renderRel();renderExtras();renderOuts();renderAtaBanner();renderMine();renderDrawer();renderLive();renderNet();applyScale();
 }
 let schedT=0;
 function sched(){
@@ -1607,7 +1785,7 @@ function makeTools(trace){
 function anotarLocal(q){
   if(!/^(anot|registr|combin)/i.test(q))return false;
   addOuts([{k:"pendencia",t:q.replace(/^(anota|anote|registra|registre|combina|combinado)\s+(que\s+)?/i,""),who:DIRETORES.find(d=>q.includes(d))||"—"}],"Anotado por "+S.user);
-  setHint("Anotado nas saídas da reunião.");return true;
+  setHint("Anotado nas anotações da reunião.");return true;
 }
 async function ask(q,key){
   q=(q||"").trim();if(!q)return;
@@ -1634,7 +1812,7 @@ async function ask(q,key){
     const card=clean(r?.card);
     await addOuts(r?.itens,`Da pergunta de ${S.user}: ${q}`);
     if(card)await actAddExtra({kind:"ia",q,card,trace});
-    setHint(card?"Resposta na mesa. Toque em “Como chegou nessa resposta” para ver as consultas.":"Registrado nas saídas da reunião.");
+    setHint(card?"Resposta na mesa. Toque em “Como chegou nessa resposta” para ver as consultas.":"Registrado nas anotações da reunião.");
   }catch(e){
     pending="";renderExtras();
     if(e?.code==="cancelled")return;
@@ -1795,8 +1973,29 @@ document.getElementById("pres-toggle").addEventListener("click",()=>{S.presentin
 document.getElementById("pres-off").addEventListener("click",()=>{S.presenting=false;save();renderAll();setHint("Você saiu da Mesa. Sua tela voltou a ser só sua.")});
 document.querySelectorAll("[data-peca]").forEach(b=>b.addEventListener("click",()=>actPeca("caixa",b.dataset.peca==="1")));
 document.querySelector('[data-pane="minha"]').addEventListener("change",e=>{const s=e.target.closest("[data-seat]");if(s)actMesa(s.dataset.seat,s.value)});
-document.getElementById("gerar-ata").addEventListener("click",gerarAta);
-document.getElementById("ata-banner").addEventListener("click",e=>{if(e.target.closest("#abrir-ata")){OPEN="__ata";renderDrawer()}});
+document.getElementById("ata-banner").addEventListener("click",e=>{if(e.target.closest("#abrir-ata")){OPEN="__ata";renderDrawer()}if(e.target.closest("#gerar-ata"))gerarAta()});
+document.getElementById("rtabs").addEventListener("click",e=>{const b=e.target.closest("[data-rtab]");if(!b)return;S.rtab=b.dataset.rtab;save();renderRel()});
+document.getElementById("rel").addEventListener("click",e=>{const b=e.target.closest("[data-rmodo]");if(b){RMODO=b.dataset.rmodo;renderRel()}});
+document.getElementById("anot-k").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;document.querySelectorAll("#anot-k [data-k]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));document.getElementById("anot-in").placeholder=b.dataset.k==="decisao"?"Escreva uma decisão":"Escreva uma pendência"});
+document.getElementById("anot-form").addEventListener("submit",async e=>{e.preventDefault();const inp=document.getElementById("anot-in"),t=inp.value.trim();if(!t)return;
+  const k=document.querySelector('#anot-k [aria-pressed="true"]').dataset.k;inp.value="";await actAddOut({k,t,who:document.getElementById("anot-who").value,done:false,from:"Anotado por "+S.user});setHint(`${KLABEL[k]} anotada.`)});
+document.getElementById("anot-f").addEventListener("click",e=>{const b=e.target.closest("[data-ofilt]");if(b){OFILT=b.dataset.ofilt;renderOuts()}});
+document.getElementById("rec").addEventListener("click",()=>{
+  if(REC.on){DICT?.stop();return}
+  if(!DICT){REC.manual=true;REC.sugs=null;renderRec();document.getElementById("rec-txt")?.focus();return}
+  REC.text="";REC.partial="";REC.sugs=null;DICT_TARGET="anot";
+  DICT.start({language:"pt-BR"}).then(()=>{REC.on=true;renderRec()}).catch(()=>{DICT_TARGET="ask";REC.manual=true;renderRec()});
+});
+document.getElementById("rec-box").addEventListener("click",async e=>{
+  if(e.target.closest("[data-exemplo]")){document.getElementById("rec-txt").value=EXEMPLO_FALA;return}
+  if(e.target.closest("[data-sep]")){const t=document.getElementById("rec-txt").value;REC.manual=false;await separar(t);return}
+  const k=e.target.closest("[data-sug-k]");if(k){const x=REC.sugs[+k.dataset.sugK];x.k=x.k==="decisao"?"pendencia":"decisao";renderRec();return}
+  if(e.target.closest("[data-sug-drop]")){REC.sugs=null;REC.manual=false;renderRec();return}
+  if(e.target.closest("[data-sug-add]")){const its=REC.sugs.filter(x=>x.on);REC.sugs=null;renderRec();
+    await addOuts(its,`Gravação das ${new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}`);setHint(`${its.length} ${its.length===1?"item anotado":"itens anotados"} da gravação.`)}
+});
+document.getElementById("rec-box").addEventListener("change",e=>{const on=e.target.closest("[data-sug-on]"),w=e.target.closest("[data-sug-who]");
+  if(on){REC.sugs[+on.dataset.sugOn].on=on.checked;renderRec()}if(w)REC.sugs[+w.dataset.sugWho].who=w.value});
 document.getElementById("drawer").addEventListener("click",async e=>{
   const b=e.target.closest("[data-ata]");if(!b)return;
   if(b.dataset.ata==="close")closeCard();
@@ -1810,9 +2009,9 @@ minePane.addEventListener("submit",e=>{if(e.target.id!=="pauta-add")return;e.pre
 minePane.addEventListener("click",e=>{
   if(e.target.closest("#prep")){prepPauta();return}
   if(e.target.closest("#sharepauta")){const m=meu();m.shared=!m.shared;save();syncPauta();renderMine();renderOuts();
-    setHint(m.shared?"Sua pauta está visível para a mesa na aba Saídas da reunião.":"Sua pauta voltou a ser só sua.");return}
+    setHint(m.shared?"Sua pauta está visível para a mesa na aba Anotações da reunião.":"Sua pauta voltou a ser só sua.");return}
   const lv=e.target.closest("[data-levar]");if(lv){const p=meu().pauta.find(x=>x.id===lv.dataset.levar);if(!p)return;p.levado=true;save();
-    actAddOut({k:"pergunta",t:p.t,who:S.user,done:false,from:`Pauta de ${S.user}`}).then(renderMine);setHint("Levado à mesa: virou pergunta aberta nas saídas da reunião.");return}
+    actAddOut({k:"pendencia",t:p.t,who:S.user,done:false,from:`Pauta de ${S.user}`}).then(renderMine);setHint("Levado à mesa: virou pendência nas anotações da reunião.");return}
   const dp=e.target.closest("[data-delpauta]");if(dp){const m=meu();m.pauta=m.pauta.filter(x=>x.id!==dp.dataset.delpauta);save();syncPauta();renderMine();renderOuts()}
 });
 minePane.addEventListener("change",e=>{
@@ -1839,7 +2038,7 @@ document.addEventListener("click",e=>{
   else if(act==="back"){OPEN=c.parent;renderDrawer()}
   else if(act==="delnote")actDelNote(id,b.dataset.n);
   else if(act==="why"){closeCard();ask(`Explique o porquê desta leitura e o que está por trás dela: "${text}"`)}
-  else if(act==="topend"){addOuts([{k:"pendencia",t:"Ver: "+text,who:"—"}],c.kicker);setHint("Virou pendência nas saídas da reunião.")}
+  else if(act==="topend"){addOuts([{k:"pendencia",t:"Ver: "+text,who:"—"}],c.kicker);setHint("Virou pendência nas anotações da reunião.")}
   else if(act==="foco"){actFoco(id);closeCard();setHint("Quem segue a apresentação foi levado para este cartão.")}
   else if(act==="hide"){S.hidden[id]=true;save();closeCard();renderCards()}
   else if(act==="drop"){closeCard();actDropExtra(id)}
@@ -1859,15 +2058,13 @@ document.addEventListener("focusout",e=>{
   if(it){const id=it.closest(".item").dataset.out,o=outs().find(x=>x.id===id),t=it.textContent.trim();if(o&&t&&t!==o.t)actUpdOut(id,{t})}
   setTimeout(()=>{if(LIVE.dirty&&!isEditing())renderAll()},60);
 });
+document.getElementById("outs").addEventListener("click",e=>{const b=e.target.closest("[data-swk]");if(!b)return;const id=b.closest(".item").dataset.out;actUpdOut(id,{k:b.dataset.swk});setHint(`Agora é ${KLABEL[b.dataset.swk].toLowerCase()}.`)});
 document.getElementById("outs").addEventListener("change",e=>{
   const row=e.target.closest(".item");if(!row)return;const id=row.dataset.out;
   if(e.target.type==="checkbox")actUpdOut(id,{done:e.target.checked});else if(e.target.dataset.f==="ind"){const v=e.target.value;const ind=indOf(v);actUpdOut(id,ind?{ind:v,base:{w:W,v:ind.v(W)}}:{ind:null,base:null});setHint(ind?"A decisão passa a ser conferida nas próximas edições.":"Indicador removido.")}
   else if(e.target.tagName==="SELECT")actUpdOut(id,{who:e.target.value});
 });
-document.getElementById("outs").addEventListener("submit",async e=>{
-  e.preventDefault();const f=e.target.closest("[data-add]");const inp=f.querySelector("input");const t=inp.value.trim();if(!t)return;inp.value="";inp.blur();
-  await actAddOut({k:f.dataset.add,t,who:"—",done:false});
-});
+
 
 renderWeek();
 document.getElementById("wk-prev").addEventListener("click",()=>setWeek(VIEW-1));
@@ -1886,12 +2083,14 @@ renderAll();
   if(room){LIVE.room=room;room.onPeers(ch=>{LIVE.peers=ch.peers;if(live())sched()},()=>{})}
   if(S.liveOn&&LIVE.db)enterLive();
   if(d){
-    const mic=document.getElementById("mic"),inp=document.getElementById("ask");mic.hidden=false;
-    d.onFinal(({text})=>{inp.value=(inp.value+text).replace(/^\s+/,"")});
-    d.onPartial(({text})=>{inp.placeholder=text||"Ouvindo…"});
-    d.onState(({state})=>{const on=state!=="idle";mic.setAttribute("aria-pressed",String(on));
+    DICT=d;const mic=document.getElementById("mic"),inp=document.getElementById("ask");mic.hidden=false;
+    d.onFinal(({text})=>{if(DICT_TARGET==="anot"){REC.text=(REC.text+" "+text).trim();REC.partial="";renderRec();return}inp.value=(inp.value+text).replace(/^\s+/,"")});
+    d.onPartial(({text})=>{if(DICT_TARGET==="anot"){REC.partial=text||"";renderRec();return}inp.placeholder=text||"Ouvindo…"});
+    d.onState(({state})=>{const on=state!=="idle";
+      if(DICT_TARGET==="anot"){REC.on=on;if(!on){DICT_TARGET="ask";renderRec();separar(REC.text)}else renderRec();return}
+      mic.setAttribute("aria-pressed",String(on));
       if(!on){inp.placeholder="Pergunte ou peça: “por que Novo Hamburgo caiu?”, “anota que…”";if(inp.value.trim())document.getElementById("askform").requestSubmit()}});
-    mic.addEventListener("click",()=>{if(d.active())d.stop();else d.start({language:"pt-BR"}).catch(err=>{if(err?.code==="not_granted"||err?.code==="unavailable")mic.hidden=true})});
+    mic.addEventListener("click",()=>{if(d.active())d.stop();else{DICT_TARGET="ask";d.start({language:"pt-BR"}).catch(err=>{if(err?.code==="not_granted"||err?.code==="unavailable")mic.hidden=true})}});
   }
 })();
 </script>
