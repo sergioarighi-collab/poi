@@ -316,16 +316,6 @@ table.rt{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeri
 .presbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;background:var(--yellow);color:var(--on-yellow);border-radius:999px;padding:6px 6px 6px 16px;margin-top:12px;font-size:.84rem}
 .presbar .act{background:rgba(0,0,0,.08)}
 .mesa-card{background:var(--surface);border-radius:26px;box-shadow:var(--shadow);padding:18px 20px;margin-bottom:30px}
-.mesa-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,1.2fr) minmax(0,1fr);gap:12px;align-items:stretch;max-width:720px;margin:0 auto 8px}
-.lado-col{display:flex;flex-direction:column;gap:8px;justify-content:center}
-.tabua{border-radius:22px;background:var(--track);border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:.8rem;min-height:150px}
-.cab-row{grid-column:2;display:flex;justify-content:center}
-.seat{display:flex;flex-direction:column;gap:2px;background:var(--solid);border:1.5px solid var(--line);border-radius:14px;padding:6px 10px;font-size:.84rem;min-width:0}
-.seat .lado{font-size:.68rem;color:var(--muted)}
-.seat select{border:0;background:none;font-weight:500;padding:0;max-width:100%}
-.seat.cab{border-color:var(--bar-bad)}
-.seat.on{border-color:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
-@media (max-width:560px){.mesa-grid{grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr)}.tabua{font-size:0}}
 
 .iconly{padding:8px 10px}
 .ed .pecas{list-style:none;margin:6px 0 0;padding:0}
@@ -335,7 +325,7 @@ table.rt{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeri
 .peca .pbtns{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .peca .round{width:30px;height:30px;font-size:.85rem}
 .peca.off{opacity:.55}
-.col.ed.receb{grid-column:1/-1}
+.col.ed{grid-column:1/-1}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 28px;margin-top:6px}
 .rbox h4{margin:8px 0 0;font-size:.92rem;font-weight:500}.rbox h4.mt{margin-top:18px}.rbox>.meta2{margin:2px 0 6px}
 .rrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:.9rem}
@@ -347,7 +337,6 @@ table.rt{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeri
 .rfoot{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
 .wkdots.pessoas{margin-top:4px}
 .naorec{display:block;margin-top:6px;color:var(--muted)}
-.ed #mesa .mesa-grid{max-width:none}
 .confbox{display:flex;flex-direction:column;gap:2px;background:var(--ok-soft);border-radius:14px;padding:10px 12px;font-size:.8rem;margin:8px 0 4px}
 .confbox.warn{background:var(--warn-soft)}.confbox b{font-weight:500}
 .resultados{display:flex;flex-direction:column;gap:6px}
@@ -1143,8 +1132,7 @@ function edicaoHTML(){
       <div class="pbtns">${o?"":`<button type="button" class="round" data-mv="-1" data-pid="${esc(c.id)}" aria-label="Subir">↑</button><button type="button" class="round" data-mv="1" data-pid="${esc(c.id)}" aria-label="Descer">↓</button>`}
       ${c.conf==="fin"&&!pecaRecebida("caixa")?`<button type="button" class="levar" data-recebido="caixa">Marcar como recebido</button>`:""}
       <button type="button" class="levar" data-tg="${esc(c.id)}">${o?"Incluir":"Retirar"}</button></div></li>`}).join("")}</ol></div>
-    ${recebeHTML(ordem.filter(c=>!off.has(c.id)))}
-    <div class="col ed"><div class="colhead"><h3>Lugares da reunião</h3></div><p class="sub">Filial 20. Quem vai e onde senta; integrantes e lugares podem mudar a cada reunião.</p><div id="mesa"></div></div>`;
+    ${recebeHTML(ordem.filter(c=>!off.has(c.id)))}`;
 }
 function recebeHTML(pecas){
   const p=CFGP,r=recebe(p),nome=p==="Sr. Roberto"?"o Sr. Roberto":p;
@@ -1177,7 +1165,7 @@ const PAPEIS={
   "Clóvis":{foco:"Devoluções, produto pronto e a conferência do caixa com o Financeiro.",le:["caixa"],extra:"devol"},
   "Luiz":{foco:"Acompanhe a semana e fixe o que importa para a sua área.",le:[],extra:null},
   "Miran":{foco:"Acompanhe a semana e fixe o que importa para a sua área.",le:[],extra:null},
-  "Controladoria":{foco:"Você monta a edição da semana: as peças, a ordem, a mesa e a publicação. Os diretores veem só o resultado publicado.",le:[],extra:null}};
+  "Controladoria":{foco:"Você monta a edição da semana: as peças, a ordem, quem recebe o quê e a publicação. Os diretores veem só o resultado publicado.",le:[],extra:null}};
 // Estrutura das páginas 3, 5 e 6 do relatório; todos os valores são fictícios
 const DEVOL={"sem":["Sem. ant.","01–04","05–11","12–18","19–25"],"saldoQ":[131579,159716,173794,174595,197540],"saldoV":[6587697,8183540,10099554,8471472,10110467],"entQ":[19335,38217,86175,54996,76138],"saiQ":[28961,2449,58591,75158,40630]}; // FICTÍCIO
 const MP={"consumo":[8971933,27509350,24347502,31882784],"consumo25":[15894139,26054817,23575788,30399838],"disp":168687978,"disp25":162103361}; // FICTÍCIO
@@ -1294,13 +1282,6 @@ async function actFoco(id){if(live()){S.presenting=true;save();return guard(()=>
 async function actPeca(k,v){
   if(live())return guard(()=>LIVE.db.doc(`${P}/estado/pecas`).set({...(LIVE.pecas||{}),[k]:v,by:LIVE.me,at:Date.now()}));
   S.pecas??={};S.pecas[k]=v;save();renderAll();if(v)setHint("O fluxo de caixa chegou. O cartão já está atualizado para todos.");
-}
-const LUGARES=[["e1","Lado A"],["e2","Lado A"],["e3","Lado A"],["d1","Lado B"],["d2","Lado B"],["cab","Cabeceira"]];
-const MESA_PADRAO={cab:"Sr. Roberto",e1:"Rodrigo",e2:"João",e3:"Luiz",d1:"Maribel",d2:"Clóvis"};
-const mesaAtual=()=>({...MESA_PADRAO,...(live()?LIVE.mesa?.lugares:S.mesa)||{}});
-async function actMesa(seat,v){
-  if(live()){const ref=LIVE.db.doc(`${P}/estado/mesa`);return guard(()=>LIVE.mesa?ref.update({lugares:{[seat]:v}}):ref.set({lugares:{...mesaAtual(),[seat]:v}}))}
-  S.mesa={...mesaAtual(),[seat]:v};save();renderAll();
 }
 async function addOuts(items,from){
   for(const it of items||[]){
@@ -1451,20 +1432,6 @@ function acompHTML(o){
   const txt=a.nova?`Hoje: ${a.agora}${a.ind.u}. Confere na próxima edição.`:`Na decisão (${SEM[a.bw]}): ${a.bv}${a.ind.u} → agora (${SEM[W]}): ${a.agora}${a.ind.u}`;
   return`<div class="acomp">${sel}<span class="chip ${tone}">${esc(txt)}</span></div>`;
 }
-function renderMesa(){
-  const m=mesaAtual(),online=new Set(live()?LIVE.peers.map(p=>typeof p.presence?.papel==="string"?p.presence.papel:"").filter(Boolean):[]);
-  const seat=(k,lado)=>{const v=m[k]||"—";return`<label class="seat${k==="cab"?" cab":""}${online.has(v)?" on":""}"><span class="lado">${k==="cab"?"Presidência · cabeceira":esc(lado)}${online.has(v)?" · na reunião":""}</span>
-    <select data-seat="${k}" aria-label="Quem senta: ${esc(lado)}">${DIRETORES.map(d=>`<option ${d===v?"selected":""}>${esc(d)}</option>`).join("")}</select></label>`};
-  const sentados=new Set(Object.values(m)),fora=USUARIOS.filter(u=>u!=="Controladoria"&&!sentados.has(u));
-  const el=document.getElementById("mesa");if(!el)return;
-  el.innerHTML=`<div class="mesa-grid">
-      <div class="lado-col">${LUGARES.filter(([k])=>k[0]==="e").map(([k,l])=>seat(k,l)).join("")}</div>
-      <div class="tabua">Mesa</div>
-      <div class="lado-col">${LUGARES.filter(([k])=>k[0]==="d").map(([k,l])=>seat(k,l)).join("")}</div>
-      <div class="cab-row">${seat("cab","Cabeceira")}</div>
-    </div>
-    <p class="meta2">${fora.length?`Fora da mesa nesta reunião: ${esc(fora.join(", "))}.`:"Todos os diretores estão na mesa."}${live()?" Quem está conectado aparece em verde.":""}</p>`;
-}
 let OFILT="tudo";
 const kindOf=o=>o.k==="decisao"?"decisao":"pendencia";
 const KLABEL={decisao:"Decisão",pendencia:"Pendência"};
@@ -1535,7 +1502,7 @@ function renderMine(){
   document.querySelectorAll('[data-pane="minha"] [data-normal]').forEach(el=>el.hidden=isCtrl);
   const ed=document.getElementById("edicao");ed.hidden=!isCtrl;
   if(isCtrl){document.getElementById("mine-name").textContent="Controladoria";document.getElementById("mine-foco").textContent=PAPEIS.Controladoria.foco;
-    document.getElementById("mine-stats").innerHTML="";ed.innerHTML=edicaoHTML();renderMesa();
+    document.getElementById("mine-stats").innerHTML="";ed.innerHTML=edicaoHTML();
     const n=document.getElementById("n-minha");n.hidden=pecaRecebida("caixa");n.textContent="1";return}
   const papel=PAPEIS[S.user]||{foco:"",le:[]},m=meu();
   document.getElementById("mine-name").textContent=S.user;
@@ -1774,7 +1741,6 @@ async function enterLive(){
     LIVE.db.collection(`${P}/saidas`).onSnapshot(s=>{LIVE.outs=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.at||0)-(b.at||0));sched()},onErr),
     LIVE.db.doc(`${P}/estado/ata`).onSnapshot(d=>{LIVE.ata=d.exists?d.data():null;sched()},onErr),
     LIVE.db.doc(`${P}/estado/pecas`).onSnapshot(d=>{const before=!!LIVE.pecas?.caixa;LIVE.pecas=d.exists?d.data():null;if(!before&&LIVE.pecas?.caixa&&LIVE.ready)setHint("O fluxo de caixa chegou. O cartão já está atualizado para todos.");sched()},onErr),
-    LIVE.db.doc(`${P}/estado/mesa`).onSnapshot(d=>{LIVE.mesa=d.exists?d.data():null;sched()},onErr),
     LIVE.db.collection(`${P}/vnotas`).onSnapshot(s=>{LIVE.vnotes=s.docs.map(d=>({...d.data(),id:d.id}));sched()},onErr),
     LIVE.db.doc(`${P}/estado/flags`).onSnapshot(d=>{LIVE.flags=d.exists?d.data():null;sched()},onErr),
     LIVE.db.doc(`${P}/estado/edicao`).onSnapshot(d=>{LIVE.edicao=d.exists?d.data():null;sched()},onErr),
@@ -1992,7 +1958,6 @@ document.getElementById("drawer").addEventListener("click",e=>{const v=e.target.
 document.getElementById("pres-toggle").addEventListener("click",()=>{S.presenting=!S.presenting;save();renderAll();setHint(S.presenting?"Sua tela está na Mesa: anotações pessoais e o Meu jogo estão ocultos.":"Você saiu da Mesa. Sua tela voltou a ser só sua.")});
 document.getElementById("pres-off").addEventListener("click",()=>{S.presenting=false;save();renderAll();setHint("Você saiu da Mesa. Sua tela voltou a ser só sua.")});
 document.querySelectorAll("[data-peca]").forEach(b=>b.addEventListener("click",()=>actPeca("caixa",b.dataset.peca==="1")));
-document.querySelector('[data-pane="minha"]').addEventListener("change",e=>{const s=e.target.closest("[data-seat]");if(s)actMesa(s.dataset.seat,s.value)});
 document.getElementById("ata-banner").addEventListener("click",e=>{if(e.target.closest("#abrir-ata")){OPEN="__ata";renderDrawer()}if(e.target.closest("#gerar-ata"))gerarAta()});
 document.getElementById("rtabs").addEventListener("click",e=>{const b=e.target.closest("[data-rtab]");if(!b)return;S.rtab=b.dataset.rtab;save();renderRel()});
 document.getElementById("rel").addEventListener("click",e=>{const b=e.target.closest("[data-rmodo]");if(b){RMODO=b.dataset.rmodo;renderRel()}});

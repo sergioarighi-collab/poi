@@ -171,7 +171,7 @@ Legenda: ✅ respondida no protótipo · 🟡 parcialmente · ⬜ ainda não. Si
 | 14 | **Mostrar a todos o que estou vendo:** com e sem TV, quem assume a tela? | ✅ | Sem TV, cada tablet segue quem mostra. Com TV, a Mesa na TV mostra um cartão por vez em letra grande; ao vivo, a TV acompanha quem tocou por último em "Mostrar a todos" (é assim que a vez passa). |
 | 15 | **O que não vai para a tela:** como separar o que vai para a mesa do que é só de quem mostra? | ✅ | "Levar minha tela à Mesa": ao mostrar, as anotações pessoais e o Meu jogo ficam ocultos. |
 | 16 | **Sem internet:** o que precisa estar com o diretor antes da reunião? | 🟡 | A edição da semana fica no aparelho, e as perguntas entram numa fila. Falta definir o pacote offline da versão real. |
-| 17 | **Quem vai e onde senta:** como a Controladoria monta a mesa de cada reunião? | ✅ | "Lugares da reunião", no perfil da Controladoria: seis lugares e a cabeceira, editáveis, com quem está conectado em destaque. |
+| 17 | **Quem vai e onde senta:** como a Controladoria monta a mesa de cada reunião? | ✅ | Retirado na versão 14: a posição de cada um à mesa não muda o que cada diretor recebe. O que cada um recebe fica em "Quem recebe o quê". |
 
 ## Pontos em aberto
 

@@ -66,7 +66,7 @@ Código do protótipo: [`prototipos/mesa-poi.html`](../prototipos/mesa-poi.html)
 
 ## Meu jogo: uma página por diretor (versão 5)
 
-**Regra de nomes:** "meu jogo" é meu, "mesa" é de todos. Até a versão 9 esta camada se chamava "Minha mesa"; foi renomeada para não confundir com a Mesa compartilhada. Pelo mesmo motivo, "Mesa desta reunião" passou a ser "Lugares da reunião". "Mesa" ficou como o nome do momento em que todos olham a mesma coisa: "Abrir a Mesa na TV" (antes "modo TV") e "Levar minha tela à Mesa" (antes "modo apresentação").
+**Regra de nomes:** "meu jogo" é meu, "mesa" é de todos. Até a versão 9 esta camada se chamava "Minha mesa"; foi renomeada para não confundir com a Mesa compartilhada. Pelo mesmo motivo, "Mesa desta reunião" passou a ser "Lugares da reunião" (bloco retirado depois, na versão 14). "Mesa" ficou como o nome do momento em que todos olham a mesma coisa: "Abrir a Mesa na TV" (antes "modo TV") e "Levar minha tela à Mesa" (antes "modo apresentação").
 
 Três camadas, cada uma com um papel:
 
@@ -118,7 +118,6 @@ As perguntas do briefing ([briefing-design.md](briefing-design.md)) viraram func
 - **Núcleo completo:** faturamento (MI e ME), pessoas, ranking com volume e margem, e caixa resumido para todos; o Informativo do caixa é só da Presidência.
 - **Anotação "Só eu" ou "Mesa",** guardando o valor do número no momento em que foi escrita.
 - **Levar minha tela à Mesa:** ao mostrar o tablet aos outros, as anotações pessoais e o Meu jogo ficam ocultos. "Sair da Mesa" volta ao normal.
-- **Lugares da reunião:** a Controladoria define quem vai e onde senta (Filial 20: três lugares de um lado, dois do outro, Presidência na cabeceira).
 
 ## Leveza como regra (versão 8)
 
@@ -219,6 +218,10 @@ A aba Insights deixou de existir. O conteúdo dela foi dividido pela regra de no
 - **Quando a tela está na Mesa** (apresentando), a resposta já vai direto para todos.
 - **A ata** usa só o que está na Mesa; o que ficou em "Minhas perguntas" não entra.
 - **Por quê:** antes, na reunião ao vivo, toda pergunta aparecia para todos na hora. Agora o diretor pode testar uma pergunta e só mostrar o que vale a pena, o que deve deixar a diretoria mais à vontade para usar a IA. E as abas caem para quatro, que cabem no tablet sem rolar.
+
+## Sem posição das pessoas na mesa (versão 14)
+
+O bloco "Lugares da reunião" (quem senta em cada lugar da Filial 20) saiu do perfil da Controladoria. Quem senta onde não muda nada no que cada diretor recebe ou vê, e era mais uma coisa para a Controladoria manter a cada reunião. O que define o jogo de cada um continua em "Quem recebe o quê". A edição da semana passou a ocupar a largura toda.
 
 ## Limites do protótipo
 
