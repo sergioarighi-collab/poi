@@ -4,6 +4,30 @@
 
 > Protótipo navegável: https://claude.ai/artifact/7EF9MUmoHhztHvHTLC6m3A (privado; compartilhe pelo menu Share)
 
+## Estrutura atual (dezembro de 2026)
+
+As seções abaixo contam a história das versões. Hoje o protótipo está assim:
+
+| Área | Quando | Quem usa |
+|---|---|---|
+| **Planejamento** | Antes da reunião | Cada diretor, só para si: jogo completo, Conferência de dados, cards sugeridos pela IA, Montar card, pauta em ordem, o que ficou da reunião anterior, Minhas perguntas. Para a Controladoria, é a bancada de montagem e publicação da edição |
+| **Reunião** | Terça | A diretoria: Dados gerais, Pautas dos diretores, Semanas anteriores e Encerrar reunião. A Controladoria vê só Dados gerais e Semanas anteriores |
+| **Relatórios** | A qualquer momento | Cada um com os relatórios do seu jogo: dados sinalizados, perguntar à IA sobre um número, criar card a partir de linhas |
+| **Configuração da IA** | Quando precisar | Admin (ainda sem dono definido) e as preferências de cada diretor |
+
+Decisões tomadas com a diretoria do projeto:
+
+- A Controladoria monta e publica a edição, mas **não participa da reunião**. Quem conduz é **sempre o Rodrigo**.
+- Os diretores montam os próprios cards a partir do que a IA gera e do que a Controladoria publica. Os cards vão à reunião **sem validação** da Controladoria.
+- Todo card traz a **tag da tabela** de onde vem o dado e abre aquela parte do relatório.
+- Anotações em duas categorias: **Combinado** e **Pendência**. A pendência tem responsável e **não tem prazo**.
+- A ata é gerada pela IA no encerramento; quem conduz confere e encerra, e a **ata completa** vai automaticamente para os **e-mails do cadastro de login**, sem escolher destinatários.
+- A configuração da IA é uma **área de admin**; quem vai configurar ainda não está definido.
+
+Em aberto: a justificativa das surpresas do negócio fica só com o diretor da área? Hoje qualquer diretor pode justificar.
+
+Mapas da estrutura: [EAP](https://claude.ai/artifact/3JAx52Y9Vop7CYxWgS3K6k) (menus, blocos e ações) e [Jornada da semana](https://claude.ai/artifact/NhMPbrZTnxuV5WPr6RYLQ3) (o caminho por etapas e papéis). Cópias em [prototipos/](../prototipos/).
+
 ## A ideia
 
 Digitalizar as tabelas só muda o problema de lugar: a diretoria continuaria lendo linha a linha, agora numa tela. A Mesa do POI muda **o que a reunião faz**:
@@ -254,7 +278,7 @@ A área Reunião tem quatro partes:
 - **Dados gerais:** os cards da semana, como antes.
 - **Pautas dos diretores:** os cards que cada diretor levou, na ordem em que vai apresentar, com o "por que importa" e a tag da tabela de origem. Levar um card à reunião já compartilha a pauta. No protótipo, João, Maribel e Clóvis têm pautas de exemplo.
 - **Semanas anteriores:** a ata de cada reunião com resumo, números-chave, combinados e pendências. Abre a ata completa ou volta aos dados daquela semana.
-- **Encerrar reunião:** anotações em duas categorias, **Combinado** e **Pendência** (substitui "Decisão"). Quem conduz (sempre o Rodrigo) toca em "Encerrar e gerar a ata"; a IA escreve a ata completa (resumo, números da semana, combinados, pendências, destaques e pautas); ele confere, ajusta o resumo e toca em "Encerrar reunião e enviar ata". A ata vai para os e-mails do cadastro de login, sem escolher destinatários. No protótipo o envio é simulado.
+- **Encerrar reunião:** anotações em duas categorias, **Combinado** e **Pendência** (substitui "Decisão"); a pendência tem responsável e não tem prazo. Quem conduz (sempre o Rodrigo) toca em "Encerrar e gerar a ata"; a IA escreve a ata completa (resumo, números da semana, combinados, pendências, destaques e pautas); ele confere, ajusta o resumo e toca em "Encerrar reunião e enviar ata". A ata vai para os e-mails do cadastro de login, sem escolher destinatários. No protótipo o envio é simulado.
 
 Os outros diretores veem o andamento ("Rodrigo está conferindo a ata") e recebem a ata. A Controladoria não participa: na Reunião ela vê só Dados gerais e Semanas anteriores.
 

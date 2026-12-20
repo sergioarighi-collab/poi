@@ -1,0 +1,182 @@
+<title>Jornada da semana no Mesa POI</title>
+<meta name="claude:search" content="Fluxo da jornada do usuário no protótipo Mesa POI ao longo da semana: montagem da edição pela Controladoria, preparação do diretor, a reunião de terça, o fechamento com a ata e a semana seguinte. Um mapa em raias (Controladoria, Diretor, Todos na mesa) por etapa, e um passo a passo com anterior e próximo que mostra onde cada passo acontece na tela. Parece um mapa de jornada ou um fluxograma em raias.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a walkthrough for the project team and the directors
+   IDEA the week of the POI meeting as a swimlane journey; a token walks the path step by step
+   PICTURE the swimlane map (stages as chevrons, lanes as rows) with the current step lit, and a large step card above it
+   COLOUR the prototype's grey ground, near-black ink, its yellow for the director, dark for Controladoria, white outlined for the whole table
+   TYPE Outfit, the prototype's face
+   LAYOUT laptop: title and persona switch, step card full width, map beneath; phone: card first, map stacked by stage */
+:root{color-scheme:light dark;--bg:light-dark(#F2F2EF,#151516);--ink:light-dark(#222325,#ECECEC);--muted:light-dark(#6B6E73,#A0A4AA);--card:light-dark(#FFFFFF,#1F2022);--line:light-dark(#D9D9D4,#34363A);--yellow:light-dark(#FFD64A,#F2C93B);--on-yellow:light-dark(#2A2200,#231C00);--dark:light-dark(#222325,#ECECEC);--on-dark:light-dark(#F4F4F4,#151516);--tint:light-dark(#E8E8E4,#26282B)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+h1{font-weight:500;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.lead{margin:0;color:var(--muted);max-width:64ch}
+.seg{display:inline-flex;background:var(--tint);border-radius:999px;padding:4px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:15px;border:0;background:none;color:var(--ink);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--dark);color:var(--on-dark)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.who{display:flex;flex-direction:column;gap:6px}
+.who span{font-size:14px;color:var(--muted)}
+.step{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.4vw,28px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 28px;align-items:start}
+.sbig{display:flex;gap:18px;align-items:flex-start}
+.snum{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:500}
+.snum.c{background:var(--dark);color:var(--on-dark)}
+.snum.d{background:var(--yellow);color:var(--on-yellow)}
+.snum.m{background:var(--card);color:var(--ink);border:2px solid var(--ink)}
+.smeta{font-size:14px;color:var(--muted)}
+.step h2{margin:2px 0 6px;font-size:clamp(24px,3vw,32px);font-weight:500;line-height:1.1;letter-spacing:-.01em}
+.step p{margin:0;max-width:66ch}
+.where{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+.where b{font-size:14px;font-weight:500;margin-right:4px}
+.chip{font-size:14px;border-radius:999px;padding:4px 12px;background:var(--tint);color:var(--ink);text-decoration:none;white-space:nowrap}
+.chip:hover{outline:2px solid var(--yellow)}
+.next{font-size:14px;color:var(--muted);margin-top:10px}
+.nav{display:flex;gap:8px;align-items:center}
+.nav button{font:inherit;font-size:15px;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;background:var(--tint);color:var(--ink)}
+.nav button.go{background:var(--dark);color:var(--on-dark)}
+.nav button:disabled{opacity:.4;cursor:default}
+.prog{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.prog i{height:6px;border-radius:3px;background:var(--tint);position:relative;overflow:hidden}
+.prog i b{position:absolute;inset:0;width:var(--w);background:var(--yellow)}
+.map{margin-top:28px;display:grid;grid-template-columns:110px repeat(5,minmax(0,1fr));gap:8px}
+.stg{grid-row:1;background:var(--tint);padding:10px 14px 10px 22px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%);display:flex;flex-direction:column}
+.stg:first-of-type{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);padding-left:14px}
+.stg.on{background:var(--yellow);color:var(--on-yellow)}
+.stg b{font-weight:500}
+.stg span{font-size:13px;opacity:.8}
+.lane{grid-column:1;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:8px 0}
+.dot{flex:none;width:14px;height:14px;border-radius:50%}
+.dot.c{background:var(--dark)}
+.dot.d{background:var(--yellow)}
+.dot.m{border:2px solid var(--ink)}
+.cell{display:flex;flex-direction:column;gap:6px;padding:8px 0;border-top:1px dashed var(--line)}
+.box{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.3}
+.box:hover{border-color:var(--ink)}
+.box:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.box .k{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600}
+.box.c .k{background:var(--dark);color:var(--on-dark)}
+.box.d .k{background:var(--yellow);color:var(--on-yellow)}
+.box.m .k{border:1.5px solid var(--ink)}
+.box .lt{display:none;font-size:12px;color:var(--muted)}
+.box.on{background:var(--dark);color:var(--on-dark);border-color:var(--dark)}
+.box.on .k{background:var(--yellow);color:var(--on-yellow);border:0}
+.box.dim{opacity:.32}
+.box.done{border-color:color-mix(in srgb,var(--ink) 35%,var(--line))}
+.loop{margin-top:14px;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;gap:8px;align-items:center}
+.note{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);max-width:80ch}
+@media(max-width:999px){
+.map{display:block}
+.lane{display:none}
+.stg,.stg:first-of-type{clip-path:none;border-radius:12px;margin-top:18px;padding-left:14px}
+.stg:first-of-type{margin-top:0}
+.cell{border:0;padding:6px 0 0}
+.cell:empty{display:none}
+.box .lt{display:block}
+}
+@media(max-width:640px){.step{grid-template-columns:minmax(0,1fr)}.nav{justify-content:space-between}.snum{width:48px;height:48px;font-size:20px}}
+@media(prefers-reduced-motion:no-preference){.box,.stg,.prog i b{transition:background .2s,color .2s,opacity .2s,width .3s}}
+</style>
+
+<div class="band">
+<div class="in">
+  <div class="top">
+    <div>
+      <h1>Jornada da semana no Mesa POI</h1>
+      <p class="lead">O caminho de quem usa o sistema, da montagem da edição até a semana seguinte, nas áreas Planejamento, Reunião e Relatórios. Siga passo a passo ou toque em qualquer etapa do mapa.</p>
+    </div>
+    <div class="who">
+      <span>Seguir o caminho de</span>
+      <div class="seg" role="group" aria-label="Seguir o caminho de">
+        <button type="button" data-p="all">Todos</button>
+        <button type="button" data-p="d">Diretor</button>
+        <button type="button" data-p="c">Controladoria</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="step" id="step" aria-live="polite"></section>
+
+  <div class="map" id="map"></div>
+  <p class="loop">↻ Depois da etapa 5, a Controladoria monta a próxima edição e o ciclo recomeça.</p>
+  <div class="legend">
+    <span><i class="dot c"></i>Controladoria</span>
+    <span><i class="dot d"></i>Diretor</span>
+    <span><i class="dot m"></i>Diretoria na mesa</span>
+    <span>Os números entre parênteses nos botões de "Onde" são os da EAP.</span>
+  </div>
+  <p class="note">Fluxo baseado no protótipo atual. Os números do protótipo são fictícios. A reunião é presencial às terças, conduzida pelo Rodrigo; a Controladoria não participa. A última peça pode chegar na manhã da própria reunião.</p>
+</div>
+</div>
+
+<script>
+{
+const EAP="https://claude.ai/artifact/3JAx52Y9Vop7CYxWgS3K6k";
+const STG=[["Montagem","Antes da reunião"],["Planejamento","Até terça de manhã"],["Reunião","Terça, com a diretoria"],["Encerramento","Fim da reunião"],["Semana seguinte","Até a próxima terça"]];
+const LN={c:"Controladoria",d:"Diretor",m:"Diretoria na mesa"};
+const S=[
+{s:0,l:"c",t:"Recebe as peças",x:"Os relatórios chegam do sistema, do RH, do Comercial e do Financeiro. O sistema mostra o que já chegou e o que falta.",w:[[1,"Planejamento › Edição da semana"]]},
+{s:0,l:"c",t:"Confere os dados",x:"A IA aponta erros de dado. A Controladoria marca como conferido, corrige ou explica, e compara o Mapa Diário com o POI. Surpresas do negócio ficam para os diretores justificarem.",w:[[1,"Edição › Conferir erros de dado"]]},
+{s:0,l:"c",t:"Monta e publica a edição",x:"Escolhe e ordena as peças, define o que cada diretor recebe e publica. Se uma peça chega depois, marca como recebida e publica de novo. A Controladoria não participa da reunião.",w:[[1,"Edição › Publicar"]]},
+{s:1,l:"d",t:"Abre o Planejamento",x:"Vê o seu jogo completo, com cada relatório que recebe na semana. Só ele vê esta página.",w:[[1,"Planejamento › Seu jogo completo"]]},
+{s:1,l:"d",t:"Confere e justifica",x:"Na Conferência de dados, a IA mostra o que está fora do normal. O diretor escreve a justificativa, que vai junto para a reunião, e pode ver o dado na tabela.",w:[[1,"Planejamento › Conferência de dados"],[3,"Relatórios › Dados sinalizados"]]},
+{s:1,l:"d",t:"Escolhe os cards sugeridos",x:"A IA analisa cada página do jogo e sugere cards. Ele leva à reunião os que importam, com o porquê, e descarta o resto.",w:[[1,"Planejamento › Sugeridos pela IA"]]},
+{s:1,l:"d",t:"Monta os próprios cards",x:"Conversando com a IA, juntando números ou selecionando linhas no relatório. Revisa a frase e leva à pauta ou guarda como rascunho.",w:[[1,"Planejamento › Montar card"],[3,"Relatórios › Criar card"]]},
+{s:1,l:"d",t:"Pergunta e investiga",x:"Pergunta à IA na barra do pé da tela. A resposta fica só com ele e pode virar card da pauta.",w:[[9,"Barra de perguntas"],[1,"Planejamento › Minhas perguntas"]]},
+{s:1,l:"d",t:"Ordena a pauta e revisa o anterior",x:"Coloca os cards na ordem em que vai apresentar e revisa o que ficou combinado e pendente na reunião anterior.",w:[[1,"Planejamento › Sua pauta"],[1,"Da reunião anterior"]]},
+{s:2,l:"m",t:"Entram ao vivo",x:"Cada diretor toca em Reunião ao vivo, e a Mesa abre na TV da sala. Rodrigo conduz, sempre ele.",w:[[5,"Reunião ao vivo"],[6,"Perfil › Mesa na TV"]]},
+{s:2,l:"m",t:"Leem os dados gerais",x:"Os cartões da semana, iguais para todos. Marcas e notas aparecem na hora, com o nome de quem fez.",w:[[2,"Reunião › Dados gerais"]]},
+{s:2,l:"d",t:"Apresenta a sua pauta",x:"Cada diretor mostra os seus cards, na ordem que escolheu, com o porquê. Qualquer card abre a tabela de onde vem o dado.",w:[[2,"Reunião › Pautas dos diretores"],[3,"Relatórios"]]},
+{s:2,l:"m",t:"Consultam semanas anteriores",x:"Se precisar, abrem a ata e os números de semanas passadas.",w:[[2,"Reunião › Semanas anteriores"]]},
+{s:2,l:"m",t:"Anotam combinados e pendências",x:"Escrevendo ou gravando a conversa. A IA separa o que é combinado e o que é pendência, cada um com responsável. Pendência não tem prazo.",w:[[2,"Reunião › Anotar"]]},
+{s:3,l:"d",t:"Quem conduz encerra",x:"Rodrigo toca em Encerrar e gerar a ata. A IA escreve a ata completa: resumo, números, combinados, pendências, destaques e pautas.",w:[[2,"Reunião › Encerrar a reunião"]]},
+{s:3,l:"d",t:"Confere e envia a ata",x:"Rodrigo confere, ajusta o resumo e toca em Encerrar reunião e enviar ata. Ela vai para os e-mails do cadastro, sem escolher ninguém.",w:[[2,"Reunião › Encerrar a reunião"],[7,"Configuração da IA › Modelo da ata"]]},
+{s:3,l:"c",t:"Recebe a ata",x:"A Controladoria, que não esteve na reunião, recebe a ata por e-mail e vê em Semanas anteriores.",w:[[2,"Reunião › Semanas anteriores"]]},
+{s:4,l:"d",t:"Cumpre e marca como feito",x:"O que ficou em seu nome aparece em Da reunião anterior, no Planejamento. Ele resolve e marca como feito.",w:[[1,"Planejamento › Da reunião anterior"]]},
+{s:4,l:"m",t:"Acompanham os combinados",x:"Um combinado ligado a um indicador mostra o valor no dia e o de agora. O que ficou aberto volta na reunião seguinte.",w:[[2,"Reunião › Anotar"]]},
+{s:4,l:"d",t:"Consulta o histórico",x:"O seletor de semana abre as semanas passadas, e a busca encontra o que foi falado e combinado.",w:[[8,"Seletor de semana"],[4,"Buscar"]]},
+{s:4,l:"c",t:"Começa a nova edição",x:"As peças da nova semana começam a chegar e o ciclo volta para a montagem.",w:[[1,"Planejamento › Edição da semana"]]}
+];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+let P="all",cur=0;
+const vis=i=>P==="all"||S[i].l===P||S[i].l==="m";
+const path=()=>S.map((_,i)=>i).filter(vis);
+const map=document.getElementById("map"),card=document.getElementById("step");
+map.innerHTML=STG.map(([n,q],si)=>`<div class="stg" data-s="${si}" style="grid-column:${si+2}"><b>${si+1}. ${esc(n)}</b><span>${esc(q)}</span></div>`+
+  ["c","d","m"].map((l,li)=>{const ids=S.map((x,i)=>[x,i]).filter(([x])=>x.s===si&&x.l===l);
+    return`<div class="cell" style="grid-column:${si+2};grid-row:${li+2}">${ids.map(([x,i])=>`<button type="button" class="box ${l}" data-i="${i}"><span class="k">${i+1}</span><span><span class="lt">${esc(LN[l])}</span>${esc(x.t)}</span></button>`).join("")}</div>`}).join("")).join("")+
+  ["c","d","m"].map((l,li)=>`<div class="lane" style="grid-row:${li+2}"><i class="dot ${l}"></i>${esc(LN[l])}</div>`).join("");
+const render=()=>{
+  const p=path();if(!p.includes(cur))cur=p.find(i=>i>=cur)??p[0];
+  const k=p.indexOf(cur),x=S[cur],nx=S[p[k+1]];
+  const per=STG.map((_,si)=>{const all=p.filter(i=>S[i].s===si);const done=all.filter(i=>p.indexOf(i)<=k).length;return all.length?done/all.length:0});
+  card.innerHTML=`<div><div class="sbig"><div class="snum ${x.l}">${cur+1}</div><div>
+      <div class="smeta">Etapa ${x.s+1} · ${esc(STG[x.s][0])} · ${esc(LN[x.l])}</div>
+      <h2>${esc(x.t)}</h2><p>${esc(x.x)}</p>
+      <div class="where"><b>Onde</b>${x.w.map(([n,l])=>`<a class="chip" href="${EAP}#b${n}">(${n}) ${esc(l)}</a>`).join("")}</div>
+      <div class="next">${nx?`Depois: ${esc(nx.t)} (${esc(LN[nx.l])})`:"Fim da semana. O ciclo recomeça na montagem."}</div></div></div></div>
+    <div class="nav"><button type="button" id="prev" ${k===0?"disabled":""}>Anterior</button><span class="smeta">${k+1} de ${p.length}${P==="all"?"":P==="d"?" do diretor":" da Controladoria"}</span><button type="button" class="go" id="nextb">${k===p.length-1?"Recomeçar":"Próximo"}</button></div>
+    <div class="prog" aria-hidden="true">${per.map(v=>`<i><b style="--w:${Math.round(v*100)}%"></b></i>`).join("")}</div>`;
+  map.querySelectorAll(".box").forEach(b=>{const i=+b.dataset.i;b.classList.toggle("on",i===cur);b.classList.toggle("dim",!vis(i));b.classList.toggle("done",vis(i)&&p.indexOf(i)<k);b.setAttribute("aria-current",i===cur?"step":"false")});
+  map.querySelectorAll(".stg").forEach(s=>s.classList.toggle("on",+s.dataset.s===x.s));
+  document.querySelectorAll("[data-p]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.p===P)));
+  document.getElementById("prev").onclick=()=>go(-1);
+  document.getElementById("nextb").onclick=()=>go(1);
+};
+const go=d=>{const p=path(),k=p.indexOf(cur);cur=p[(k+d+p.length)%p.length];render()};
+map.addEventListener("click",e=>{const b=e.target.closest(".box");if(!b)return;const i=+b.dataset.i;if(!vis(i)){P="all"}cur=i;render();if(innerWidth<1000)card.scrollIntoView({behavior:"smooth",block:"start"})});
+document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{P=b.dataset.p;render()}));
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+render();
+}
+</script>

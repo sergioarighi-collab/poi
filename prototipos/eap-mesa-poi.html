@@ -1,0 +1,207 @@
+<title>EAP do Mesa POI</title>
+<meta name="claude:search" content="Estrutura analítica (EAP) do protótipo Mesa POI em linguagem simples: menus do cabeçalho, os blocos de cada menu e o que dá para fazer em cada bloco. Uma réplica do cabeçalho mostra onde fica cada menu; os blocos abrem ao toque. Parece uma árvore de escopo de projeto ou um organograma de funcionalidades.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a scope map for the project team
+   IDEA the product's own header is the root of the WBS; each pill branches into its blocks
+   PICTURE a faithful replica of the Mesa POI header with numbered pins, then the tree drawn as boxes and connectors
+   COLOUR light grey ground, near-black ink, the product's yellow for tabs, dark pills for header tools, white boxes
+   TYPE Outfit throughout (the prototype's face), weights 300 to 600
+   LAYOUT laptop: header replica full width, then three branches of 4, 3 and 2 columns; phone: one indented column */
+:root{color-scheme:light dark;--bg:light-dark(#F2F2EF,#151516);--ink:light-dark(#222325,#ECECEC);--muted:light-dark(#6B6E73,#A0A4AA);--card:light-dark(#FFFFFF,#1F2022);--line:light-dark(#D9D9D4,#34363A);--yellow:light-dark(#FFD64A,#F2C93B);--on-yellow:light-dark(#2A2200,#231C00);--dark:light-dark(#222325,#ECECEC);--on-dark:light-dark(#F4F4F4,#151516);--tint:light-dark(#E8E8E4,#26282B);--tag:light-dark(#EFEAD6,#3A3420);--tagi:light-dark(#5C4B00,#F2D77A)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1{font-weight:500;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.lead{margin:0;color:var(--muted);max-width:62ch}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.figs{display:flex;gap:28px}
+.fig b{display:block;font-size:34px;font-weight:400;line-height:1;letter-spacing:-.02em}
+.fig span{font-size:13px;color:var(--muted)}
+.hdr{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.brand{border:1.5px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:500}
+.navr{display:flex;flex-wrap:wrap;gap:4px;background:var(--tint);border-radius:999px;padding:4px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 14px;font-size:15px;color:var(--ink);text-decoration:none;background:none;white-space:nowrap}
+.navr .pill:first-child{background:var(--dark);color:var(--on-dark)}
+.pill:hover{outline:2px solid var(--yellow)}
+.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tools .pill{background:var(--tint)}
+.tools .live{background:var(--yellow);color:var(--on-yellow)}
+.pin{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:600;background:var(--yellow);color:var(--on-yellow)}
+.navr .pill:first-child .pin,.tools .live .pin{background:var(--card);color:var(--ink)}
+.under{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.under .pill{background:var(--card);border:1px solid var(--line)}
+.cap{margin:24px 0 8px;font-size:14px;color:var(--muted)}
+.hdr{margin-top:0}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:16px;align-items:center;margin-top:28px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step b{display:block;font-weight:500}
+.step span{font-size:14px;color:var(--muted);line-height:1.4}
+.sw{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:600}
+.l1s{background:var(--yellow)}
+.l2sw{background:var(--card);border:1.5px solid var(--line)}
+.l3sw{background:var(--tint);color:var(--ink)}
+.tbtn{font:inherit;font-size:15px;border:0;border-radius:999px;padding:10px 18px;min-height:44px;background:var(--dark);color:var(--on-dark);cursor:pointer;white-space:nowrap}
+.tbtn:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+@media(max-width:899px){.how{grid-template-columns:minmax(0,1fr)}.tbtn{justify-self:start}}
+.branch{margin-top:36px}
+.blabel{display:flex;gap:12px;align-items:baseline;margin-bottom:14px}
+.blabel h2{margin:0;font-size:22px;font-weight:500;letter-spacing:-.01em}
+.blabel p{margin:0;color:var(--muted);font-size:14px}
+.cols{display:grid;gap:18px;position:relative}
+.col{display:flex;flex-direction:column;gap:10px;position:relative}
+.l1{border-radius:16px;padding:14px 16px;background:var(--yellow);color:var(--on-yellow);position:relative;scroll-margin-top:16px}
+.l1.tool{background:var(--dark);color:var(--on-dark)}
+.l1.common{background:var(--card);color:var(--ink);border:1.5px solid var(--ink)}
+.l1 .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:13px;font-weight:600;background:color-mix(in srgb,currentColor 14%,transparent);margin-bottom:6px}
+.l1 h3{margin:0;font-size:20px;font-weight:500;line-height:1.15}
+.l1 p{margin:4px 0 0;font-size:14px;opacity:.85}
+.l2s{display:flex;flex-direction:column;gap:10px;margin-left:14px;padding-left:14px;border-left:1.5px solid var(--line)}
+.l2{background:var(--card);border:1px solid var(--line);border-radius:14px;position:relative}
+.l2::before{content:"";position:absolute;left:-15.5px;top:24px;width:15px;border-top:1.5px solid var(--line)}
+.l2 summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:10px;align-items:start;padding:12px 14px}
+.l2 summary::-webkit-details-marker{display:none}
+.l2 summary:focus-visible{outline:2px solid var(--yellow);outline-offset:2px;border-radius:14px}
+.l2 summary .n{font-size:13px;color:var(--muted);padding-top:2px;font-variant-numeric:tabular-nums}
+.tt b{font-weight:500;font-size:16px}
+.tt .o{display:block;font-size:14px;color:var(--muted);line-height:1.35;margin-top:2px}
+.tag{font-size:12px;border-radius:999px;padding:1px 8px;background:var(--tag);color:var(--tagi);white-space:nowrap}
+.cnt{min-width:26px;height:26px;border-radius:999px;background:var(--tint);display:grid;place-items:center;font-size:13px}
+.l2[open] .cnt{background:var(--dark);color:var(--on-dark)}
+.l2 ul{margin:0;padding:0 14px 12px 40px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.4}
+.l2 li::marker{color:var(--muted)}
+.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);max-width:80ch}
+@media(min-width:900px){
+.cols.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cols.k3{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cols.k2{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cols{padding-top:18px}
+.cols::before{content:"";position:absolute;top:0;left:var(--cl);right:var(--cr);border-top:1.5px solid var(--line)}
+.col::before{content:"";position:absolute;top:-18px;left:50%;height:18px;border-left:1.5px solid var(--line)}
+}
+@media(min-width:600px) and (max-width:899px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hdr{border-radius:18px}.figs{gap:20px}.fig b{font-size:28px}}
+</style>
+
+<div class="band">
+<div class="in">
+  <div class="top">
+    <div>
+      <h1>EAP do Mesa POI</h1>
+      <p class="lead">O sistema dividido em partes: primeiro os menus, depois os blocos de cada menu e, dentro de cada bloco, o que dá para fazer.</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+
+  <p class="cap">Onde fica cada menu na tela. Toque num número para ir até ele.</p>
+  <nav class="hdr" aria-label="Réplica do cabeçalho">
+    <span class="brand">POI</span>
+    <div class="navr">
+      <a class="pill" href="#b1"><span class="pin">1</span>Planejamento</a>
+      <a class="pill" href="#b2"><span class="pin">2</span>Reunião</a>
+      <a class="pill" href="#b3"><span class="pin">3</span>Relatórios</a>
+    </div>
+    <div class="tools">
+      <a class="pill" href="#b4" aria-label="Buscar"><span class="pin">4</span>Buscar</a>
+      <a class="pill live" href="#b5"><span class="pin">5</span>Reunião ao vivo</a>
+      <a class="pill" href="#b6"><span class="pin">6</span>Perfil</a>
+    </div>
+  </nav>
+  <div class="under">
+    <a class="pill" href="#b7"><span class="pin">7</span>Configuração da IA (no Perfil)</a>
+    <a class="pill" href="#b8"><span class="pin">8</span>‹ Semana de 19 a 25 de outubro ›</a>
+    <a class="pill" href="#b9"><span class="pin">9</span>Pergunte ou peça à IA…</a>
+  </div>
+
+  <div class="how">
+    <div class="step"><span class="sw l1s"></span><div><b>Menu</b><span>Cada aba ou botão do cabeçalho, com o número da réplica acima.</span></div></div>
+    <div class="step"><span class="sw l2sw"></span><div><b>Bloco</b><span>Uma parte da tela daquele menu, com o que ela é em uma frase.</span></div></div>
+    <div class="step"><span class="sw l3sw">+</span><div><b>O que dá para fazer</b><span>Toque num bloco para abrir. O número à direita diz quantas ações há.</span></div></div>
+    <button type="button" class="tbtn" id="toggle" aria-pressed="false">Abrir todos os blocos</button>
+  </div>
+
+  <div id="tree"></div>
+
+  <p class="note">Itens marcados "Só no protótipo" existem só para simular situações e não vão para a versão final. Os números do protótipo são fictícios. Esta EAP reflete o protótipo de dezembro de 2026, com as áreas Planejamento, Reunião e Relatórios; o que mudar nele muda aqui.</p>
+</div>
+</div>
+
+<script>
+{
+const BR=[
+{t:"Áreas",s:"As três áreas do sistema, na ordem da semana",items:[
+ {n:1,t:"Planejamento",s:"Antes da reunião. Cada diretor prepara o seu; só ele vê.",f:[
+  {t:"Seu jogo completo",o:"Os relatórios inteiros que você recebe na semana.",i:["Abrir cada relatório do seu jogo direto na tabela"]},
+  {t:"Conferência de dados",o:"O que a IA apontou como fora do normal.",i:["Ler o motivo de cada sinalização","Justificar o movimento do negócio","Ver o dado na tabela"]},
+  {t:"Sugeridos pela IA",o:"A IA analisa cada página do seu jogo e sugere cards.",i:["Filtrar por página do relatório","Levar o card à reunião, com o porquê (opcional)","Descartar e trazer de volta"]},
+  {t:"Montar card",o:"Você monta o card, com a IA ajudando.",i:["Conversando com a IA","Juntando números (\"Usar num card\")","Selecionando linhas no relatório","Editar a frase antes de levar","Guardar como rascunho"]},
+  {t:"Sua pauta",o:"O que você leva para terça, em ordem.",i:["Ver de onde veio cada card","Mudar a ordem","Tirar da pauta","Escrever tópicos sem card","Pedir sugestões de pauta à IA"]},
+  {t:"Da reunião anterior",o:"O que ficou combinado e pendente.",i:["Ver o que está em seu nome","Marcar como feito","Ver o que segue aberto com os colegas"]},
+  {t:"Minhas perguntas",o:"As respostas da IA às suas perguntas. Só você vê.",i:["Ler as respostas","Pedir à IA que procure novidades","Usar uma resposta na pauta","Levar uma resposta à Mesa"]},
+  {t:"Sua parte e fixados",o:"O que você apresenta, o que só você recebe e o que fixou.",i:["Ver os cartões da sua parte","Ver os cartões fixados"]},
+  {t:"Edição da semana",tag:"Só Controladoria",o:"No lugar do planejamento, a Controladoria monta e publica.",i:["Conferir erros de dado","Comparar o Mapa Diário com o POI","Escolher e ordenar as peças","Registrar quando uma peça chega","Definir o que cada diretor recebe","Publicar a edição"]}]},
+ {n:2,t:"Reunião",s:"Na terça, com a diretoria. A Controladoria não participa.",f:[
+  {t:"Dados gerais",o:"A leitura da semana, igual para todos.",i:["Ler os cartões da semana","Abrir o detalhe e de onde vem o dado","Marcar, comentar e fixar","Tocar em qualquer número (número vivo)","Ver o que foi trazido para a mesa"]},
+  {t:"Pautas dos diretores",o:"Os cards que cada diretor levou, na ordem de apresentação.",i:["Ver a pauta de cada diretor","Ler o porquê de cada card","Abrir a tabela de onde vem o dado"]},
+  {t:"Semanas anteriores",o:"A ata e os números-chave de cada semana.",i:["Ler resumo, combinados e pendências","Abrir a ata completa","Voltar aos dados daquela semana"]},
+  {t:"Anotar",o:"Combinados e pendências para a próxima reunião.",i:["Escrever e escolher o responsável","Gravar a conversa e deixar a IA separar","Filtrar, trocar a categoria e marcar como feito","Acompanhar um indicador ligado ao combinado"]},
+  {t:"Encerrar a reunião",tag:"Quem conduz",o:"Só quem conduz (Rodrigo) encerra.",i:["Encerrar e gerar a ata com a IA","Conferir e ajustar o resumo","Encerrar e enviar a ata para os e-mails do cadastro"]},
+  {t:"Ata",o:"Chega por e-mail para todos, inclusive a Controladoria.",i:["Ver o andamento (gerando, conferindo, enviada)","Abrir e copiar o texto"]}]},
+ {n:3,t:"Relatórios",s:"O relatório completo, como no papel.",f:[
+  {t:"Tabelas",o:"POI, lucro líquido, funcionários, ranking e fluxo de caixa.",i:["Ver por filial e por mercado","Alternar entre semana e mês","Ver o caixa quando o Financeiro envia"]},
+  {t:"Dados sinalizados",o:"O que a IA apontou aparece marcado na tabela.",i:["Ver as linhas destacadas de um card","Limpar o destaque"]},
+  {t:"Investigar",o:"Perguntar à IA sobre um número.",i:["Tocar no número e perguntar","Marcar ou anotar o número"]},
+  {t:"Criar card",o:"Transformar linhas da tabela num card.",i:["Selecionar linhas","Montar o card com a IA e levar à pauta"]}]}]},
+{t:"Botões do cabeçalho",s:"À direita das áreas",items:[
+ {n:4,t:"Buscar",s:"Encontrar o que foi falado e combinado.",tool:1,f:[
+  {t:"Pesquisar",o:"Procura em cartões, anotações e atas.",i:["Buscar por palavra, nome, filial ou número","Filtrar o tipo de resultado"]},
+  {t:"Ir ao resultado",o:"Leva direto ao lugar encontrado.",i:["Abrir o cartão, a anotação ou a ata"]}]},
+ {n:5,t:"Reunião ao vivo",s:"Liga os aparelhos da diretoria na mesma reunião.",tool:1,f:[
+  {t:"Entrar e sair",o:"Um botão liga e desliga.",i:["Entrar na reunião ao vivo","Sair da reunião"]},
+  {t:"Quem está",o:"Uma barra mostra quem está conectado.",i:["Ver quem está e o papel de cada um","Seguir a tela de quem está apresentando"]},
+  {t:"Tudo na hora",o:"O que um faz, todos veem.",i:["Marcas, notas e anotações aparecem para todos","Mostrar um cartão a todos"]}]},
+ {n:6,t:"Perfil",s:"O botão com o seu nome abre estas opções.",tool:1,f:[
+  {t:"Mesa na TV",o:"Leva os cartões para a TV da sala.",i:["Abrir a Mesa na TV","Passar os cartões com as setas"]},
+  {t:"Levar a tela à Mesa",o:"Para mostrar o tablet aos outros.",i:["Esconder notas pessoais e o Planejamento","Sair da Mesa"]},
+  {t:"Conexão e texto",o:"Funciona sem internet e com letra maior.",i:["Ver se está online","Aumentar a letra"]},
+  {t:"Simulações",tag:"Só no protótipo",o:"Servem só para testar o protótipo.",i:["Trocar de papel (diretor ou Controladoria)","Simular a chegada do fluxo de caixa"]}]}]},
+{t:"Administração e toda a tela",s:"A configuração da IA e o que aparece em todas as áreas",items:[
+ {n:7,t:"Configuração da IA",s:"Área de admin. Quem configura ainda não foi definido.",tool:1,f:[
+  {t:"Sinalização",o:"Quando algo é fora do normal.",i:["Variação contra a média das semanas anteriores","Limite de abaixo do previsto","Máximo de sinalizações por diretor"]},
+  {t:"Cards sugeridos",o:"Quantos a IA sugere por página.",i:["Escolher de 1 a 3 por página"]},
+  {t:"Contexto da empresa",o:"O que a IA precisa saber.",i:["Escrever o contexto que vai em toda pergunta"]},
+  {t:"Modelo da ata",o:"O que entra na ata por e-mail.",i:["Ligar números, destaques e pautas","Resumo completo ou curto"]},
+  {t:"Regras fixas",o:"Só leitura.",i:["Ver o que a IA sempre respeita"]},
+  {t:"Suas preferências",o:"Cada diretor ajusta para si.",i:["Respostas curtas ou com detalhe","Menos sugestões por página","Escolher as páginas que a IA analisa"]}]},
+ {n:8,t:"Seletor de semana",s:"Escolher qual semana ver.",common:1,f:[
+  {t:"Trocar de semana",o:"Setas e botões com as semanas do mês.",i:["Usar as setas ao lado do título","Tocar na semana desejada"]},
+  {t:"Semanas passadas",o:"Abrem só para leitura.",i:["Ver uma semana anterior","Voltar à semana em pauta"]},
+  {t:"Resumo do mês",o:"Barras e números no topo.",i:["Ver pedidos e produção no mês","Ver os números grandes da semana"]}]},
+ {n:9,t:"Barra de perguntas",s:"Perguntar à IA de qualquer lugar.",common:1,f:[
+  {t:"Perguntar",o:"O campo no pé da tela.",i:["Escrever ou falar a pergunta","Receber a resposta em Minhas perguntas"]},
+  {t:"Sugestões",o:"Perguntas prontas para tocar.",i:["Tocar numa pergunta sugerida"]},
+  {t:"Anotar falando",o:"Um atalho para anotar.",i:["Dizer \"anota que…\" e virar anotação da reunião"]}]}]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const all=BR.flatMap(b=>b.items),nF=all.reduce((a,x)=>a+x.f.length,0),nI=all.reduce((a,x)=>a+x.f.reduce((s,f)=>s+f.i.length,0),0);
+document.getElementById("figs").innerHTML=[[all.length,"menus"],[nF,"blocos"],[nI,"coisas que dá para fazer"]].map(([n,l])=>`<div class="fig"><b>${n}</b><span>${l}</span></div>`).join("");
+const tree=document.getElementById("tree");
+tree.innerHTML=BR.map(b=>{
+  const k=b.items.length,pct=100/4/2;
+  return`<section class="branch"><div class="blabel"><h2>${esc(b.t)}</h2><p>${esc(b.s)}</p></div>
+  <div class="cols k${k}" style="--cl:${pct}%;--cr:${100-(k*2-1)*pct}%">${b.items.map(x=>`<div class="col">
+    <div class="l1${x.tool?" tool":x.common?" common":""}" id="b${x.n}"><span class="num">${x.n}</span><h3>${esc(x.t)}</h3><p>${esc(x.s)}</p></div>
+    <div class="l2s">${x.f.map((f,j)=>`<details class="l2"><summary><span class="n">${x.n}.${j+1}</span><span class="tt"><b>${esc(f.t)}</b>${f.tag?` <span class="tag">${esc(f.tag)}</span>`:""}<span class="o">${esc(f.o)}</span></span><span class="cnt">${f.i.length}</span></summary>
+      <ul>${f.i.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`).join("")}</div>
+  </div>`).join("")}</div></section>`}).join("");
+const btn=document.getElementById("toggle");
+const sync=()=>{const all=[...tree.querySelectorAll("details")],open=all.every(d=>d.open);btn.textContent=open?"Fechar todos os blocos":"Abrir todos os blocos";btn.setAttribute("aria-pressed",String(open))};
+btn.addEventListener("click",()=>{const all=[...tree.querySelectorAll("details")],open=all.every(d=>d.open);all.forEach(d=>d.open=!open);sync()});
+tree.addEventListener("toggle",sync,true);sync();
+}
+</script>

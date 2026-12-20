@@ -15,6 +15,7 @@ Iniciativa para repensar a reunião semanal do **POI (Planejamento Operacional I
 - [Entrada de dados: planilhas, módulo admin e integrações](docs/entrada-de-dados.md)
 - [Estratégia de dados: dado na origem, sem API por área](docs/estrategia-de-dados.md)
 - [Conceito: Mesa do POI](docs/conceito-mesa-do-poi.md) · [protótipo](https://claude.ai/artifact/7EF9MUmoHhztHvHTLC6m3A)
+- [EAP do Mesa POI](https://claude.ai/artifact/3JAx52Y9Vop7CYxWgS3K6k) · [Jornada da semana](https://claude.ai/artifact/NhMPbrZTnxuV5WPr6RYLQ3) (cópias em [prototipos/](prototipos/))
 - Relatórios atuais
   - [POI GER5003: anatomia das páginas 2 a 6](docs/relatorios/ger5003-poi.md)
 - Reuniões
