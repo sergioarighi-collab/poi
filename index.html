@@ -1384,7 +1384,7 @@ function renderPlan(){
     ${shown.length?`<div class="pgrid">${shown.map(s=>pcardHTML(s,acts(s),{badge:"Sugerido pela IA"})).join("")}</div>`:`<div class="emptybox">Você já levou ou descartou todas as sugestões desta semana.</div>`}
     ${desc.length?`<p class="meta2 descl">${desc.length} descartado${desc.length>1?"s":""}. <button type="button" class="linkbtn" data-restaurar>Trazer de volta</button></p>`:""}`;
   const fl=computeFlags().filter(f=>f.tipo==="negocio"),je=document.getElementById("plan-just");
-  je.innerHTML=fl.length?`<div class="sechead"><div><h2>Conferência de dados</h2><p>A IA apontou movimentos fora do normal. Justifique os da sua área: a justificativa vai junto para a reunião. Erros de dado ficam com a Controladoria.</p></div></div>
+  je.innerHTML=fl.length?`<div class="sechead"><div><h2>Conferência de dados</h2><p>A IA apontou movimentos fora do normal. Qualquer diretor pode justificar, não só o da área: a justificativa vai junto para a reunião. Erros de dado ficam com a Controladoria.</p></div></div>
     <div class="jlist">${fl.map(f=>{const st=flagState(f.id),ok=st.status==="justificado";return`<div class="jitem${ok?" ok":""}"><div class="jtx"><b>${esc(f.titulo)}</b><span class="meta2">${esc(f.motivo)}</span>
       ${ok?`<p class="justif"><b>Justificado por ${esc(who(st.by))}:</b> ${esc(st.nota)}</p>`:""}</div>
       <form class="jform" data-jflag="${esc(f.id)}"><input type="text" placeholder="${ok?"Editar a justificativa":"Escreva a justificativa"}" aria-label="Justificativa" value=""><button class="act${ok?"":" on"}">${ok?"Atualizar":"Justificar"}</button></form>

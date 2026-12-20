@@ -23,8 +23,7 @@ Decisões tomadas com a diretoria do projeto:
 - Anotações em duas categorias: **Combinado** e **Pendência**. A pendência tem responsável e **não tem prazo**.
 - A ata é gerada pela IA no encerramento; quem conduz confere e encerra, e a **ata completa** vai automaticamente para os **e-mails do cadastro de login**, sem escolher destinatários.
 - A configuração da IA é uma **área de admin**; quem vai configurar ainda não está definido.
-
-Em aberto: a justificativa das surpresas do negócio fica só com o diretor da área? Hoje qualquer diretor pode justificar.
+- As surpresas do negócio podem ser justificadas por **qualquer diretor**, não só o da área. Erros de dado ficam com a Controladoria.
 
 Mapas da estrutura: [EAP](https://claude.ai/artifact/3JAx52Y9Vop7CYxWgS3K6k) (menus, blocos e ações) e [Jornada da semana](https://claude.ai/artifact/NhMPbrZTnxuV5WPr6RYLQ3) (o caminho por etapas e papéis). Cópias em [prototipos/](../prototipos/).
 
