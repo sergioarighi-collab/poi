@@ -409,6 +409,54 @@ table.rt{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeri
 .drawer .sentence[contenteditable="true"]:hover,.drawer .sentence[contenteditable="true"]:focus{background:var(--track);outline:none}
 .drawer .big .n{font-size:2.6rem}
 .meta2{font-size:.78rem;color:var(--muted)}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:10px}
+.pcard{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.pcard .sentence{margin:0;font-size:1rem;line-height:1.4}
+.pchead{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.pbadge{font-size:.7rem;border-radius:999px;padding:2px 9px;background:var(--track);color:var(--muted);white-space:nowrap}
+.big.sm .n{font-size:1.7rem;font-weight:300;letter-spacing:-.02em;line-height:1}
+.big.sm .u{display:block;color:var(--muted);font-size:.74rem;margin-top:3px}
+.pcacts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:auto;padding-top:4px}
+.act.on{background:var(--dark);color:var(--on-dark)}
+.act[disabled]{opacity:.45}
+.justif{margin:2px 0 0;font-size:.84rem;background:var(--track);border-radius:12px;padding:8px 10px;display:block}
+.justform{display:flex;flex-direction:column;gap:6px;width:100%}
+.justform label,.mlbl{font-size:.82rem;font-weight:500;margin-top:6px}
+.justform textarea,#m-sent,#m-just{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--solid);color:var(--ink);resize:vertical}
+.plh{font-size:.95rem;font-weight:500;margin:18px 0 8px;display:flex;gap:8px;align-items:baseline}
+.descl{margin:4px 0 0}
+.jlist{display:grid;gap:10px;margin-bottom:22px}
+.jitem{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px 16px;align-items:center;background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:12px 16px}
+.jitem.ok{outline:1.5px solid var(--ok)}
+.jtx{display:flex;flex-direction:column;gap:2px}
+.jform{display:flex;gap:6px}
+.jform input{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--solid);color:var(--ink)}
+.pcitem{grid-template-columns:auto minmax(0,1fr);align-items:start}
+.pcitem .ord{width:24px;height:24px;border-radius:50%;background:var(--track);display:grid;place-items:center;font-size:.78rem;margin-top:14px}
+.pcard.mini{box-shadow:none;border:1px solid var(--line);padding:12px 14px}
+.pcard.mini .sentence{font-size:.92rem}
+.mprev .pcard{box-shadow:none;border:1px solid var(--line)}
+.msugs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chipbtn{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;font:inherit;font-size:.82rem;color:var(--ink);cursor:pointer}
+.chipbtn:hover{border-color:var(--ink)}
+.cesta{display:grid;gap:6px;margin:8px 0}
+.cn{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:.88rem}
+.cestabtn{width:100%;margin:8px 0 4px}
+.reltools{display:flex;justify-content:flex-end;margin:0 0 10px}
+.reltools .act{display:inline-flex;gap:6px;align-items:center}
+.reltools svg,.selbar svg,.cestabtn svg,#montar svg{width:16px;height:16px}
+#montar{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.selbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--dark);color:var(--on-dark);border-radius:16px;padding:10px 14px;margin:0 0 14px}
+.selbar span{flex:1;min-width:0}
+.selbar .act{display:inline-flex;gap:6px;align-items:center}
+.selbar .act.on{background:var(--yellow);color:var(--on-yellow)}
+#rel.selmode [data-sec] tbody tr:not(.grp){cursor:pointer}
+#rel.selmode [data-sec] tbody tr:not(.grp):hover td{background:var(--track)}
+tr.selrow td{background:color-mix(in srgb,var(--dark) 12%,transparent)!important}
+tr.selrow td:first-child{box-shadow:inset 3px 0 0 var(--dark)}
+@media (max-width:900px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.jitem{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+
 .subnav{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:4px 0 18px}
 .subnav .seg button{display:inline-flex;gap:6px;align-items:center}
 .subnav .n{background:var(--yellow);color:var(--on-yellow);border-radius:999px;font-size:.72rem;padding:0 7px;line-height:1.5}
@@ -530,8 +578,10 @@ tr.hlrow td{background:color-mix(in srgb,var(--yellow) 45%,transparent)}
     </div>
     <div class="cols two" id="edicao" hidden></div>
     <div class="jogostrip" id="jogo-strip"></div>
+    <div id="plan-just" data-normal></div>
     <div class="sechead" data-normal><h2>Sua parte na pauta</h2><p>O que você apresenta e o que só você recebe.</p></div>
     <div class="bento" id="mine-cards" data-normal></div>
+    <div id="plan-cards" class="gapblock" data-normal></div>
     <div class="cols two gap" id="mine-cols" data-normal>
       <div class="col" id="mine-pauta"></div>
       <div class="col" id="mine-pend"></div>
@@ -1023,7 +1073,7 @@ function computeFlags(){
   return fl;
 }
 const flagState=id=>(live()?LIVE.flags?.[id]:S.flags?.[id])||{status:"aberto"};
-const FLAG_ST={aberto:"Em verificação pela Controladoria",corrigir:"A Controladoria pediu correção à área",conferido:"Conferido pela Controladoria",explicado:"Explicado pela Controladoria"};
+const FLAG_ST={justificado:"Justificado pela área",aberto:"Em verificação pela Controladoria",corrigir:"A Controladoria pediu correção à área",conferido:"Conferido pela Controladoria",explicado:"Explicado pela Controladoria"};
 function flagsVisiveis(){ // o que chega ao diretor: no máximo 3
   const out=computeFlags().filter(f=>f.card&&(f.tipo==="negocio"||["aberto","corrigir"].includes(flagState(f.id).status)));return out.slice(0,3);
 }
@@ -1036,7 +1086,7 @@ async function actFlag(id,status,nota){
 function flagsHTML(c){
   const vis=flagsVisiveis().filter(f=>f.card===c.id||(c.fil!=null&&f.key&&f.key.startsWith(`f:${c.fil}:`))),exp=flagsExplicados(c.id);
   if(!vis.length&&!exp.length)return"";
-  return`<div class="dblock"><h4>Para verificar</h4>${vis.map(f=>`<div class="flagi ${f.tipo}"><b>${f.tipo==="negocio"?"Fora do normal":"⚠ "+esc(FLAG_ST[flagState(f.id).status])}</b><span>${esc(f.titulo)}</span><span class="meta2">${esc(f.motivo)}</span></div>`).join("")}
+  return`<div class="dblock"><h4>Para verificar</h4>${vis.map(f=>`<div class="flagi ${f.tipo}"><b>${f.tipo==="negocio"?"Fora do normal":"⚠ "+esc(FLAG_ST[flagState(f.id).status])}</b><span>${esc(f.titulo)}</span><span class="meta2">${esc(f.motivo)}</span>${f.tipo==="negocio"&&flagState(f.id).status==="justificado"?`<span class="justif"><b>Justificativa de ${esc(who(flagState(f.id).by))}:</b> ${esc(flagState(f.id).nota)}</span>`:""}</div>`).join("")}
     ${exp.map(f=>`<div class="flagi ok"><b>${esc(FLAG_ST.explicado)}</b><span>${esc(f.titulo)}</span><span class="meta2">${esc(flagState(f.id).nota||"")}</span></div>`).join("")}</div>`;
 }
 
@@ -1134,8 +1184,11 @@ function renderRel(){
   const hist=k==="poi"?"":(arquivo()?`<div class="rmsg">No protótipo, este relatório só tem a semana em pauta (${SEMLONG[W]} de outubro).</div>`:"");
   const ds=new Set(baseMine().map(c=>c.id));
   const bar=SRCHL&&SRCHL.rel===k?`<div class="srcbar">${IC.table}<span>Origem do card <b>${esc(SRCHL.card)}</b>: ${esc(SRCHL.l)}${SRCHL.rows?.length?`. Linhas em destaque: ${esc(SRCHL.rows.join(", "))}`:""}.</span><button type="button" class="linkbtn" data-srcclear>Limpar destaque</button></div>`:"";
-  el.innerHTML=bar+hist+({poi:()=>relPOI(VIEW,id=>ds.has(id)),ll:relLL,pessoas:relPessoas,ranking:relRanking,caixa:relCaixa})[k]();
+  const tools=ehDiretor()&&!arquivo()?`<div class="reltools">${SELMODE?"":`<button type="button" class="act" data-selon>${IC.spark}Selecionar linhas para montar um card</button>`}</div>`:"";
+  el.classList.toggle("selmode",SELMODE);
+  el.innerHTML=tools+selBarHTML()+bar+hist+({poi:()=>relPOI(VIEW,id=>ds.has(id)),ll:relLL,pessoas:relPessoas,ranking:relRanking,caixa:relCaixa})[k]();
   if(bar)aplicarDestaque(el);
+  if(SELMODE)el.querySelectorAll("[data-sec] tbody tr").forEach(tr=>{if(tr.classList.contains("grp"))return;const r=lerLinha(tr);if(SELROWS.some(x=>x.sec===r.sec&&x.l===r.l))tr.classList.add("selrow")});
 }
 /* ---------- origem dos cards ---------- */
 const SRC={pedidos:{rel:"poi",sec:"pedidos",l:"POI › Entrada de pedidos por filial"},queda:{rel:"poi",sec:"pedidos",l:"POI › Entrada de pedidos por filial"},
@@ -1148,6 +1201,7 @@ const SRC={pedidos:{rel:"poi",sec:"pedidos",l:"POI › Entrada de pedidos por fi
 const SRC_KW=[[/pedido de cliente|pv-\d/,"carteira"],[/caixa/,"caixa"],[/produ[çc][ãa]o|pares produzidos|fábrica rodou/,"producao"],[/carteira/,"carteira"],[/fatur/,"faturamento"],[/lucro|\bll\b/,"ll"],[/funcion|pessoas|afastad/,"pessoas"],[/ranking|margem|linha de produto/,"ranking"],[/pedido|filia/,"pedidos"]];
 function srcOf(c){
   if(!c)return null;
+  if(c.src)return c.src;
   if(SRC[c.id])return{...SRC[c.id],rows:c.id==="queda"?(c.ev?.rows||[]).filter(r=>r.fi!=null).slice(0,3).map(r=>FIL[r.fi][1]):null};
   if(c.fil!=null)return{...SRC.pedidos,rows:[FIL[c.fil][1]]};
   if(c.base&&SRC[c.base])return{...SRC[c.base]};
@@ -1164,7 +1218,7 @@ function srcTagHTML(c){
 }
 let SRCHL=null;
 function openSrc(id){
-  const c=findCard(id),s=srcOf(c);if(!s)return;
+  const c=findCard(id)||CARDREG[id],s=srcOf(c);if(!s)return;
   if(OPEN){OPEN=null;renderDrawer()}
   if(s.tab){setTab(s.tab);return}
   if(!relDisp()(s.rel)){setTab("relatorios");S.rtab=s.rel;save();renderRel();return}
@@ -1178,6 +1232,219 @@ function aplicarDestaque(el){
   const bar=el.querySelector(".srcbar");if(bar&&sec.parentElement)sec.parentElement.insertBefore(bar,sec);
   if(SRCHL.rows)sec.querySelectorAll("tbody tr").forEach(tr=>{const l=(tr.firstElementChild?.textContent||"").toLowerCase();if(SRCHL.rows.some(n=>l.split(" · ")[0].trim()===n.toLowerCase()))tr.classList.add("hlrow")});
   requestAnimationFrame(()=>{const tgt=el.querySelector(".srcbar")||sec,y=tgt.getBoundingClientRect().top+scrollY-80;scrollTo({top:Math.max(0,y),behavior:"instant"})});
+}
+/* ---------- fase 2: cards da pauta (sugeridos, montados) ---------- */
+const PAGS=[["faturamento","Faturamento","poi"],["pedidos","Entrada de pedidos","poi"],["producao","Produção","poi"],["carteira","Carteira","poi"],["ll","Lucro líquido","ll"],["pessoas","Funcionários","pessoas"],["ranking","Ranking","ranking"],["caixa","Fluxo de caixa","caixa"]];
+const CARDREG={};
+const reg=c=>{CARDREG[c.id]=c;return c};
+const filL=i=>FIL[i][1];
+function sugestoes(){
+  const ds=new Set(baseMine().map(c=>c.id)),out=[];
+  const add=(page,n,c)=>out.push(reg({...c,id:`s-${page}-${n}`,page,sug:true,src:c.src||{...SRC[page==="pedidos"?"pedidos":page]}}));
+  const fi=FIL.map((f,i)=>i);
+  if(ds.has("pedidos")||ds.has("queda")){
+    const p=fi.map(i=>({i,p:pct(PED[W][1][i],PED[W][0][i]),d:dlt(PED[W][1][i],PED[W][2][i])}));
+    const ab=p.filter(x=>x.p<80).sort((a,b)=>a.p-b.p);
+    if(ab.length)add("pedidos",1,{kicker:"Entrada de pedidos",tone:"bad",sentence:`${ab.length} filia${ab.length>1?"is":"l"} ficaram abaixo de 80% do previsto: ${ab.map(x=>`${filL(x.i)} (${x.p}%)`).join(", ")}.`,big:String(ab.length),bigU:"filiais abaixo de 80%",
+      ev:{cap:["% do previsto na semana",""],rows:ab.map(x=>({l:filL(x.i),v:x.p,t:toneP(x.p),txt:x.p+"%",fi:x.i}))},src:{...SRC.pedidos,rows:ab.map(x=>filL(x.i))}});
+    const up=p.filter(x=>x.d>0).sort((a,b)=>b.d-a.d).slice(0,3);
+    if(up.length)add("pedidos",2,{kicker:"Entrada de pedidos",tone:"ok",sentence:`Mesmo com o total ${sg(dlt(tot(PED,W,1),tot(PED,W,2)))} contra 2025, ${up.map(x=>`${filL(x.i)} (${sg(x.d)})`).join(", ")} cresceram.`,big:sg(up[0].d),bigU:`${filL(up[0].i)} vs 2025`,
+      ev:{cap:["vs 2025",""],diverge:true,rows:up.map(x=>({l:filL(x.i),v:x.d,t:"ok",txt:sg(x.d),fi:x.i}))},src:{...SRC.pedidos,rows:up.map(x=>filL(x.i))}});
+    const T=tot(PED,W,1),top=fi.map(i=>({i,v:PED[W][1][i]})).sort((a,b)=>b.v-a.v).slice(0,3),sh=pct(sum(top.map(x=>x.v)),T);
+    add("pedidos",3,{kicker:"Entrada de pedidos",tone:"info",sentence:`${top.map(x=>filL(x.i)).join(", ")} somam ${sh}% dos pedidos da semana: o resultado depende muito de três filiais.`,big:sh+"%",bigU:"dos pedidos em 3 filiais",
+      ev:{cap:["R$ mi na semana",""],rows:top.map(x=>({l:filL(x.i),v:x.v/1e6,t:"info",txt:mi(x.v),fi:x.i}))},src:{...SRC.pedidos,rows:top.map(x=>filL(x.i))}});
+  }
+  if(ds.has("producao")){
+    const p=fi.map(i=>({i,p:pct(PROD[W][1][i],PROD[W][0][i])})).sort((a,b)=>a.p-b.p);
+    const lo=p[0],hi=p.at(-1);
+    add("producao",1,{kicker:"Produção",tone:toneP(lo.p),sentence:`${filL(lo.i)} produziu ${lo.p}% do previsto, a menor taxa da semana; ${filL(hi.i)} foi a maior, com ${hi.p}%.`,big:lo.p+"%",bigU:`do previsto em ${filL(lo.i)}`,
+      ev:{cap:["% do previsto",""],rows:[lo,p[1],p[2],hi].map(x=>({l:filL(x.i),v:x.p,t:toneP(x.p),txt:x.p+"%",fi:x.i}))},src:{...SRC.producao,rows:[filL(lo.i),filL(hi.i)]}});
+  }
+  if(ds.has("carteira")){
+    const c=fi.map(i=>({i,d:dlt(CART.qAtual[i],CART.qAnt[i])})).sort((a,b)=>a.d-b.d).slice(0,3);
+    add("carteira",1,{kicker:"Carteira",tone:toneD(c[0].d),sentence:`${filL(c[0].i)} tem ${Math.abs(c[0].d)}% menos pares em carteira que há um ano, a maior queda; depois vêm ${filL(c[1].i)} e ${filL(c[2].i)}.`,big:sg(c[0].d),bigU:`pares em carteira em ${filL(c[0].i)}`,
+      ev:{cap:["Pares em carteira vs há um ano",""],diverge:true,rows:c.map(x=>({l:filL(x.i),v:x.d,t:toneD(x.d),txt:sg(x.d),fi:x.i}))},src:{...SRC.carteira,rows:c.map(x=>filL(x.i))}});
+  }
+  if(ds.has("faturamento")){
+    const pm=pct(FAT.mi.real[W],FAT.mi.prev[W]),pe=pct(FAT.me.real[W],FAT.me.prev[W]);
+    add("faturamento",1,{kicker:"Faturamento",tone:toneP(Math.min(pm,pe)),sentence:`O mercado ${pe>pm?"externo":"interno"} puxou o faturamento: ${Math.max(pm,pe)}% do previsto, contra ${Math.min(pm,pe)}% do ${pe>pm?"interno":"externo"}.`,big:Math.max(pm,pe)+"%",bigU:`do previsto no mercado ${pe>pm?"externo":"interno"}`,
+      ev:{cap:["% do previsto na semana",""],rows:[{l:"Mercado interno",v:pm,t:toneP(pm),txt:pm+"%"},{l:"Mercado externo",v:pe,t:toneP(pe),txt:pe+"%"}]},src:{...SRC.faturamento,rows:["Mercado interno","Mercado externo"]}});
+  }
+  if(ds.has("ll")){
+    const neg=LL.mi.filter(([,v])=>v<0).sort((a,b)=>a[1]-b[1]),best=[...LL.mi].sort((a,b)=>b[1]-a[1])[0];
+    if(neg.length)add("ll",1,{kicker:"Lucro líquido",tone:"bad",sentence:`${neg.length} marca${neg.length>1?"s":""} no negativo no mercado interno: ${neg.map(([l,v])=>`${l} (${nf(v,1).replace("-","−")}%)`).join(", ")}.`,big:String(neg.length),bigU:"marcas com LL negativo",
+      ev:{cap:["LL % na semana",""],diverge:true,rows:neg.map(([l,v])=>({l,v,t:"bad",txt:nf(v,1).replace("-","−")+"%"}))},src:{...SRC.ll,rows:neg.map(([l])=>l)}});
+    add("ll",2,{kicker:"Lucro líquido",tone:"ok",sentence:`${best[0]} tem o melhor LL do mercado interno, ${nf(best[1],1)}%: o que ela faz que as outras marcas podem copiar?`,big:nf(best[1],1)+"%",bigU:`LL de ${best[0]}`,ev:null,src:{...SRC.ll,rows:[best[0]]}});
+  }
+  if(ds.has("pessoas")){
+    const m=[...PESSOAS.motivos].sort((a,b)=>b[1]-a[1]),T=sum(PESSOAS.motivos.map(x=>x[1]));
+    add("pessoas",1,{kicker:"Funcionários",tone:"warn",sentence:`${m[0][0]} explica ${pct(m[0][1],T)}% dos afastamentos (${m[0][1]} de ${T} pessoas).`,big:pct(m[0][1],T)+"%",bigU:`dos afastados por ${m[0][0].toLowerCase()}`,
+      ev:{cap:["Afastados por motivo",""],rows:m.map(([l,v])=>({l,v,t:"info",txt:String(v)}))},src:{rel:"pessoas",sec:"pessoas",l:"POI de funcionários › Afastados por motivo",rows:[m[0][0]]}});
+    const v=fi.map(i=>({i,v:PESSOAS.varSem[i]})).sort((a,b)=>a.v-b.v)[0];
+    if(v.v<0)add("pessoas",2,{kicker:"Funcionários",tone:"warn",sentence:`${filL(v.i)} perdeu ${Math.abs(v.v)} pessoas na semana, a maior redução entre as unidades.`,big:String(v.v).replace("-","−"),bigU:`pessoas em ${filL(v.i)}`,ev:null,src:{...SRC.pessoas,rows:[filL(v.i)]}});
+  }
+  if(ds.has("ranking")){
+    const neg=RANKING.filter(r=>r.mg<0),best=[...RANKING].sort((a,b)=>b.mg-a.mg)[0];
+    if(neg.length)add("ranking",1,{kicker:"Ranking",tone:"bad",sentence:`${neg.map(r=>`${r.m} ${r.l} (${nf(r.p)} pares, margem ${r.mg}%)`).join(", ")} vende${neg.length>1?"m":""} bem, mas com margem negativa.`,big:neg[0].mg+"%",bigU:`margem de ${neg[0].l}`,ev:null,src:{...SRC.ranking,rows:neg.map(r=>r.l)}});
+    add("ranking",2,{kicker:"Ranking",tone:"ok",sentence:`${best.m} ${best.l} tem a melhor margem do ranking, ${best.mg}%, com ${nf(best.p)} pares na semana.`,big:best.mg+"%",bigU:`margem de ${best.l}`,ev:null,src:{...SRC.ranking,rows:[best.l]}});
+  }
+  if(ds.has("caixa")&&pecaRecebida("caixa")){
+    const r=CAIXA.resumo,p=CAIXA.previsto,d=dlt(r.saidas,p.saidas);
+    add("caixa",1,{kicker:"Fluxo de caixa",tone:d>0?"warn":"ok",sentence:`As saídas ficaram ${d>0?"acima":"abaixo"} do previsto (R$ ${nf(r.saidas,1)} mi contra R$ ${nf(p.saidas,1)} mi), e o saldo fechou em R$ ${nf(r.saldo_final,1)} mi.`,big:"R$ "+nf(r.saldo_final,1)+" mi",bigU:"saldo final",ev:null,src:{...SRC.caixa}});
+  }
+  return out;
+}
+const mp=()=>{const m=meu();m.sug??={};m.rasc??=[];m.cesta??=[];return m};
+let SUGF="tudo",MONT=null;
+function pcardHTML(c,actions,opt){
+  opt=opt||{};reg(c);
+  return`<article class="pcard${opt.cls?" "+opt.cls:""}" data-pc="${esc(c.id)}">
+    <div class="pchead"><span class="kicker"><span class="tone ${esc(c.tone||"info")}"></span>${esc(c.kicker||"Card")}</span>${opt.badge?`<span class="pbadge">${esc(opt.badge)}</span>`:""}</div>
+    <p class="sentence">${esc(c.sentence)}</p>
+    ${c.big?`<div class="big sm"><span class="n">${esc(c.big)}</span><span class="u">${esc(c.bigU||"")}</span></div>`:""}
+    ${c.ev?evHTML({...c.ev,rows:c.ev.rows.slice(0,4)}):""}
+    ${opt.just?`<p class="justif"><b>Por que importa:</b> ${esc(opt.just)}</p>`:""}
+    <div class="srcrow">${srcTagHTML(c)}</div>
+    ${actions?`<div class="pcacts">${actions}</div>`:""}
+  </article>`;
+}
+function justFormHTML(id){return`<form class="justform" data-justform="${esc(id)}"><label for="just-${esc(id)}">Por que levar este card? <span class="meta2">(opcional)</span></label><textarea id="just-${esc(id)}" rows="2" placeholder="Ex.: quero decidir se mantemos a meta de Igrejinha"></textarea><div class="pcacts"><button class="act on">Levar à reunião</button><button type="button" class="act" data-justcancel>Cancelar</button></div></form>`}
+let JUSTOPEN=null;
+function levarCard(c,just,origem){
+  const m=mp();m.pauta.push({id:"p"+uid(),t:c.sentence,card:plain({...c,id:"pc"+uid()}),just:just||"",origem,ref:c.id,done:false});
+  if(c.sug)m.sug[c.id]="pauta";
+  if(origem==="montado")m.rasc=m.rasc.filter(r=>r.id!==c.id);if(origem==="montado-direto")origem="montado";
+  m.pauta.at(-1).origem=origem;
+  save();syncPauta();JUSTOPEN=null;renderMine();renderOuts();setHint("Card levado à reunião: está na sua pauta para terça.");
+}
+function renderPlan(){
+  const el=document.getElementById("plan-cards");if(!el)return;
+  if(!ehDiretor()){el.innerHTML="";document.getElementById("plan-just").innerHTML="";return}
+  const m=mp(),all=sugestoes(),vis=all.filter(s=>!m.sug[s.id]),desc=all.filter(s=>m.sug[s.id]==="descartado");
+  const pages=PAGS.filter(([k])=>vis.some(s=>s.page===k));
+  if(SUGF!=="tudo"&&!pages.some(([k])=>k===SUGF))SUGF="tudo";
+  const shown=vis.filter(s=>SUGF==="tudo"||s.page===SUGF);
+  const acts=s=>JUSTOPEN===s.id?justFormHTML(s.id):`<button type="button" class="act on" data-levarcard="${esc(s.id)}">Levar à reunião</button><button type="button" class="act" data-descartar="${esc(s.id)}">Descartar</button>`;
+  el.innerHTML=`<div class="sechead"><div><h2>Direcionar a pauta</h2><p>A IA analisou cada página do seu jogo e sugere cards. Leve à reunião o que importa, descarte o resto ou monte o seu.</p></div><button type="button" class="btn" id="montar">${IC.spark}Montar card</button></div>
+    ${m.rasc.length?`<h3 class="plh">Seus rascunhos</h3><div class="pgrid">${m.rasc.map(r=>pcardHTML(r,JUSTOPEN===r.id?justFormHTML(r.id):`<button type="button" class="act on" data-levarcard="${esc(r.id)}">Levar à reunião</button><button type="button" class="act" data-delrasc="${esc(r.id)}">Apagar</button>`,{badge:"Rascunho seu"})).join("")}</div>`:""}
+    <h3 class="plh">Sugeridos pela IA <span class="meta2">${vis.length} de ${all.length}</span></h3>
+    ${pages.length>1?`<div class="fchips" role="group" aria-label="Página do relatório"><button type="button" data-sugf="tudo" aria-pressed="${SUGF==="tudo"}">Todas · ${vis.length}</button>${pages.map(([k,l])=>`<button type="button" data-sugf="${k}" aria-pressed="${SUGF===k}">${esc(l)} · ${vis.filter(s=>s.page===k).length}</button>`).join("")}</div>`:""}
+    ${shown.length?`<div class="pgrid">${shown.map(s=>pcardHTML(s,acts(s),{badge:"Sugerido pela IA"})).join("")}</div>`:`<div class="emptybox">Você já levou ou descartou todas as sugestões desta semana.</div>`}
+    ${desc.length?`<p class="meta2 descl">${desc.length} descartado${desc.length>1?"s":""}. <button type="button" class="linkbtn" data-restaurar>Trazer de volta</button></p>`:""}`;
+  const fl=computeFlags().filter(f=>f.tipo==="negocio"),je=document.getElementById("plan-just");
+  je.innerHTML=fl.length?`<div class="sechead"><div><h2>Conferência de dados</h2><p>A IA apontou movimentos fora do normal. Justifique os da sua área: a justificativa vai junto para a reunião. Erros de dado ficam com a Controladoria.</p></div></div>
+    <div class="jlist">${fl.map(f=>{const st=flagState(f.id),ok=st.status==="justificado";return`<div class="jitem${ok?" ok":""}"><div class="jtx"><b>${esc(f.titulo)}</b><span class="meta2">${esc(f.motivo)}</span>
+      ${ok?`<p class="justif"><b>Justificado por ${esc(who(st.by))}:</b> ${esc(st.nota)}</p>`:""}</div>
+      <form class="jform" data-jflag="${esc(f.id)}"><input type="text" placeholder="${ok?"Editar a justificativa":"Escreva a justificativa"}" aria-label="Justificativa" value=""><button class="act${ok?"":" on"}">${ok?"Atualizar":"Justificar"}</button></form>
+      <button type="button" class="linkbtn" data-src="${esc(f.card)}">Ver na tabela →</button></div>`}).join("")}</div>`:"";
+}
+function pautaCardHTML(p,i,n){
+  return`<div class="item pcitem" data-pauta="${esc(p.id)}"><span class="ord">${i+1}</span><div class="pcwrap">${pcardHTML(p.card,`<button type="button" class="round" data-pmv="-1" data-pid="${esc(p.id)}" aria-label="Subir" ${i===0?"disabled":""}>↑</button><button type="button" class="round" data-pmv="1" data-pid="${esc(p.id)}" aria-label="Descer" ${i===n-1?"disabled":""}>↓</button><button type="button" class="levar" data-tirarpauta="${esc(p.id)}">Tirar da pauta</button>`,{cls:"mini",just:p.just,badge:p.origem==="ia"?"Sugerido pela IA":p.origem==="pergunta"?"Da sua pergunta":"Card seu"})}</div></div>`;
+}
+/* montar card */
+function montarHTML(){
+  const M=MONT||{modo:"conversa"},m=mp();
+  const tabs=[["conversa","Conversando com a IA"],["numeros",`Escolhendo números${m.cesta.length?" · "+m.cesta.length:""}`],["tabela","A partir do relatório"]];
+  let body="";
+  if(M.card)body=`<div class="mprev">${pcardHTML(M.card,null,{badge:"Prévia"})}</div>
+    <label class="mlbl" for="m-sent">Frase do card</label><textarea id="m-sent" rows="3">${esc(M.card.sentence)}</textarea>
+    <label class="mlbl" for="m-just">Por que levar este card? <span class="meta2">(opcional)</span></label><textarea id="m-just" rows="2"></textarea>
+    <div class="dactions"><button type="button" class="act on" data-msave="pauta">Levar à reunião</button><button type="button" class="act" data-msave="rasc">Guardar como rascunho</button><button type="button" class="act" data-mredo>Recomeçar</button></div>`;
+  else if(M.modo==="conversa")body=`<p class="meta2">Diga o que você quer mostrar na reunião. A IA procura os dados no seu jogo e monta o card.</p>
+    <form id="m-conv" class="add"><input type="text" id="m-q" placeholder="Ex.: quero mostrar quais filiais ficaram abaixo do previsto" value="${esc(M.q||"")}"><button aria-label="Montar">${IC.spark}</button></form>
+    <div class="msugs">${["As filiais abaixo do previsto","A carteira de Teutônia","As marcas com LL negativo","Os afastamentos por motivo"].map(t=>`<button type="button" class="chipbtn" data-mq="${esc(t)}">${esc(t)}</button>`).join("")}</div>${M.busy?`<p class="meta2">A IA está montando o card…</p>`:""}${M.erro?`<p class="meta2">${esc(M.erro)}</p>`:""}`;
+  else if(M.modo==="numeros")body=m.cesta.length?`<p class="meta2">Números que você guardou tocando neles e escolhendo “Usar num card”.</p>
+    <div class="cesta">${m.cesta.map((n,i)=>`<div class="cn"><span><b>${esc(n.valor)}</b> ${esc(n.label)}</span><span class="meta2">${esc(n.de)}</span><button type="button" class="round" data-cdel="${i}" aria-label="Tirar">${IC.close}</button></div>`).join("")}</div>
+    <div class="dactions"><button type="button" class="act on" data-mnum>Montar card com a IA</button></div>`:`<div class="emptybox">Nenhum número guardado ainda. Toque em qualquer número de um card ou de uma tabela e escolha “Usar num card”.</div>`;
+  else body=`<p class="meta2">Abra o relatório, toque em “Selecionar linhas” e marque as linhas que quer analisar. A IA monta o card com elas.</p>
+    <div class="jschips">${REL.filter(([k])=>relDisp()(k)).map(([k,l])=>`<button type="button" class="jschip" data-msel="${k}">${IC.table}${esc(l)}</button>`).join("")}</div>`;
+  return`<div style="display:contents"><div class="thead"><span class="kicker">Montar card para a reunião</span><button type="button" class="round" data-mclose aria-label="Fechar">${IC.close}</button></div>
+    ${M.card?"":`<div class="vis" role="group" aria-label="Como montar">${tabs.map(([k,l])=>`<button type="button" data-mmodo="${k}" aria-pressed="${M.modo===k}">${esc(l)}</button>`).join("")}</div>`}
+    ${body}</div>`;
+}
+function abrirMontar(st){MONT=st||{modo:"conversa"};OPEN="__montar";renderDrawer()}
+function cardDeConversa(q){
+  const t=q.toLowerCase(),all=sugestoes();
+  const fil=FIL.map(f=>f[1]).find(n=>t.includes(n.toLowerCase()));
+  const pg=[[/caixa/,"caixa"],[/produ/,"producao"],[/carteira/,"carteira"],[/fatur/,"faturamento"],[/lucro|\bll\b|marca/,"ll"],[/funcion|pessoa|afast/,"pessoas"],[/ranking|margem|produto/,"ranking"],[/pedido|previsto|filia/,"pedidos"]].find(([re])=>re.test(t))?.[1];
+  if(fil){const i=FIL.findIndex(f=>f[1]===fil),k=pg==="producao"?PROD:pg==="carteira"?null:PED;
+    if(k){const r=k[W][1][i],p=k[W][0][i],a=k[W][2][i],u=k===PROD?" mil pares":" mi";const v=x=>k===PROD?nf(x/1e3,0):mi(x);
+      return{kicker:`${fil} · montado com a IA`,tone:toneP(pct(r,p)),sentence:`${fil} ${k===PROD?"produziu":"vendeu"} ${k===PROD?"":"R$ "}${v(r)}${u} na semana: ${pct(r,p)}% do previsto e ${sg(dlt(r,a))} contra 2025.`,big:(k===PROD?"":"R$ ")+v(r)+u,bigU:"na semana",
+        ev:{cap:["Semanas de outubro",""],rows:SEM.map((s,w)=>({l:s,v:k[w][1][i]/(k===PROD?1e3:1e6),ref:k[w][2][i]/(k===PROD?1e3:1e6),t:toneP(pct(k[w][1][i],k[w][0][i])),txt:v(k[w][1][i]),hl:w===W}))},src:{...SRC[k===PROD?"producao":"pedidos"],rows:[fil]}}}
+    const c=all.find(s=>s.page==="carteira");if(c)return{...c};
+  }
+  const s=all.find(x=>x.page===pg)||null;
+  return s?{...s,sug:false,kicker:s.kicker+" · montado com a IA"}:null;
+}
+function cardDeLinhas(sel){
+  const nums=r=>r.cells.map(x=>x.t);
+  const pc=sel.rows.map(r=>({l:r.l,p:(r.cells.find(x=>/%$/.test(x.t)&&x.col.includes("previsto"))||r.cells.find(x=>/%$/.test(x.t))||{}).t,c:r.cells}));
+  const head=pc.map(x=>`${x.l}${x.p?` (${x.p}${sel.cols.find(c=>c.includes("previsto"))?" do previsto":""})`:""}`).join(", ");
+  const toN=t=>parseFloat(String(t||"0").replace("−","-").replace("+","").replace(/\./g,"").replace(",","."));
+  return{kicker:`${sel.tabela} · montado com a IA`,tone:"info",sentence:`${sel.tabela}: ${head}.`,big:pc[0].p||nums(sel.rows[0])[0]||"",bigU:pc[0].p?`${pc[0].l}`:sel.cols[0]||"",
+    ev:pc.every(x=>x.p)?{cap:[sel.cols.find(c=>c.includes("previsto"))||"%",""],rows:pc.map(x=>({l:x.l,v:toN(x.p),t:toneP(toN(x.p)),txt:x.p}))}:null,
+    src:{rel:sel.rel,sec:sel.sec,l:`${REL.find(r=>r[0]===sel.rel)[1]} › ${sel.tabela}`,rows:sel.rows.map(r=>r.l)}};
+}
+function fase2Click(e){
+  const t=e.target,q=sel=>t.closest(sel),stop=()=>{e.stopPropagation();e.preventDefault();return true};
+  let b;
+  if(b=q("[data-levarcard]")){JUSTOPEN=b.dataset.levarcard;renderMine();setTimeout(()=>document.getElementById("just-"+JUSTOPEN)?.focus(),0);return stop()}
+  if(q("[data-justcancel]")){JUSTOPEN=null;renderMine();return stop()}
+  if(b=q("[data-descartar]")){mp().sug[b.dataset.descartar]="descartado";save();renderMine();setHint("Sugestão descartada. Dá para trazer de volta no fim da lista.");return stop()}
+  if(q("[data-restaurar]")){const m=mp();for(const k in m.sug)if(m.sug[k]==="descartado")delete m.sug[k];save();renderMine();return stop()}
+  if(b=q("[data-sugf]")){SUGF=b.dataset.sugf;renderMine();return stop()}
+  if(q("#montar")){abrirMontar();return stop()}
+  if(b=q("[data-delrasc]")){const m=mp();m.rasc=m.rasc.filter(r=>r.id!==b.dataset.delrasc);save();renderMine();return stop()}
+  if(b=q("[data-pmv]")){const m=meu(),i=m.pauta.findIndex(p=>p.id===b.dataset.pid),j=i+(+b.dataset.pmv);if(i<0||j<0||j>=m.pauta.length)return stop();[m.pauta[i],m.pauta[j]]=[m.pauta[j],m.pauta[i]];save();syncPauta();renderMine();renderOuts();return stop()}
+  if(b=q("[data-tirarpauta]")){const m=mp(),p=m.pauta.find(x=>x.id===b.dataset.tirarpauta);if(!p)return stop();m.pauta=m.pauta.filter(x=>x!==p);
+    if(p.origem==="ia")delete m.sug[p.ref];else if(p.origem==="montado")m.rasc.unshift({...p.card,id:p.ref});
+    save();syncPauta();renderMine();renderOuts();setHint(p.origem==="ia"?"O card voltou para as sugestões.":p.origem==="montado"?"O card voltou para os seus rascunhos.":"Card tirado da pauta.");return stop()}
+  if(q("[data-mclose]")){MONT=null;OPEN=null;renderDrawer();return stop()}
+  if(b=q("[data-mmodo]")){MONT={modo:b.dataset.mmodo};renderDrawer();return stop()}
+  if(b=q("[data-mq]")){montarConversa(b.dataset.mq);return stop()}
+  if(b=q("[data-cdel]")){mp().cesta.splice(+b.dataset.cdel,1);save();renderDrawer();return stop()}
+  if(q("[data-mnum]")){const ns=mp().cesta,c0=findCard(ns[0].cid)||CARDREG[ns[0].cid];
+    MONT={modo:"numeros",card:{id:"r"+uid(),kicker:"Números escolhidos · montado com a IA",tone:"info",sentence:`Para a reunião: ${ns.map(n=>`${n.de}, ${n.valor}${n.label&&n.label!=="na frase"?" "+n.label:""}`).join("; ")}.`,big:ns[0].valor,bigU:ns[0].label,ev:null,chips:[],src:srcOf(c0)}};renderDrawer();return stop()}
+  if(b=q("[data-msel]")){MONT=null;OPEN=null;renderDrawer();S.rtab=b.dataset.msel;save();SELMODE=true;SELROWS=[];SRCHL=null;setTab("relatorios");renderRel();setHint("Toque nas linhas que quer analisar e depois em “Montar card com a IA”.");return stop()}
+  if(b=q("[data-msave]")){const c={...MONT.card,sentence:(document.getElementById("m-sent")?.value||MONT.card.sentence).trim()},just=document.getElementById("m-just")?.value.trim();
+    const origem=MONT.origem||"montado";MONT=null;OPEN=null;renderDrawer();
+    if(b.dataset.msave==="pauta"){levarCard({...c,sug:false},just,origem==="montado"?"montado-direto":origem)}
+    else{mp().rasc.unshift(reg({...c,id:"r"+uid()}));save();setTab("minha");renderMine();setHint("Rascunho guardado em Direcionar a pauta.")}
+    setTab("minha");return stop()}
+  if(q("[data-mredo]")){MONT={modo:MONT?.modo||"conversa"};renderDrawer();return stop()}
+  if(q("[data-selon]")){SELMODE=true;SELROWS=[];renderRel();return stop()}
+  if(q("[data-seloff]")){SELMODE=false;SELROWS=[];renderRel();return stop()}
+  if(q("[data-selgo]")){if(!SELROWS.length)return stop();const g=SELROWS.filter(r=>r.sec===SELROWS[0].sec),sel={rel:S.rtab,sec:g[0].sec,tabela:g[0].tabela,cols:g[0].cols,rows:g};
+    const card={id:"r"+uid(),...cardDeLinhas(sel)};SELMODE=false;SELROWS=[];renderRel();abrirMontar({modo:"tabela",card});return stop()}
+  if(SELMODE&&(b=q("#rel [data-sec] tbody tr"))&&!b.classList.contains("grp")){const r=lerLinha(b),i=SELROWS.findIndex(x=>x.sec===r.sec&&x.l===r.l);
+    if(i>=0)SELROWS.splice(i,1);else{if(SELROWS.length&&SELROWS[0].sec!==r.sec)SELROWS=[];SELROWS.push(r)}renderRel();return stop()}
+  if(q("[data-cesta]")&&NVP){const c=findCard(NVP.key.split(":")[0])||null,m=mp();m.cesta.push({label:NVP.label,valor:NVP.valor,cid:NVP.key.split(":")[0],de:(c?.kicker||"").split(" · ")[0]||"Tabela"});save();closeNV();
+    setHint(`Número guardado para montar um card (${m.cesta.length}). Use em Planejamento › Montar card › Escolhendo números.`);return stop()}
+  if(b=q("[data-paraplan]")){const x=extras().find(e=>e.card?.id===b.dataset.paraplan);if(!x)return stop();abrirMontar({modo:"conversa",origem:"pergunta",card:{...plain(x.card),id:"r"+uid(),kicker:(x.card.kicker||"").replace(" · resposta local","")+" · da sua pergunta",src:srcOf(x.card)}});return stop()}
+  return false;
+}
+function fase2Submit(e){
+  const f=e.target;
+  if(f.matches("[data-justform]")){e.preventDefault();e.stopPropagation();const id=f.dataset.justform,c=CARDREG[id];if(!c)return;levarCard(c,f.querySelector("textarea").value.trim(),c.sug?"ia":"montado");return}
+  if(f.matches("[data-jflag]")){e.preventDefault();e.stopPropagation();const v=f.querySelector("input").value.trim();if(!v)return;actFlag(f.dataset.jflag,"justificado",v);setHint("Justificativa registrada. Ela vai junto com o card para a reunião.");return}
+  if(f.id==="m-conv"){e.preventDefault();e.stopPropagation();montarConversa(document.getElementById("m-q").value);return}
+}
+async function montarConversa(q){
+  q=(q||"").trim();if(!q)return;
+  MONT={modo:"conversa",q,busy:true};renderDrawer();
+  let card=null;
+  if(sample&&S.online){try{const r=await sample.json(promptData("Monte UM card para eu levar à reunião sobre: "+q),{modelTier:"quick"});card=clean(r?.card);if(card)card.src=srcOf(card)}catch(err){card=null}}
+  if(!card)card=cardDeConversa(q);
+  if(OPEN!=="__montar")return;
+  MONT=card?{modo:"conversa",q,card:{...card,id:"r"+uid()}}:{modo:"conversa",q,erro:"Não achei dados para isso no seu jogo. Tente citar uma filial, uma marca ou um relatório."};renderDrawer();
+}
+/* seleção de linhas nos relatórios */
+let SELMODE=false,SELROWS=[];
+function selBarHTML(){return SELMODE?`<div class="selbar"><span>${SELROWS.length?`${SELROWS.length} linha${SELROWS.length>1?"s":""} marcada${SELROWS.length>1?"s":""}`:"Toque nas linhas que quer analisar"}</span><button type="button" class="act on" data-selgo ${SELROWS.length?"":"disabled"}>${IC.spark}Montar card com a IA</button><button type="button" class="act" data-seloff>Cancelar</button></div>`:""}
+function lerLinha(tr){
+  const sec=tr.closest("[data-sec]"),tab=tr.closest(".rsec"),cols=[...tr.closest("table").querySelectorAll("thead th")].map(th=>th.textContent.trim());
+  const tds=[...tr.children],l=tds[0].textContent.trim().split(" · ")[0];
+  return{sec:sec?.dataset.sec,tabela:tab?.querySelector("h3")?.textContent.trim()||"",cols:cols.slice(1),l,cells:tds.slice(1).map((td,j)=>({t:td.textContent.trim(),col:(cols[j+1]||"").toLowerCase()}))};
 }
 
 /* ---------- explodir: uma filial ---------- */
@@ -1429,7 +1696,7 @@ function tileHTML(c,x){
     <div class="tfoot">
       ${(c.chips||[]).slice(0,2).map(([t,k])=>`<span class="chip ${esc(k)}">${esc(t)}</span>`).join("")}
       <span class="spacer"></span>
-      ${isPriv(x)?`<button type="button" class="act levarx" data-levarx>Levar à Mesa</button>`:""}
+      ${isPriv(x)?`<button type="button" class="act" data-paraplan="${esc(id)}">Usar na pauta</button><button type="button" class="act levarx" data-levarx>Levar à Mesa</button>`:""}
       ${ns.length?`<span class="count">${IC.chat}${ns.length}</span>`:""}
       <button type="button" class="round" data-act="mark" aria-pressed="${mine}" aria-label="${mine?"Desmarcar: não quero mais falar deste cartão":"Marcar: quero falar deste cartão na reunião"}" title="${mine?"Você marcou este cartão para a conversa. Toque para desmarcar.":"Marcar para a conversa: todos veem quem marcou e o cartão entra na ata."}">${IC.mark}</button>
     </div>
@@ -1598,7 +1865,7 @@ function renderJogoStrip(){
     <div class="jschips">${ok.length?ok.map(([k,l])=>`<button type="button" class="jschip" data-openrel="${k}">${IC.table}${esc(l)}</button>`).join(""):`<span class="meta2">Nenhum relatório no seu jogo nesta semana.</span>`}</div>`;
 }
 function renderMine(){
-  renderJogoStrip();
+  renderJogoStrip();renderPlan();
   const isCtrl=S.user==="Controladoria";
   document.querySelectorAll('[data-pane="minha"] [data-normal]').forEach(el=>el.hidden=isCtrl);
   const ed=document.getElementById("edicao");ed.hidden=!isCtrl;
@@ -1620,7 +1887,7 @@ function renderMine(){
       <button type="button" class="sharebtn" id="sharepauta" aria-pressed="${!!m.shared}">${m.shared?"Compartilhada com a mesa":"Compartilhar com a mesa"}</button>
       <button type="button" class="prep" id="prep">${IC.spark}A IA sugere</button></div></div>
     ${m.shared?`<p class="sharednote">Todos veem esta pauta na Reunião, em Pautas e anotações${live()?", ao vivo":""}.</p>`:`<p class="sub">Só você vê. Compartilhe se quiser que a mesa veja antes de terça. “Levar à mesa” transforma um item em pergunta aberta.</p>`}
-    ${m.pauta.length?m.pauta.map(p=>`<div class="item${p.done?" done":""}" data-pauta="${esc(p.id)}"><input type="checkbox" ${p.done?"checked":""} aria-label="Concluir"><span class="t">${esc(p.t)}</span>
+    ${m.pauta.length?m.pauta.map((p,pi)=>p.card?pautaCardHTML(p,pi,m.pauta.length):`<div class="item${p.done?" done":""}" data-pauta="${esc(p.id)}"><input type="checkbox" ${p.done?"checked":""} aria-label="Concluir"><span class="t">${esc(p.t)}</span>
       <div class="meta">${p.levado?`<span class="levado">Levado à mesa</span>`:`<button type="button" class="levar" data-levar="${esc(p.id)}">Levar à mesa</button>`}<button type="button" class="levar" data-delpauta="${esc(p.id)}" aria-label="Apagar item">Apagar</button></div></div>`).join(""):`<div class="empty">Nada ainda. Escreva abaixo ou peça sugestões à IA.</div>`}
     <form class="add" id="pauta-add"><input type="text" id="pauta-in" placeholder="O que você quer levar para a reunião"><button aria-label="Adicionar">+</button></form>`;
   const antes=outs().filter(o=>o.from&&o.who!==S.user&&!o.done);
@@ -1733,6 +2000,7 @@ function renderNV(){
   const canDel=n=>n.priv||(live()?n.by===LIVE.me:true);
   el.innerHTML=`<div class="nvhead"><span>${esc(c?.kicker?.split(" · ")[0]||"")} · ${esc(NVP.label)}</span><b>${esc(NVP.valor)}</b></div>
     ${f?`<div class="flagi ${f.tipo}"><b>${f.tipo==="negocio"?"Fora do normal":"⚠ "+esc(FLAG_ST[flagState(f.id).status])}</b><span class="meta2">${esc(f.motivo)}</span></div>`:""}
+    ${ehDiretor()?`<button type="button" class="act cestabtn" data-cesta>${IC.spark}Usar num card</button>`:""}
     <div class="marks" role="group" aria-label="Marca rápida">${["ok","q","at"].map(k=>`<button type="button" data-mk="${k}" class="mk-${k}"><b>${MARKS[k][0]}</b>${MARKS[k][1]}</button>`).join("")}</div>
     <div class="add"><input type="text" id="nv-in" placeholder="Nota sobre este número (opcional)"><button type="button" data-mk="n" aria-label="Salvar nota">+</button></div>
     <div class="vis" role="group" aria-label="Quem vê"><button type="button" data-nvvis="eu" aria-pressed="${NVVIS==="eu"}">${IC.lock}Só eu</button><button type="button" data-nvvis="mesa" aria-pressed="${NVVIS==="mesa"}">${IC.users}Mesa</button></div>
@@ -1749,6 +2017,7 @@ function closeNV(){NVP=null;renderNV()}
 function renderDrawer(){
   const d=document.getElementById("drawer"),sc=document.getElementById("scrim");
   if(OPEN==="__busca"){BUSCA_LISTA=null;d.innerHTML=buscaHTML();d.hidden=false;sc.hidden=false;return}
+  if(OPEN==="__montar"){d.innerHTML=montarHTML();d.hidden=false;sc.hidden=false;return}
   if(OPEN==="__ata"){const a=ataAtual();if(a){d.innerHTML=ataHTML(a);d.hidden=false;sc.hidden=false;return}OPEN=null}
   const x=OPEN&&extras().find(e=>e.card?.id===OPEN);const c=OPEN&&findCard(OPEN);
   if(!c){OPEN=null;d.hidden=true;sc.hidden=true;return}
@@ -2005,8 +2274,10 @@ document.addEventListener("click",e=>{
   const sb=e.target.closest("[data-src]");if(sb){e.preventDefault();e.stopPropagation();openSrc(sb.dataset.src);return}
   if(e.target.closest("[data-srcclear]")){e.stopPropagation();SRCHL=null;renderRel();return}
   const g=e.target.closest("[data-goto]");if(g){e.stopPropagation();setTab(g.dataset.goto);return}
+  if(fase2Click(e))return;
   const orl=e.target.closest("[data-openrel]");if(orl){e.stopPropagation();SRCHL=null;S.rtab=orl.dataset.openrel;save();setTab("relatorios");renderRel();return}
 },true);
+document.addEventListener("submit",fase2Submit,true);
 document.querySelectorAll("[data-scale]").forEach(b=>b.addEventListener("click",()=>{S.scale=+b.dataset.scale;save();applyScale()}));
 document.getElementById("livebtn").addEventListener("click",()=>live()?leaveLive():enterLive());
 document.getElementById("follow").addEventListener("change",e=>{S.follow=e.target.checked;save();if(S.follow&&LIVE.foco)followTo(LIVE.foco.card)});

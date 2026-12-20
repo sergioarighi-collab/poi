@@ -235,6 +235,18 @@ As quatro abas viraram três áreas no cabeçalho, uma para cada momento:
 
 **Papéis:** a Controladoria monta e publica, mas não participa da reunião; quem conduz é sempre o mesmo diretor. Próximas fases: cards sugeridos e montados pelos diretores, a área da Reunião com encerramento e ata por e-mail, e a configuração da IA.
 
+## Cards da pauta montados pelos diretores (versão 16, fase 2)
+
+No Planejamento, cada diretor decide o que leva à reunião:
+
+- **Conferência de dados:** as surpresas do negócio que a IA sinalizou aparecem para o diretor justificar (qualquer diretor pode justificar; erros de dado continuam com a Controladoria).
+- **Sugeridos pela IA:** até 3 cards por página do relatório do seu jogo, com filtro por página. Cada um pode ser levado à reunião (com justificativa opcional) ou descartado, e o descartado pode voltar.
+- **Montar card**, de três jeitos: conversando com a IA, juntando números (o "Usar num card" do número vivo) ou selecionando linhas no relatório. O diretor revisa a frase antes de levar à pauta ou guardar como rascunho.
+- **Sua pauta** fica ordenada (sobe e desce, tira da pauta) e mostra de onde veio cada card: sugerido pela IA, card seu ou da sua pergunta.
+- Respostas da IA às perguntas do diretor têm "Usar na pauta".
+
+No protótipo, quando a IA real não responde, o card é montado localmente a partir dos dados fictícios.
+
 ## Limites do protótipo
 
 - Anotações e decisões ficam só no navegador de quem usa. Na versão real, elas são compartilhadas entre os diretores, com o que é privado separado do que é da mesa.
