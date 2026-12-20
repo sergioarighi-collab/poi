@@ -247,6 +247,17 @@ No Planejamento, cada diretor decide o que leva à reunião:
 
 No protótipo, quando a IA real não responde, o card é montado localmente a partir dos dados fictícios.
 
+## Reunião, encerramento e ata por e-mail (versão 17, fase 3)
+
+A área Reunião tem quatro partes:
+
+- **Dados gerais:** os cards da semana, como antes.
+- **Pautas dos diretores:** os cards que cada diretor levou, na ordem em que vai apresentar, com o "por que importa" e a tag da tabela de origem. Levar um card à reunião já compartilha a pauta. No protótipo, João, Maribel e Clóvis têm pautas de exemplo.
+- **Semanas anteriores:** a ata de cada reunião com resumo, números-chave, combinados e pendências. Abre a ata completa ou volta aos dados daquela semana.
+- **Encerrar reunião:** anotações em duas categorias, **Combinado** e **Pendência** (substitui "Decisão"). Quem conduz (sempre o Rodrigo) toca em "Encerrar e gerar a ata"; a IA escreve a ata completa (resumo, números da semana, combinados, pendências, destaques e pautas); ele confere, ajusta o resumo e toca em "Encerrar reunião e enviar ata". A ata vai para os e-mails do cadastro de login, sem escolher destinatários. No protótipo o envio é simulado.
+
+Os outros diretores veem o andamento ("Rodrigo está conferindo a ata") e recebem a ata. A Controladoria não participa: na Reunião ela vê só Dados gerais e Semanas anteriores.
+
 ## Limites do protótipo
 
 - Anotações e decisões ficam só no navegador de quem usa. Na versão real, elas são compartilhadas entre os diretores, com o que é privado separado do que é da mesa.
