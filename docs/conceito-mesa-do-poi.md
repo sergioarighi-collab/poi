@@ -258,6 +258,22 @@ A área Reunião tem quatro partes:
 
 Os outros diretores veem o andamento ("Rodrigo está conferindo a ata") e recebem a ata. A Controladoria não participa: na Reunião ela vê só Dados gerais e Semanas anteriores.
 
+## Configuração da IA (versão 18, fase 4)
+
+Uma área de admin, aberta pelo menu do perfil ("Configuração da IA"). Ainda não está definido quem vai configurar; no protótipo, qualquer perfil abre.
+
+**Regras da empresa** (valem para todos os diretores, e o efeito aparece na hora):
+
+- **Sinalização:** quanto uma filial precisa variar contra a média das duas semanas anteriores para ser "fora do normal" (padrão 30%), o limite de "abaixo do previsto" (padrão 80%) e o máximo de sinalizações por diretor (padrão 3).
+- **Cards sugeridos:** quantos a IA sugere por página do relatório (padrão 3).
+- **Contexto da empresa:** um texto que vai junto em toda pergunta à IA.
+- **Modelo da ata:** liga ou desliga números da semana, destaques e pautas. Resumo, combinados e pendências sempre entram. O resumo pode ser completo ou curto.
+- **Regras fixas** (só leitura): números só do jogo publicado, permissões do jogo valem para a IA, perguntas privadas até ir à Mesa, erros de dado com a Controladoria, ata só depois de quem conduz conferir.
+
+**Suas preferências** (cada diretor; também abre por "Ajustar a IA para você" no Planejamento): respostas bem curtas ou com mais detalhe, menos sugestões por página e quais páginas a IA analisa para você.
+
+No protótipo as regras ficam neste aparelho; na versão real, ficam no servidor e valem para todos.
+
 ## Limites do protótipo
 
 - Anotações e decisões ficam só no navegador de quem usa. Na versão real, elas são compartilhadas entre os diretores, com o que é privado separado do que é da mesa.

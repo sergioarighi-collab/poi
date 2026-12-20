@@ -457,6 +457,17 @@ tr.selrow td:first-child{box-shadow:inset 3px 0 0 var(--dark)}
 @media (max-width:900px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.jitem{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 
+.admnote{background:var(--yellow);color:var(--on-yellow);border-radius:18px;padding:12px 16px;font-size:.9rem;margin-bottom:14px}
+.cfgtabs{margin-bottom:14px;max-width:420px}
+.cfgprev{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.cfgprev span{background:var(--surface);box-shadow:var(--shadow);border-radius:999px;padding:6px 14px;font-size:.85rem}
+.cfggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media (max-width:760px){.cfggrid{grid-template-columns:minmax(0,1fr)}}
+.cfgbox{background:var(--surface);border-radius:26px;box-shadow:var(--shadow);padding:18px 20px;min-width:0}.cfgbox.wide{grid-column:1/-1}
+.cfgbox h3{margin:0 0 2px;font-size:1rem;font-weight:500}.cfgbox .meta2{margin:0 0 10px}
+.cfgl{display:grid;gap:6px;font-size:.88rem;margin:10px 0}.cfgl input{width:100%;accent-color:var(--ink)}
+.cfgchk{display:flex;gap:8px;align-items:center;font-size:.9rem;margin:6px 0}
+#cfg-ctx{width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--solid);color:var(--ink);resize:vertical}
+.fixas{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.86rem}.fixas li{display:flex;gap:8px;align-items:flex-start}.fixas svg{width:14px;height:14px;flex:none;margin-top:3px;color:var(--muted)}
+.cfgbox .lbl{display:block;font-size:.8rem;color:var(--muted);margin:10px 0 6px}
 .subnote{flex-basis:100%;margin:0;font-size:.85rem;color:var(--muted)}
 .dirpauta{background:var(--surface);border-radius:26px;box-shadow:var(--shadow);padding:18px 20px;margin-bottom:14px}
 .dphead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;margin-bottom:10px}
@@ -556,6 +567,7 @@ tr.hlrow td{background:color-mix(in srgb,var(--yellow) 45%,transparent)}
       <div class="cfg" id="cfg" hidden>
         <div><label for="user">Papel (define o que a IA pode mostrar)</label><select id="user"></select></div>
         <div><span class="lbl">Conexão</span><div class="seg" role="group" aria-label="Conexão"><button type="button" id="net-on">Online</button><button type="button" id="net-off">Sem internet</button></div></div>
+        <div><span class="lbl">Administração</span><div class="seg"><button type="button" id="iabtn">Configuração da IA</button></div></div>
         <div><span class="lbl">Tela da sala</span><div class="seg"><button type="button" id="tvbtn">Abrir a Mesa na TV</button></div></div>
         <div><span class="lbl">Na reunião</span><div class="seg"><button type="button" id="pres-toggle" aria-pressed="false">Levar minha tela à Mesa</button></div></div>
         <div><span class="lbl">Simulação: fluxo de caixa</span><div class="seg" role="group" aria-label="Fluxo de caixa"><button type="button" data-peca="0">Aguardando</button><button type="button" data-peca="1">Chegou</button></div></div>
@@ -638,6 +650,12 @@ tr.hlrow td{background:color-mix(in srgb,var(--yellow) 45%,transparent)}
     <div class="sechead"><div><h2>Relatórios</h2><p>Os mesmos números da semana, separados como no jogo de papel. Toque em qualquer número para marcar ou anotar.</p></div></div>
     <div class="rtabs" id="rtabs" role="group" aria-label="Relatório"></div>
     <div id="rel"></div>
+  </section>
+  <section data-pane="config" hidden>
+    <div class="sechead"><div><h2>Configuração da IA</h2><p>Como a IA analisa os dados, sinaliza o que está fora do normal e escreve a ata.</p></div><button type="button" class="act" data-goto="minha">← Voltar</button></div>
+    <div class="admnote"><b>Área de admin.</b> Ainda não está definido quem vai configurar. No protótipo, qualquer perfil abre; as regras da empresa valem para todos os diretores.</div>
+    <div class="seg cfgtabs" role="group" aria-label="Configuração"><button type="button" data-cfgtab="empresa" aria-pressed="true">Regras da empresa</button><button type="button" data-cfgtab="pessoal" aria-pressed="false">Suas preferências</button></div>
+    <div id="cfgia"></div>
   </section>
   <section data-pane="pautas" hidden>
     <div class="sechead"><div><h2>Pautas dos diretores</h2><p id="pautas-sub">Os cards que cada diretor levou para a reunião, na ordem em que vai apresentar. Cada card abre a tabela de onde vem o dado.</p></div></div>
@@ -954,7 +972,8 @@ const FORMATO=`Responda com um único objeto JSON:
 {"card": {"kicker": "rótulo curto", "tone": "ok|warn|bad|info", "sentence": "1 a 2 frases com a resposta e o porquê", "big": "o número principal formatado", "bigU": "o que é o número", "chips": [["texto curto","ok|warn|bad|info"]], "ev": {"cap": ["título do gráfico","legenda"], "diverge": false, "rows": [{"l":"rótulo","v":número,"ref":número opcional,"t":"ok|warn|bad|info","txt":"valor formatado"}]}} ou null,
  "itens": [{"k":"decisao|pendencia|pergunta","t":"texto","who":"nome ou —"}]}
 Use "diverge": true quando os valores forem variações % (positivas e negativas). No máximo 8 linhas em "rows". Se o pedido for para anotar, registrar ou combinar algo, crie o item em "itens" (e card pode ser null). Diretores: Rodrigo, Sr. Roberto, João, Maribel, Clóvis, Luiz, Miran; áreas: Controladoria, TI.`;
-const ESTILO=`Você é o assistente da reunião semanal da diretoria de uma indústria de calçados (POI). Responda em português do Brasil, direto, como um analista experiente fala com diretores: frases curtas, sem jargão, números arredondados (R$ em milhões com 1 casa, pares em mil ou milhões).`;
+const ESTILO0=`Você é o assistente da reunião semanal da diretoria de uma indústria de calçados (POI). Responda em português do Brasil, direto, como um analista experiente fala com diretores: frases curtas, sem jargão, números arredondados (R$ em milhões com 1 casa, pares em mil ou milhões).`;
+Object.defineProperty(window,"ESTILO",{get(){const c=iacfg(),p=pref();return ESTILO0+(c.contexto.trim()?`\nContexto da empresa (definido pelo admin): ${c.contexto.trim()}`:"")+(p.estilo==="detalhada"?"\nEsta pessoa prefere respostas com um pouco mais de detalhe e o porquê dos números.":"\nEsta pessoa prefere respostas bem curtas.")}});
 function promptTools(q){
   return `${ESTILO}
 Quem está perguntando: ${S.user}. Semana em pauta: 19–25 de outubro de 2026 (semanas do mês: ${SEM.join(", ")}; a semana 26–31 ainda não aconteceu).
@@ -1004,6 +1023,9 @@ let S; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 S=S&&S.outs?Object.assign(structuredClone(SEED),S):structuredClone(SEED);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const plain=o=>JSON.parse(JSON.stringify(o));
+const CFG0={variacao:30,previsto:80,maxFlags:3,maxSug:3,contexto:"",ata:{numeros:true,destaques:true,pautas:true},ataTom:"completa"};
+const iacfg=()=>{const c=S.cfg||{};return{...CFG0,...c,ata:{...CFG0.ata,...(c.ata||{})}}};
+const pref=()=>{S.pref??={};return{sugPorPagina:null,ocultas:[],estilo:"curta",...(S.pref[S.user]||{})}};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const setHint=t=>{document.getElementById("hint").textContent=t};
 
@@ -1092,7 +1114,7 @@ function wrapNums(html,cid){if(!cid)return html;return html.replace(/(R\$ ?[0-9.
 function computeFlags(){
   const fl=[];
   const r=FIL.map((f,i)=>{const avg=(PED[1][1][i]+PED[2][1][i])/2;return{i,l:f[1],ratio:avg?PED[W][1][i]/avg:1}}).sort((a,b)=>Math.abs(Math.log(b.ratio))-Math.abs(Math.log(a.ratio)));
-  const t=r[0];if(t&&Math.abs(t.ratio-1)>0.3)fl.push({id:"var-"+FIL[t.i][0],tipo:"negocio",card:"pedidos",key:`f:${t.i}:${SEM[W]}`,titulo:`${t.l}: pedidos fora do normal`,
+  const t=r[0];if(t&&Math.abs(t.ratio-1)>iacfg().variacao/100)fl.push({id:"var-"+FIL[t.i][0],tipo:"negocio",card:"pedidos",key:`f:${t.i}:${SEM[W]}`,titulo:`${t.l}: pedidos fora do normal`,
     motivo:`A semana ficou em ${nf(t.ratio,1).replace(".",",")}× a média das duas semanas anteriores. Não é erro de dado: é um movimento do negócio que vale entender.`});
   fl.push({id:"soma-pessoas",tipo:"dado",card:"pessoas",key:"pessoas:big",titulo:"Pessoas: a soma não fecha",motivo:`O total do Excel do RH difere da soma das unidades em ${PESSOAS_TOTAL_EXCEL_DELTA} funcionários.`});
   fl.push({id:"fl17",tipo:"dado",card:"pedidos",key:null,titulo:"Sapiranga FL17 zerada",motivo:"Sem pedidos e sem produção há quatro semanas: filial desativada ou dado faltando?"});
@@ -1103,7 +1125,7 @@ function computeFlags(){
 const flagState=id=>(live()?LIVE.flags?.[id]:S.flags?.[id])||{status:"aberto"};
 const FLAG_ST={justificado:"Justificado pela área",aberto:"Em verificação pela Controladoria",corrigir:"A Controladoria pediu correção à área",conferido:"Conferido pela Controladoria",explicado:"Explicado pela Controladoria"};
 function flagsVisiveis(){ // o que chega ao diretor: no máximo 3
-  const out=computeFlags().filter(f=>f.card&&(f.tipo==="negocio"||["aberto","corrigir"].includes(flagState(f.id).status)));return out.slice(0,3);
+  const out=computeFlags().filter(f=>f.card&&(f.tipo==="negocio"||["aberto","corrigir"].includes(flagState(f.id).status)));return out.slice(0,iacfg().maxFlags);
 }
 const flagsExplicados=cid=>computeFlags().filter(f=>f.card===cid&&f.tipo==="dado"&&flagState(f.id).status==="explicado");
 async function actFlag(id,status,nota){
@@ -1272,8 +1294,8 @@ function sugestoes(){
   const fi=FIL.map((f,i)=>i);
   if(ds.has("pedidos")||ds.has("queda")){
     const p=fi.map(i=>({i,p:pct(PED[W][1][i],PED[W][0][i]),d:dlt(PED[W][1][i],PED[W][2][i])}));
-    const ab=p.filter(x=>x.p<80).sort((a,b)=>a.p-b.p);
-    if(ab.length)add("pedidos",1,{kicker:"Entrada de pedidos",tone:"bad",sentence:`${ab.length} filia${ab.length>1?"is":"l"} ficaram abaixo de 80% do previsto: ${ab.map(x=>`${filL(x.i)} (${x.p}%)`).join(", ")}.`,big:String(ab.length),bigU:"filiais abaixo de 80%",
+    const LIM=iacfg().previsto,ab=p.filter(x=>x.p<LIM).sort((a,b)=>a.p-b.p);
+    if(ab.length)add("pedidos",1,{kicker:"Entrada de pedidos",tone:"bad",sentence:`${ab.length} filia${ab.length>1?"is":"l"} ficaram abaixo de ${LIM}% do previsto: ${ab.map(x=>`${filL(x.i)} (${x.p}%)`).join(", ")}.`,big:String(ab.length),bigU:`filiais abaixo de ${LIM}%`,
       ev:{cap:["% do previsto na semana",""],rows:ab.map(x=>({l:filL(x.i),v:x.p,t:toneP(x.p),txt:x.p+"%",fi:x.i}))},src:{...SRC.pedidos,rows:ab.map(x=>filL(x.i))}});
     const up=p.filter(x=>x.d>0).sort((a,b)=>b.d-a.d).slice(0,3);
     if(up.length)add("pedidos",2,{kicker:"Entrada de pedidos",tone:"ok",sentence:`Mesmo com o total ${sg(dlt(tot(PED,W,1),tot(PED,W,2)))} contra 2025, ${up.map(x=>`${filL(x.i)} (${sg(x.d)})`).join(", ")} cresceram.`,big:sg(up[0].d),bigU:`${filL(up[0].i)} vs 2025`,
@@ -1320,7 +1342,8 @@ function sugestoes(){
     const r=CAIXA.resumo,p=CAIXA.previsto,d=dlt(r.saidas,p.saidas);
     add("caixa",1,{kicker:"Fluxo de caixa",tone:d>0?"warn":"ok",sentence:`As saídas ficaram ${d>0?"acima":"abaixo"} do previsto (R$ ${nf(r.saidas,1)} mi contra R$ ${nf(p.saidas,1)} mi), e o saldo fechou em R$ ${nf(r.saldo_final,1)} mi.`,big:"R$ "+nf(r.saldo_final,1)+" mi",bigU:"saldo final",ev:null,src:{...SRC.caixa}});
   }
-  return out;
+  const pf=pref(),mx=pf.sugPorPagina||iacfg().maxSug,cnt={};
+  return out.filter(c=>!pf.ocultas.includes(c.page)&&(cnt[c.page]=(cnt[c.page]||0)+1)<=mx);
 }
 const mp=()=>{const m=meu();m.sug??={};m.rasc??=[];m.cesta??=[];return m};
 let SUGF="tudo",MONT=null;
@@ -1354,7 +1377,7 @@ function renderPlan(){
   if(SUGF!=="tudo"&&!pages.some(([k])=>k===SUGF))SUGF="tudo";
   const shown=vis.filter(s=>SUGF==="tudo"||s.page===SUGF);
   const acts=s=>JUSTOPEN===s.id?justFormHTML(s.id):`<button type="button" class="act on" data-levarcard="${esc(s.id)}">Levar à reunião</button><button type="button" class="act" data-descartar="${esc(s.id)}">Descartar</button>`;
-  el.innerHTML=`<div class="sechead"><div><h2>Direcionar a pauta</h2><p>A IA analisou cada página do seu jogo e sugere cards. Leve à reunião o que importa, descarte o resto ou monte o seu.</p></div><button type="button" class="btn" id="montar">${IC.spark}Montar card</button></div>
+  el.innerHTML=`<div class="sechead"><div><h2>Direcionar a pauta</h2><p>A IA analisou cada página do seu jogo e sugere cards. Leve à reunião o que importa, descarte o resto ou monte o seu.</p></div><div class="colbtns"><button type="button" class="linkbtn" data-opencfg>Ajustar a IA para você</button><button type="button" class="btn" id="montar">${IC.spark}Montar card</button></div></div>
     ${m.rasc.length?`<h3 class="plh">Seus rascunhos</h3><div class="pgrid">${m.rasc.map(r=>pcardHTML(r,JUSTOPEN===r.id?justFormHTML(r.id):`<button type="button" class="act on" data-levarcard="${esc(r.id)}">Levar à reunião</button><button type="button" class="act" data-delrasc="${esc(r.id)}">Apagar</button>`,{badge:"Rascunho seu"})).join("")}</div>`:""}
     <h3 class="plh">Sugeridos pela IA <span class="meta2">${vis.length} de ${all.length}</span></h3>
     ${pages.length>1?`<div class="fchips" role="group" aria-label="Página do relatório"><button type="button" data-sugf="tudo" aria-pressed="${SUGF==="tudo"}">Todas · ${vis.length}</button>${pages.map(([k,l])=>`<button type="button" data-sugf="${k}" aria-pressed="${SUGF===k}">${esc(l)} · ${vis.filter(s=>s.page===k).length}</button>`).join("")}</div>`:""}
@@ -1955,17 +1978,75 @@ function ataHTML(a){
       :`<p class="muted">Gerada${live()&&a.by?` por ${esc(who(a.by))}`:""} em ${esc(new Date(a.at).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}))}${a.fonte==="ia"?" com a IA":""}${a.participantes?.length?` · Participantes: ${esc(a.participantes.join(", "))}`:""}</p>`}
     ${rev?`<div class="ataconf"><b>Confira antes de enviar.</b> Ajuste o resumo se precisar; o resto vem das anotações e das pautas.</div>`:""}
     <h3>Resumo</h3>${rev?`<textarea id="ata-resumo" rows="4" aria-label="Resumo da ata">${esc(a.resumo)}</textarea>`:`<p class="resumo">${esc(a.resumo)}</p>`}
-    ${a.numeros?.length?`<h3>Números da semana</h3>${li(a.numeros.map(esc))}`:""}
+    ${a.numeros?.length&&iacfg().ata.numeros?`<h3>Números da semana</h3>${li(a.numeros.map(esc))}`:""}
     <h3>Combinados</h3>${li(a.decisoes.map(d=>`${esc(d.t)}${resp(d.who)}${d.acomp?`<br><span class="muted">${esc(d.acomp)}</span>`:""}`))}
     <h3>Pendências para a próxima reunião</h3>${li(a.pendencias.map(d=>`${esc(d.t)}${resp(d.who)}`))}
     ${a.perguntas?.length?`<h3>Perguntas abertas</h3>${li(a.perguntas.map(d=>`${esc(d.t)}${resp(d.who)}`))}`:""}
-    ${a.destaques?.length?`<h3>Destaques da discussão</h3>${li(a.destaques.map(esc))}`:""}
-    ${a.pautas?.length?`<h3>Pautas dos diretores</h3>${li(a.pautas.map(p=>`<b>${esc(p.de)}:</b> ${esc(p.itens.join("; "))}`))}`:""}
+    ${a.destaques?.length&&iacfg().ata.destaques?`<h3>Destaques da discussão</h3>${li(a.destaques.map(esc))}`:""}
+    ${a.pautas?.length&&iacfg().ata.pautas?`<h3>Pautas dos diretores</h3>${li(a.pautas.map(p=>`<b>${esc(p.de)}:</b> ${esc(p.itens.join("; "))}`))}`:""}
     ${rev?`<h3>Vai para</h3><p class="muted">Os e-mails do cadastro de login. Ninguém precisa escolher.</p><div class="emails">${para.map(e=>`<span>${esc(e)}</span>`).join("")}</div>`:""}
     <div class="dactions">${rev?`<button type="button" class="atabtn" data-ata="enviar">Encerrar reunião e enviar ata</button><button type="button" class="act" data-ata="regen">Gerar de novo</button>`:""}<button type="button" class="act" data-ata="copy">Copiar texto</button></div>
     <p class="muted">No protótipo o envio é simulado: nenhum e-mail sai de verdade.</p>
   </div>`;
 }
+/* fase 4: configuração da IA (admin) */
+let CFGTAB="empresa";
+const REGRAS_FIXAS=["A IA usa só os números do jogo publicado pela Controladoria. Não inventa números nem nomes.",
+  "Cada pessoa só recebe da IA o que o seu jogo permite ver (ex.: o fluxo de caixa completo só para quem recebe).",
+  "Perguntas e respostas são privadas até a pessoa levar à Mesa.",
+  "Erros de dado ficam com a Controladoria; a IA sinaliza, mas não corrige o número.",
+  "A ata só sai depois que quem conduz confere e encerra a reunião."];
+function cfgPreview(){
+  const fl=computeFlags(),neg=fl.filter(f=>f.tipo==="negocio").length;
+  return`<div class="cfgprev"><span><b>${flagsVisiveis().length}</b> sinalizações chegam aos diretores</span><span><b>${neg}</b> fora do normal para justificar</span>${ehDiretor()?`<span><b>${sugestoes().length}</b> cards sugeridos para ${esc(S.user)}</span>`:""}</div>`;
+}
+function cfgHTML(){
+  const c=iacfg();
+  if(CFGTAB==="empresa")return`${cfgPreview()}
+  <div class="cfggrid">
+    <div class="cfgbox"><h3>Sinalização</h3><p class="meta2">O que a IA aponta como fora do normal na Conferência de dados.</p>
+      <label class="cfgl"><span>Fora do normal quando a filial varia mais de <b id="v-variacao">${c.variacao}%</b> contra a média das duas semanas anteriores</span><input type="range" min="10" max="80" step="5" value="${c.variacao}" data-cfg="variacao"></label>
+      <label class="cfgl"><span>Filial “abaixo do previsto” quando fica abaixo de <b id="v-previsto">${c.previsto}%</b></span><input type="range" min="50" max="100" step="5" value="${c.previsto}" data-cfg="previsto"></label>
+      <label class="cfgl"><span>No máximo <b id="v-maxFlags">${c.maxFlags}</b> sinalizações por diretor</span><input type="range" min="1" max="6" step="1" value="${c.maxFlags}" data-cfg="maxFlags"></label></div>
+    <div class="cfgbox"><h3>Cards sugeridos</h3><p class="meta2">Quantos cards a IA sugere por página do relatório no Planejamento.</p>
+      <label class="cfgl"><span>Até <b id="v-maxSug">${c.maxSug}</b> por página</span><input type="range" min="1" max="3" step="1" value="${c.maxSug}" data-cfg="maxSug"></label></div>
+    <div class="cfgbox wide"><h3>Contexto da empresa</h3><p class="meta2">O que a IA precisa saber para analisar melhor. Vai junto em toda pergunta.</p>
+      <textarea id="cfg-ctx" rows="3" placeholder="Ex.: outubro é mês de virada de coleção; a filial de Igrejinha só produz botas.">${esc(c.contexto)}</textarea>
+      <div class="pcacts"><button type="button" class="act on" data-cfgsave="contexto">Salvar contexto</button></div></div>
+    <div class="cfgbox"><h3>Modelo da ata</h3><p class="meta2">O que entra na ata enviada por e-mail. Resumo, combinados e pendências sempre entram.</p>
+      ${[["numeros","Números da semana"],["destaques","Destaques da discussão"],["pautas","Pautas dos diretores"]].map(([k,l])=>`<label class="cfgchk"><input type="checkbox" data-cfgata="${k}" ${c.ata[k]?"checked":""}> ${l}</label>`).join("")}
+      <span class="lbl">Resumo</span><div class="seg" role="group" aria-label="Resumo da ata"><button type="button" data-cfgtom="completa" aria-pressed="${c.ataTom==="completa"}">Completo</button><button type="button" data-cfgtom="curta" aria-pressed="${c.ataTom==="curta"}">Curto</button></div></div>
+    <div class="cfgbox"><h3>Regras fixas</h3><p class="meta2">Valem sempre e não mudam por aqui.</p><ul class="fixas">${REGRAS_FIXAS.map(r=>`<li>${IC.lock}<span>${esc(r)}</span></li>`).join("")}</ul></div>
+  </div>
+  <div class="pcacts"><button type="button" class="act" data-cfgreset>Voltar ao padrão</button></div>`;
+  if(!ehDiretor())return`<div class="emptybox">As preferências pessoais são dos diretores. Troque o papel para um diretor para ver.</div>`;
+  const p=pref(),pages=PAGS.filter(([k])=>sugestoesTodas().some(x=>x.page===k));
+  return`${cfgPreview()}<div class="cfggrid">
+    <div class="cfgbox"><h3>Como a IA responde para você</h3><div class="seg" role="group" aria-label="Estilo"><button type="button" data-pref="estilo" data-v="curta" aria-pressed="${p.estilo==="curta"}">Bem curta</button><button type="button" data-pref="estilo" data-v="detalhada" aria-pressed="${p.estilo==="detalhada"}">Com mais detalhe</button></div></div>
+    <div class="cfgbox"><h3>Sugestões por página</h3><p class="meta2">A empresa usa ${c.maxSug}. Você pode pedir menos.</p><div class="seg" role="group" aria-label="Sugestões por página">${[null,1,2,3].filter(n=>n===null||n<=c.maxSug).map(n=>`<button type="button" data-pref="sugPorPagina" data-v="${n??""}" aria-pressed="${(p.sugPorPagina??null)===n}">${n??"Padrão"}</button>`).join("")}</div></div>
+    <div class="cfgbox wide"><h3>Páginas que a IA analisa para você</h3><p class="meta2">Desmarque as que não quer ver em Sugeridos pela IA. Os relatórios continuam no seu jogo.</p>
+      ${pages.length?pages.map(([k,l])=>`<label class="cfgchk"><input type="checkbox" data-prefpag="${k}" ${p.ocultas.includes(k)?"":"checked"}> ${esc(l)}</label>`).join(""):`<p class="meta2">Nenhuma página com sugestões no seu jogo.</p>`}</div>
+  </div>`;
+}
+function sugestoesTodas(){const p=S.pref?.[S.user];if(!p)return sugestoes();const o=p.ocultas;p.ocultas=[];const r=sugestoes();p.ocultas=o;return r}
+function renderCfg(){const el=document.getElementById("cfgia");if(!el)return;el.innerHTML=cfgHTML();document.querySelectorAll("[data-cfgtab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cfgtab===CFGTAB)))}
+function setCfg(patch){S.cfg={...iacfg(),...patch};save();renderAll();renderCfg()}
+function setPref(patch){S.pref??={};S.pref[S.user]={...pref(),...patch};save();renderAll();renderCfg()}
+document.addEventListener("input",e=>{const r=e.target.closest("[data-cfg]");if(!r)return;const v=document.getElementById("v-"+r.dataset.cfg);if(v)v.textContent=r.value+(r.dataset.cfg==="variacao"||r.dataset.cfg==="previsto"?"%":"")});
+document.addEventListener("change",e=>{
+  const r=e.target.closest("[data-cfg]");if(r){setCfg({[r.dataset.cfg]:+r.value});setHint("Regra salva. Vale para todos os diretores a partir de agora.");return}
+  const a=e.target.closest("[data-cfgata]");if(a){setCfg({ata:{...iacfg().ata,[a.dataset.cfgata]:a.checked}});setHint("Modelo da ata atualizado.");return}
+  const pg=e.target.closest("[data-prefpag]");if(pg){const o=new Set(pref().ocultas);pg.checked?o.delete(pg.dataset.prefpag):o.add(pg.dataset.prefpag);setPref({ocultas:[...o]});setHint("Preferência salva.");return}
+});
+document.addEventListener("click",e=>{
+  if(e.target.closest("#iabtn")){document.getElementById("cfg").hidden=true;document.getElementById("cfgbtn").setAttribute("aria-expanded","false");setTab("config");renderCfg();return}
+  const t=e.target.closest("[data-cfgtab]");if(t){CFGTAB=t.dataset.cfgtab;renderCfg();return}
+  const tm=e.target.closest("[data-cfgtom]");if(tm){setCfg({ataTom:tm.dataset.cfgtom});return}
+  if(e.target.closest("[data-cfgsave]")){setCfg({contexto:document.getElementById("cfg-ctx").value});setHint("Contexto salvo. A IA usa nas próximas perguntas.");return}
+  if(e.target.closest("[data-cfgreset]")){S.cfg=null;save();renderAll();renderCfg();setHint("Regras da empresa de volta ao padrão.");return}
+  const pf=e.target.closest("[data-pref]");if(pf){const k=pf.dataset.pref,v=pf.dataset.v;setPref({[k]:k==="sugPorPagina"?(v?+v:null):v});return}
+  if(e.target.closest("[data-opencfg]")){CFGTAB="pessoal";setTab("config");renderCfg();return}
+});
 /* fase 3: pautas por diretor, semanas anteriores, encerramento */
 const DEMO_PAUTAS=[
   ["Maribel",[["queda","Quero discutir se o pedido grande de Novo Hamburgo volta este ano."],["pedidos","O previsto caiu na semana: o % parece melhor do que é."]]],
@@ -2033,9 +2114,9 @@ function ataTexto(a){
   const l=(t,xs)=>`${t}\n${xs.length?xs.map(x=>"- "+x).join("\n"):"- Nada registrado."}`;
   const r=w=>w&&w!=="—"?` (${w})`:" (sem responsável)";
   return [`ATA DA REUNIÃO DO POI · SEMANA DE ${(a.semana||"19 a 25 de outubro").toUpperCase()}`,`Gerada em ${new Date(a.at).toLocaleString("pt-BR")}`+(a.participantes?.length?` · Participantes: ${a.participantes.join(", ")}`:""),"",
-    "RESUMO",a.resumo,"",...(a.numeros?.length?[l("NÚMEROS DA SEMANA",a.numeros),""]:[]),l("COMBINADOS",a.decisoes.map(d=>d.t+r(d.who)+(d.acomp?` · ${d.acomp}`:""))),"",l("PENDÊNCIAS PARA A PRÓXIMA REUNIÃO",a.pendencias.map(d=>d.t+r(d.who))),"",
-    l("PERGUNTAS ABERTAS",(a.perguntas||[]).map(d=>d.t+r(d.who))),"",l("DESTAQUES DA DISCUSSÃO",a.destaques||[]),
-    ...(a.pautas?.length?["",l("PAUTAS DOS DIRETORES",a.pautas.map(p=>`${p.de}: ${p.itens.join("; ")}`))]:[])].join("\n");
+    "RESUMO",a.resumo,"",...(a.numeros?.length&&iacfg().ata.numeros?[l("NÚMEROS DA SEMANA",a.numeros),""]:[]),l("COMBINADOS",a.decisoes.map(d=>d.t+r(d.who)+(d.acomp?` · ${d.acomp}`:""))),"",l("PENDÊNCIAS PARA A PRÓXIMA REUNIÃO",a.pendencias.map(d=>d.t+r(d.who))),"",
+    l("PERGUNTAS ABERTAS",(a.perguntas||[]).map(d=>d.t+r(d.who))),"",...(iacfg().ata.destaques?[l("DESTAQUES DA DISCUSSÃO",a.destaques||[])]:[]),
+    ...(a.pautas?.length&&iacfg().ata.pautas?["",l("PAUTAS DOS DIRETORES",a.pautas.map(p=>`${p.de}: ${p.itens.join("; ")}`))]:[])].join("\n");
 }
 function materialDaReuniao(){
   const txt=id=>{const c=findCard(id);return c?(getEdit(id)??c.sentence):""};
@@ -2064,7 +2145,7 @@ async function gerarAta(){
       ctl?.abort();ctl=new AbortController();
       const r=await sample.json(`${ESTILO}
 Escreva a parte narrativa da ata da reunião semanal da diretoria (POI), semana de 19 a 25 de outubro de 2026. Use SOMENTE o material abaixo; não invente números, nomes nem combinados.
-Responda com um único objeto JSON: {"resumo": "3 a 4 frases: como foi a semana e o que a mesa combinou", "destaques": ["até 5 frases curtas com os pontos mais discutidos: o que foi marcado, comentado ou trazido como insight"]}
+Responda com um único objeto JSON: {"resumo": "${iacfg().ataTom==="curta"?"2 frases curtas":"3 a 4 frases"}: como foi a semana e o que a mesa combinou", "destaques": ["até 5 frases curtas com os pontos mais discutidos: o que foi marcado, comentado ou trazido como insight"]}
 
 MATERIAL: ${JSON.stringify(m)}`,{modelTier:"quick",signal:ctl.signal,cache:false});
       if(typeof r?.resumo==="string"&&r.resumo.trim()){resumo=r.resumo.trim();fonte="ia"}
@@ -2186,7 +2267,7 @@ function applyScale(){
 const isEditing=()=>{const a=document.activeElement;return !!a&&(a.isContentEditable||a.tagName==="INPUT"||a.tagName==="TEXTAREA")&&!!a.closest("#drawer,#outs,#mine-pauta,#nvpop")};
 function renderAll(){
   if(isEditing()){LIVE.dirty=true;renderLive();return}
-  LIVE.dirty=false;if(NVP)renderNV();renderTV();renderPub();renderPresenting();renderCards();renderRel();renderExtras();renderOuts();renderAtaBanner();renderMine();renderDrawer();renderLive();renderNet();applyScale();
+  LIVE.dirty=false;if(NVP)renderNV();renderTV();renderPub();renderPresenting();renderCards();renderRel();renderExtras();renderOuts();renderAtaBanner();renderMine();renderDrawer();renderLive();renderNet();applyScale();if(TAB==="config")renderCfg();
 }
 let schedT=0;
 function sched(){
