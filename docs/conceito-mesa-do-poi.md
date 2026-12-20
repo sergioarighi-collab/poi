@@ -20,6 +20,7 @@ Decisões tomadas com a diretoria do projeto:
 - A Controladoria monta e publica a edição, mas **não participa da reunião**. Quem conduz é **sempre o Rodrigo**.
 - Os diretores montam os próprios cards a partir do que a IA gera e do que a Controladoria publica. Os cards vão à reunião **sem validação** da Controladoria.
 - Todo card traz a **tag da tabela** de onde vem o dado e abre aquela parte do relatório.
+- **Card preto = só para você.** O preto marca só as peças que a Controladoria liga para um diretor. "Onde está a queda" deixou de ser preto e virou card largo.
 - Anotações em duas categorias: **Combinado** e **Pendência**. A pendência tem responsável e **não tem prazo**.
 - A ata é gerada pela IA no encerramento; quem conduz confere e encerra, e a **ata completa** vai automaticamente para os **e-mails do cadastro de login**, sem escolher destinatários.
 - A configuração da IA é uma **área de admin**; quem vai configurar ainda não está definido.

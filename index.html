@@ -1247,7 +1247,7 @@ const SRC={pedidos:{rel:"poi",sec:"pedidos",l:"POI › Entrada de pedidos por fi
   ranking:{rel:"ranking",sec:"ranking",l:"Ranking de vendas"},ll:{rel:"ll",sec:"ll",l:"Lucro líquido › LL por marca"},
   mes:{rel:"poi",sec:"pedidos",l:"POI › Pedidos e produção no mês",modo:"mes"},caixa:{rel:"caixa",sec:"caixa",l:"Fluxo de caixa › Resumo do caixa"},
   "x-caixa":{rel:"caixa",sec:"caixa",l:"Fluxo de caixa › Resumo do caixa"},proximas:{rel:"poi",sec:"pedidos",l:"Previsão a partir de POI › Entrada de pedidos"},
-  acomp:{tab:"saidas",l:"Anotações da reunião"},"x-devol":{l:"Peça extra · Devoluções em transportadora"},"x-mp":{l:"Peça extra · Matéria-prima"}};
+  acomp:{tab:"saidas",l:"Reunião › Encerrar reunião"},"x-devol":{l:"Peça extra · Devoluções em transportadora"},"x-mp":{l:"Peça extra · Matéria-prima"}};
 const SRC_KW=[[/pedido de cliente|pv-\d/,"carteira"],[/caixa/,"caixa"],[/produ[çc][ãa]o|pares produzidos|fábrica rodou/,"producao"],[/carteira/,"carteira"],[/fatur/,"faturamento"],[/lucro|\bll\b/,"ll"],[/funcion|pessoas|afastad/,"pessoas"],[/ranking|margem|linha de produto/,"ranking"],[/pedido|filia/,"pedidos"]];
 function srcOf(c){
   if(!c)return null;
@@ -1741,7 +1741,7 @@ const askedOf=x=>!x||x.kind==="insight"?"":x.kind==="descoberta"?`${who(x.by)} p
 function tileHTML(c,x){
   const id=c.id,mk=markers(id),mine=markedByMe(id),ed=getEdit(id),ns=notesOf(id);
   const foco=live()&&LIVE.foco?.card===id;
-  return `<article class="tile${c.id==="queda"||c.dark?" dark":""}${c.id==="pedidos"||c.id==="acomp"||c.base==="pedidos"?" wide":""}${c.pend?" pend":""}${x?" extra":""}${mk.length?" marked":""}${foco?" foco":""}" data-id="${esc(id)}" id="c-${esc(id)}" tabindex="0">
+  return `<article class="tile${c.dark?" dark":""}${c.id==="pedidos"||c.id==="queda"||c.id==="acomp"||c.base==="pedidos"||c.base==="queda"?" wide":""}${c.pend?" pend":""}${x?" extra":""}${mk.length?" marked":""}${foco?" foco":""}" data-id="${esc(id)}" id="c-${esc(id)}" tabindex="0">
     ${foco?`<span class="focotag">${esc(who(LIVE.foco.by))} está mostrando</span>`:""}
     <div class="thead"><span class="kicker"><span class="tone ${esc(c.tone||"info")}"></span>${esc(kickerOf(c,x))}${isPriv(x)?`<span class="privtag">${IC.lock}Só você</span>`:""}${c.conf?`<span class="ci${CONF[c.conf].ok?" ok":""}" title="${esc(CONF[c.conf].c)}" aria-label="${esc(CONF[c.conf].c)}">${CONF[c.conf].ok?IC.check:IC.info}</span>`:""}${c.excl?' <span class="excl">Só para você</span>':""}${(()=>{const n=flagsVisiveis().filter(f=>f.card===c.id).length;return n?`<span class="fbadge" title="Pontos para verificar">⚠ ${n}</span>`:""})()}</span><button type="button" class="round" data-act="open" aria-label="Abrir detalhe">${IC.open}</button></div>
     ${x&&askedOf(x)?`<div class="asked">${esc(askedOf(x))}</div>`:""}
@@ -1822,7 +1822,7 @@ function renderHero(){
     st(mi(tot(PED,V,1)),"R$ mi em pedidos na semana")+st(nf(tot(PROD,V,1)/1e6,2),"mi pares produzidos")+(V<W?st(mi(FAT.mi.real[V]+FAT.me.real[V]),"R$ mi faturados"):st(nf(sum(CART.qAtual)/1e6,1),"mi pares em carteira"));
 }
 const ARQ_IDS=["pedidos","queda","producao","faturamento"];
-function archiveCards(v=VIEW){if(v>=W)return[];return baseCards(v).filter(c=>ARQ_IDS.includes(c.id)).map(c=>({...c,id:`w${v}:${c.id}`,base:c.id,kicker:c.kicker,arq:v,dark:c.id==="queda"}))}
+function archiveCards(v=VIEW){if(v>=W)return[];return baseCards(v).filter(c=>ARQ_IDS.includes(c.id)).map(c=>({...c,id:`w${v}:${c.id}`,base:c.id,kicker:c.kicker,arq:v}))}
 function renderCards(){
   const naoRecebe=ehDiretor()?baseAll().filter(c=>recebe(S.user).off.has(c.id)):[];
   if(arquivo()){
