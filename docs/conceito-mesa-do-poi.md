@@ -223,6 +223,18 @@ A aba Insights deixou de existir. O conteúdo dela foi dividido pela regra de no
 
 O bloco "Lugares da reunião" (quem senta em cada lugar da Filial 20) saiu do perfil da Controladoria. Quem senta onde não muda nada no que cada diretor recebe ou vê, e era mais uma coisa para a Controladoria manter a cada reunião. O que define o jogo de cada um continua em "Quem recebe o quê". A edição da semana passou a ocupar a largura toda.
 
+## Três áreas por momento da semana (versão 15, fase 1)
+
+As quatro abas viraram três áreas no cabeçalho, uma para cada momento:
+
+- **Planejamento** (antes da reunião, só você vê): o antigo Meu jogo. Ganhou "Seu jogo completo", com atalhos para cada relatório que a pessoa recebe, e "Da reunião anterior", com o que está em seu nome e o que segue aberto com os colegas. Para a Controladoria, é onde ela monta e publica a edição.
+- **Reunião**: junta o que era Semana ("Dados da semana") e Anotações da reunião ("Pautas e anotações"), com um atalho para o relatório completo.
+- **Relatórios**: as tabelas completas, como antes.
+
+**Origem em todo card:** cada card mostra de qual tabela vem o dado (por exemplo, "POI › Entrada de pedidos por filial"). Tocar na etiqueta, ou em "Abrir na tabela" no detalhe, abre o relatório naquela tabela, com as linhas do card em destaque. Nas respostas da IA, a origem é deduzida do assunto da resposta.
+
+**Papéis:** a Controladoria monta e publica, mas não participa da reunião; quem conduz é sempre o mesmo diretor. Próximas fases: cards sugeridos e montados pelos diretores, a área da Reunião com encerramento e ata por e-mail, e a configuração da IA.
+
 ## Limites do protótipo
 
 - Anotações e decisões ficam só no navegador de quem usa. Na versão real, elas são compartilhadas entre os diretores, com o que é privado separado do que é da mesa.
