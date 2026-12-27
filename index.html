@@ -142,6 +142,7 @@ main{padding-bottom:170px;min-height:100vh}
 .tone.ok{background:var(--ok)}.tone.warn{background:var(--bar-warn)}.tone.bad{background:var(--bar-bad)}.tone.info{background:var(--bar-info)}
 .round{width:36px;height:36px;border-radius:50%;border:0;background:var(--track);display:grid;place-items:center;font-size:1rem;color:var(--ink);flex:none}
 .round[aria-pressed="true"]{background:var(--yellow);color:var(--on-yellow)}
+.round.falar{width:auto;border-radius:999px;padding:0 12px 0 10px;display:inline-flex;gap:6px;font-size:.8rem;font-weight:500}.round.falar svg{width:16px;height:16px}
 .asked{font-size:.78rem;color:var(--muted)}
 .sentence{font-size:1.02rem;line-height:1.4;margin:0;font-weight:400;text-wrap:pretty}
 .tbody{display:flex;flex-direction:column;gap:12px;margin-top:auto}
@@ -615,7 +616,7 @@ tr.hlrow td{background:color-mix(in srgb,var(--yellow) 45%,transparent)}
     <div class="cols two" id="edicao" hidden></div>
     <div class="jogostrip" id="jogo-strip"></div>
     <div id="plan-just" data-normal></div>
-    <div class="sechead" data-normal><h2>Sua parte na pauta</h2><p>O que você apresenta e o que só você recebe.</p></div>
+    <div class="sechead" data-normal><h2>Sua parte na pauta</h2><p>O que você apresenta e o que só você recebe. “Quero falar”, no canto do card, avisa a mesa que você quer discutir aquele card na reunião, e ele entra na ata. Não é favorito: para guardar só para você, abra o card e use “Fixar no meu jogo”.</p></div>
     <div class="bento" id="mine-cards" data-normal></div>
     <div id="plan-cards" class="gapblock" data-normal></div>
     <div class="cols two gap" id="mine-cols" data-normal>
@@ -1699,7 +1700,7 @@ async function addOuts(items,from){
 let TAB="minha",OPEN=null,NOTEVIS="eu";
 const IC={
   open:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>',
-  mark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-4-5 4z"/></svg>',
+  mark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v10H10l-5 4z"/><path d="M12 8v3"/><path d="M12 13.2v.1"/></svg>',
   chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v10H10l-5 4z"/></svg>',
   spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>',
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
@@ -1757,7 +1758,7 @@ function tileHTML(c,x){
       <span class="spacer"></span>
       ${isPriv(x)?`<button type="button" class="act" data-paraplan="${esc(id)}">Usar na pauta</button><button type="button" class="act levarx" data-levarx>Levar à Mesa</button>`:""}
       ${ns.length?`<span class="count">${IC.chat}${ns.length}</span>`:""}
-      <button type="button" class="round" data-act="mark" aria-pressed="${mine}" aria-label="${mine?"Desmarcar: não quero mais falar deste cartão":"Marcar: quero falar deste cartão na reunião"}" title="${mine?"Você marcou este cartão para a conversa. Toque para desmarcar.":"Marcar para a conversa: todos veem quem marcou e o cartão entra na ata."}">${IC.mark}</button>
+      <button type="button" data-act="mark" aria-pressed="${mine}" aria-label="${mine?"Desmarcar: não quero mais falar deste cartão":"Marcar: quero falar deste cartão na reunião"}" title="${mine?"Você marcou este cartão para a conversa. Toque para desmarcar.":"Marcar para a conversa: todos veem quem marcou e o cartão entra na ata."}" class="round falar">${IC.mark}<span>${mine?"Vou falar":"Quero falar"}</span></button>
     </div>
   </article>`;
 }
