@@ -79,7 +79,11 @@ svg{width:1em;height:1em;flex:none}
 /* hero */
 .hero{padding-block:26px 22px}
 .hero h1{font-weight:400;font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.1;margin:0 0 4px;letter-spacing:-.01em}
-.pubstamp{margin:0 0 18px;font-size:.8rem;color:var(--muted)}
+.pubstamp{margin:0 0 18px;font-size:.8rem;color:var(--muted)}.pubstamp .linkbtn{font-size:inherit}.stwarn{color:var(--warn,#b26a00);font-weight:500}
+.fontes{display:grid;gap:8px;margin-top:10px}.fonte{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--track);border-radius:14px;padding:10px 12px}
+.fonte>div{display:grid;gap:2px}.fonte b{font-weight:500}.fst{font-size:.76rem;border-radius:999px;padding:2px 10px;background:var(--ok-soft,#e3f3e8);color:var(--ok);white-space:nowrap}
+.fonte.late .fst{background:var(--warn-soft);color:var(--ink)}
+@media(max-width:600px){.fonte{grid-template-columns:1fr}.fst{justify-self:start}}
 .weeknav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 6px}
 .weeknav h1{margin:0}
 .wkbtn{width:40px;height:40px;background:var(--surface);box-shadow:var(--shadow)}
@@ -450,7 +454,8 @@ tr.selrow td:first-child{box-shadow:inset 3px 0 0 var(--dark)}
 @media (max-width:600px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 
 .admnote{background:var(--yellow);color:var(--on-yellow);border-radius:18px;padding:12px 16px;font-size:.9rem;margin-bottom:14px}
-.cfgtabs{margin-bottom:14px;max-width:420px}
+.cfgtabs{margin-bottom:14px;max-width:none;width:max-content;flex-wrap:wrap}.cfgtabs button{white-space:nowrap}
+@media(max-width:600px){.cfgtabs{width:auto;max-width:100%;flex-wrap:nowrap;overflow-x:auto}}
 .cfgprev{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.cfgprev span{background:var(--surface);box-shadow:var(--shadow);border-radius:999px;padding:6px 14px;font-size:.85rem}
 .cfggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media (max-width:760px){.cfggrid{grid-template-columns:minmax(0,1fr)}}
 .cfgbox{background:var(--surface);border-radius:26px;box-shadow:var(--shadow);padding:18px 20px;min-width:0}.cfgbox.wide{grid-column:1/-1}
@@ -559,10 +564,10 @@ tr.hlrow td{background:color-mix(in srgb,var(--yellow) 45%,transparent)}
       <div class="cfg" id="cfg" hidden>
         <div><label for="user">Papel (define o que a IA pode mostrar)</label><select id="user"></select></div>
         <div><span class="lbl">Conexão</span><div class="seg" role="group" aria-label="Conexão"><button type="button" id="net-on">Online</button><button type="button" id="net-off">Sem internet</button></div></div>
-        <div><span class="lbl">Administração</span><div class="seg"><button type="button" id="iabtn">Configuração da IA</button></div></div>
+        <div><span class="lbl">Administração</span><div class="seg"><button type="button" id="iabtn">Configuração (admin)</button></div></div>
         <div><span class="lbl">Tela da sala</span><div class="seg"><button type="button" id="tvbtn">Abrir a Mesa na TV</button></div></div>
         <div><span class="lbl">Na reunião</span><div class="seg"><button type="button" id="pres-toggle" aria-pressed="false">Levar minha tela à Mesa</button></div></div>
-        <div><span class="lbl">Simulação: fluxo de caixa</span><div class="seg" role="group" aria-label="Fluxo de caixa"><button type="button" data-peca="0">Aguardando</button><button type="button" data-peca="1">Chegou</button></div></div>
+        <div><span class="lbl">Simulação: Financeiro lançou o caixa no ERP?</span><div class="seg" role="group" aria-label="Fluxo de caixa no ERP"><button type="button" data-peca="0">Ainda não</button><button type="button" data-peca="1">Lançou</button></div></div>
         <div><span class="lbl">Tamanho do texto</span><div class="seg" role="group" aria-label="Tamanho do texto"><button type="button" data-scale="1">A</button><button type="button" data-scale="1.15">A+</button><button type="button" data-scale="1.3">A++</button></div></div>
         <div class="net"><span class="dot" id="netdot"></span><span id="nettxt"></span></div>
       </div>
@@ -597,7 +602,6 @@ tr.hlrow td{background:color-mix(in srgb,var(--yellow) 45%,transparent)}
   <div class="subnav" id="reu-sub" hidden>
     <div class="seg" role="group" aria-label="Partes da reunião"><button type="button" data-sub="semana" aria-pressed="true">Dados gerais</button><button type="button" data-sub="pautas" aria-pressed="false" data-dironly>Pautas dos diretores</button><button type="button" data-sub="anteriores" aria-pressed="false">Semanas anteriores</button><button type="button" data-sub="saidas" aria-pressed="false" data-dironly>Encerrar reunião <span class="n" id="n-saidas2" hidden></span></button></div>
     <button type="button" class="linkbtn" data-goto="relatorios">Relatório completo →</button>
-    <p class="subnote" id="reu-note" hidden>A Controladoria não participa da reunião. Quando o Rodrigo encerrar, a ata chega no seu e-mail e fica em Semanas anteriores.</p>
   </div>
   <section data-pane="minha">
     <div class="minehead">
@@ -644,9 +648,9 @@ tr.hlrow td{background:color-mix(in srgb,var(--yellow) 45%,transparent)}
     <div id="rel"></div>
   </section>
   <section data-pane="config" hidden>
-    <div class="sechead"><div><h2>Configuração da IA</h2><p>Como a IA analisa os dados, sinaliza o que está fora do normal e escreve a ata.</p></div><button type="button" class="act" data-goto="minha">← Voltar</button></div>
-    <div class="admnote"><b>Área de admin.</b> Ainda não está definido quem vai configurar. No protótipo, qualquer perfil abre; as regras da empresa valem para todos os diretores.</div>
-    <div class="seg cfgtabs" role="group" aria-label="Configuração"><button type="button" data-cfgtab="empresa" aria-pressed="true">Regras da empresa</button><button type="button" data-cfgtab="pessoal" aria-pressed="false">Suas preferências</button></div>
+    <div class="sechead"><div><h2>Configuração</h2><p>Regras da IA, quem vê o quê e a situação das fontes do ERP.</p></div><button type="button" class="act" data-goto="minha">← Voltar</button></div>
+    <div class="admnote"><b>Área de admin.</b> Ainda não está definido quem vai administrar. No protótipo, qualquer perfil abre. Regras, acessos e fontes valem para todos; “Suas preferências” é só sua.</div>
+    <div class="seg cfgtabs" role="group" aria-label="Configuração"><button type="button" data-cfgtab="empresa" aria-pressed="true">Regras da IA</button><button type="button" data-cfgtab="acessos" aria-pressed="false">Acessos</button><button type="button" data-cfgtab="fontes" aria-pressed="false">Fontes do ERP</button><button type="button" data-cfgtab="pessoal" aria-pressed="false">Suas preferências</button></div>
     <div id="cfgia"></div>
   </section>
   <section data-pane="pautas" hidden>
@@ -722,7 +726,7 @@ const INFORMATIVO={aplicacoes:142.6,acc:38.2,emprestimos:96.4,capitalGiro:7.9}; 
 const CAIXA={semana:"19–25/10",previsto:{entradas:236.0,saidas:231.5},resumo:{saldo_inicial:182.4,entradas:241.7,saidas:228.9,saldo_final:195.2},
  detalhe:{}};
 CAIXA_ESTR.forEach(g=>g.l.forEach(([l,v])=>CAIXA.detalhe[l]=v));
-const PODE_CAIXA_DETALHADO=["Sr. Roberto"]; // padrão; a Controladoria muda em "Quem recebe o quê"
+const PODE_CAIXA_DETALHADO=["Sr. Roberto"]; // padrão; o admin muda em Configuração › Acessos
 const JOGADORES=["Rodrigo","Sr. Roberto","João","Maribel","Clóvis","Luiz","Miran"];
 const EXCL=[["todo","O que está aberto na mesa","Pendências abertas das anotações, por responsável"],["caixa","Informativo do caixa","Saldo operacional, capital de giro e aplicações"],["mp","Matéria-prima","Consumo e disponível contra 2025"],["carteira","Carteira por mês de entrega","Pares em carteira por mês"],["devol","Devoluções em transportadora","Saldo, entradas e saídas"]];
 let CFGP="João";
@@ -761,10 +765,31 @@ const RANKING=[{m:"Vizzano",l:"Scarpin 1184",c:"Fechado",p:24100,mg:18},{m:"Mole
   {m:"BR Sport",l:"Chinelo 2252",c:"Aberto",p:9800,mg:21},{m:"Vizzano",l:"Sandália 6460",c:"Aberto",p:8700,mg:27},{m:"Vizzano",l:"Bolsa 10054",c:"Bolsas",p:3300,mg:31}];
 /* datas de corte e conferência de cada peça */
 const CORTES={op:"Operação até dom 25/10",rh:"Pessoas até qui 23/10"};
-const CONF={base:{c:"Conferido com a base",l:"Conferido com a base (GER4002) na segunda de madrugada: sem diferenças nesta peça.",ok:true},
-  rh:{c:"Excel do RH",l:"Quadro de funcionários: Excel do RH, remontado pela Controladoria. Não passa pela conferência automática.",ok:false},
-  fin:{c:"Excel do Financeiro",l:"Fluxo de caixa: Excel do Financeiro, batido com o Clóvis antes de chegar à mesa.",ok:true},
-  com:{c:"E-mail do Comercial",l:"Ranking de vendas: relatório do Comercial por e-mail, com parâmetros que variam. Sem conferência automática.",ok:false}};
+const CONF={base:{c:"ERP · conferido",l:"Conferido com a base (GER4002) na segunda de madrugada: sem diferenças nesta peça.",ok:true},
+  rh:{c:"ERP · RH",l:"Quadro de funcionários: puxado do ERP, lançado pelo RH. A semana do RH fecha na quinta.",ok:true},
+  fin:{c:"ERP · Financeiro",l:"Fluxo de caixa: puxado do ERP, lançado pelo Financeiro.",ok:true},
+  com:{c:"ERP · Comercial · desatualizado",l:"Ranking de vendas: puxado do ERP, lançado pelo Comercial. Desatualizado: o Comercial não atualizou nesta semana, então vale o dado de sexta 23/10. A plataforma já avisou a área.",ok:false}};
+const FECHAMENTO="segunda 26/10 às 18h";
+function fontes(){const cx=pecaRecebida("caixa");return[
+  {l:"Entrada de pedidos",area:"Comercial",at:"seg 26/10, 06h",ok:true},
+  {l:"Produção e faturamento",area:"Indústria",at:"seg 26/10, 06h",ok:true},
+  {l:"Carteira de pedidos",area:"Comercial",at:"seg 26/10, 06h",ok:true},
+  {l:"Ranking de vendas",area:"Comercial",at:"sex 23/10, 17h",ok:false,nota:"Não atualizado nesta semana. A reunião usa o dado de sexta, marcado como desatualizado."},
+  {l:"Fluxo de caixa",area:"Financeiro",at:cx?"seg 26/10, 15h":"qui 22/10 (semana anterior)",ok:cx,nota:cx?"":"O fluxo desta semana ainda não foi lançado no ERP."},
+  {l:"Quadro de funcionários",area:"RH",at:"qui 23/10, 19h",ok:true,nota:"A semana do RH fecha na quinta."},
+  {l:"Matéria-prima",area:"Suprimentos",at:"seg 26/10, 06h",ok:true},
+  {l:"Devoluções em transportadora",area:"Logística",at:"seg 26/10, 06h",ok:true}]}
+function fontesHTML(admin){const fs=fontes(),n=fs.filter(f=>!f.ok).length;
+  const lista=`<div class="fontes">${fs.map(f=>`<div class="fonte${f.ok?"":" late"}"><div><b>${esc(f.l)}</b><span class="meta2">${esc(f.area)} · última atualização ${esc(f.at)}${f.nota?`. ${esc(f.nota)}`:""}</span></div>
+    <span class="fst">${f.ok?"Em dia":`Atrasada · ${esc(f.area)} avisado`}</span>${admin&&!f.ok?`<button type="button" class="act" data-reavisar="${esc(f.area)}">Avisar de novo</button>`:""}</div>`).join("")}</div>`;
+  const intro=`<p class="meta2">A plataforma puxa os relatórios do ERP e fecha a fotografia da semana em ${FECHAMENTO}. A reunião usa essa fotografia: todos discutem os mesmos números. O que a área corrigir depois aparece como “atualizado depois do fechamento”. Se uma fonte atrasa, a plataforma avisa a área e o card mostra que o dado está desatualizado.</p>`;
+  if(!admin)return`<div style="display:contents"><div class="thead"><span class="kicker">Situação das fontes · ${n?`${n} atrasada${n>1?"s":""}`:"todas em dia"}</span><button type="button" class="round" data-fclose aria-label="Fechar">${IC.close}</button></div>${intro}${lista}</div>`;
+  const difs=CONFERENCIA.flatMap(([g,l])=>l.filter(([,d])=>d!==0).map(([nn,d])=>`${g}: ${nn} (${nf(d,2)})`)),nInd=CONFERENCIA.reduce((a,[,l])=>a+l.length,0);
+  return`<div class="cfggrid"><div class="cfgbox wide"><h3>Fontes do ERP</h3>${intro}${lista}</div>
+    <div class="cfgbox wide verif"><h3>Avisos de dado enviados às áreas</h3><p class="meta2">Quando a IA vê um possível erro de dado, avisa a área dona da fonte. Os diretores veem no máximo três, marcados como “área avisada”. No protótipo, os botões simulam a resposta da área.</p>
+      ${computeFlags().filter(f=>f.tipo==="dado").map(f=>{const st=flagState(f.id);return`<div class="vitem dado"><div><b>${esc(f.titulo)}</b><span class="meta2">${esc(f.motivo)}</span><span class="vst">${esc(FLAG_ST[st.status])}${st.nota?`: ${esc(st.nota)}`:""}</span></div>
+      <div class="pbtns"><button type="button" class="levar" data-flag="${esc(f.id)}" data-st="conferido">Conferido</button><button type="button" class="levar" data-flag="${esc(f.id)}" data-st="corrigir">Corrigir</button><button type="button" class="levar" data-flag="${esc(f.id)}" data-st="explicado">Explicar</button></div></div>`}).join("")}</div>
+    <div class="cfgbox wide"><h3>Conferência automática</h3><p class="meta2">Mapa Diário × POI (GER4002): ${nInd} indicadores conferidos${difs.length?` · ${difs.length} com diferença: ${esc(difs.join("; "))}`:" · sem diferenças"}. A diferença vira aviso para a área.</p></div></div>`}
 const pecaRecebida=k=>!!(live()?LIVE.pecas?.[k]:S.pecas?.[k]);
 
 /* ---------- "backend" simulado: as mesmas consultas que o servidor real vai expor ---------- */
@@ -796,10 +821,10 @@ const BACKEND={
   consultar_ranking:()=>({semana:SEM[W],linhas:RANKING.map(r=>({marca:r.m,linha:r.l,categoria:r.c,pares:r.p,margem_contribuicao_pct:r.mg})),resumo:`${RANKING.length} linhas do ranking`}),
   consultar_previsao:()=>{const p=projecao();return{semana:"26–31",faixa_provavel_reais:[Math.round(p.lo),Math.round(p.hi)],mediana:Math.round(p.med),falta_para_previsto_do_mes:Math.round(p.falta),acerto_recente:`${ACERTO.dentro} de ${ACERTO.total} semanas`,sugestoes:sugestoesVenda().map(r=>r[0]+": "+r[1]),resumo:"previsão de pedidos para 26–31"}},
   consultar_lucro_marca:()=>({unidade:"LL %",mercado_interno:Object.fromEntries(LL.mi),mercado_externo:Object.fromEntries(LL.me),total_mi:LL.totMI,total_me:LL.totME,resumo:"lucro líquido por marca, MI e ME"}),
-  consultar_fluxo_caixa:()=>{if(!pecaRecebida("caixa"))return{negado:"O fluxo de caixa desta semana ainda não chegou do Financeiro.",resumo:"peça pendente: o fluxo de caixa ainda não chegou"};
-    const det=S.user==="Controladoria"||(ehDiretor()&&recebe(S.user).caixa==="detalhado");
+  consultar_fluxo_caixa:()=>{if(!pecaRecebida("caixa"))return{negado:"O Financeiro ainda não lançou o fluxo de caixa desta semana no ERP.",resumo:"peça pendente: o fluxo de caixa ainda não chegou"};
+    const det=(ehDiretor()&&recebe(S.user).caixa==="detalhado");
     return det?{semana:CAIXA.semana,unidade:"R$ mi",nivel:"detalhado",resumo_caixa:CAIXA.resumo,linhas:CAIXA.detalhe,resumo:"nível detalhado liberado"}
-      :{semana:CAIXA.semana,unidade:"R$ mi",nivel:"resumo",resumo_caixa:CAIXA.resumo,negado:"O detalhamento por linha não está no seu jogo. Quem define é a Controladoria.",resumo:"só o resumo: detalhe negado para "+S.user}}
+      :{semana:CAIXA.semana,unidade:"R$ mi",nivel:"resumo",resumo_caixa:CAIXA.resumo,negado:"O detalhamento por linha não está no seu jogo. Quem define é o admin, em Configuração › Acessos.",resumo:"só o resumo: detalhe negado para "+S.user}}
 };
 const TOOLDEFS=[
  ["consultar_pedidos","Entrada de pedidos (R$) com previsto, realizado e 2025. Com filial: as 4 semanas dela. Sem filial: todas as filiais numa semana (padrão 19–25).",{filial:{type:"string",description:"nome ou código, ex.: Novo Hamburgo ou FL16"},semana:{type:"string",enum:SEM}}],
@@ -884,7 +909,7 @@ function baseCards(WK=W){
      return{id:"ranking",kicker:"Produto e resultado · ranking",corte:"op",conf:"com",tone:neg.length?"warn":"ok",
      sentence:`Quem mais vende nem sempre é quem mais rende: ${top.m} ${top.l} lidera em pares com margem de ${top.mg}%, e ${best.m} ${best.l} tem a melhor margem (${best.mg}%).${neg.length?` ${neg.length} linha${neg.length>1?"s vendem":" vende"} com margem negativa.`:""}`,
      big:nf(top.p/1e3,1)+" mil",bigU:`pares de ${top.m} ${top.l}`,
-     chips:[[neg.length?`${neg.length} com margem negativa`:"Todas com margem positiva",neg.length?"bad":"ok"]],
+     chips:[[neg.length?`${neg.length} com margem negativa`:"Todas com margem positiva",neg.length?"bad":"ok"],["Desatualizado: dado de sex 23/10","warn"]],
      ev:{cap:["Mil pares por linha na semana","valor = margem"],rows:RANKING.slice(0,6).map(r=>({l:r.l,v:r.p/1e3,t:r.mg<0?"bad":r.mg<10?"warn":"ok",txt:`${r.mg}%`}))}}})(),
    (()=>{const neg=LL.mi.filter(([,v])=>v<0).sort((a,b)=>a[1]-b[1]);const negME=LL.me.filter(([,v])=>v<0);
      return{id:"ll",kicker:"Resultado por marca · LL",corte:"op",conf:"base",tone:neg.length?"warn":"ok",
@@ -963,7 +988,7 @@ function localAnswerBase(key){
 const FORMATO=`Responda com um único objeto JSON:
 {"card": {"kicker": "rótulo curto", "tone": "ok|warn|bad|info", "sentence": "1 a 2 frases com a resposta e o porquê", "big": "o número principal formatado", "bigU": "o que é o número", "chips": [["texto curto","ok|warn|bad|info"]], "ev": {"cap": ["título do gráfico","legenda"], "diverge": false, "rows": [{"l":"rótulo","v":número,"ref":número opcional,"t":"ok|warn|bad|info","txt":"valor formatado"}]}} ou null,
  "itens": [{"k":"decisao|pendencia|pergunta","t":"texto","who":"nome ou —"}]}
-Use "diverge": true quando os valores forem variações % (positivas e negativas). No máximo 8 linhas em "rows". Se o pedido for para anotar, registrar ou combinar algo, crie o item em "itens" (e card pode ser null). Diretores: Rodrigo, Sr. Roberto, João, Maribel, Clóvis, Luiz, Miran; áreas: Controladoria, TI.`;
+Use "diverge": true quando os valores forem variações % (positivas e negativas). No máximo 8 linhas em "rows". Se o pedido for para anotar, registrar ou combinar algo, crie o item em "itens" (e card pode ser null). Diretores: Rodrigo, Sr. Roberto, João, Maribel, Clóvis, Luiz, Miran; áreas: TI.`;
 const ESTILO0=`Você é o assistente da reunião semanal da diretoria de uma indústria de calçados (POI). Responda em português do Brasil, direto, como um analista experiente fala com diretores: frases curtas, sem jargão, números arredondados (R$ em milhões com 1 casa, pares em mil ou milhões).`;
 Object.defineProperty(window,"ESTILO",{get(){const c=iacfg(),p=pref();return ESTILO0+(c.contexto.trim()?`\nContexto da empresa (definido pelo admin): ${c.contexto.trim()}`:"")+(p.estilo==="detalhada"?"\nEsta pessoa prefere respostas com um pouco mais de detalhe e o porquê dos números.":"\nEsta pessoa prefere respostas bem curtas.")}});
 function promptTools(q){
@@ -1003,16 +1028,17 @@ function acompanhamento(o){
   const bw=o.base?.w??W,bv=o.base?.v??ind.v(bw),agora=ind.v(W);
   return{ind,bw,bv,agora,delta:agora-bv,nova:bw===W};
 }
-const USUARIOS=["Rodrigo","Sr. Roberto","João","Maribel","Clóvis","Luiz","Miran","Controladoria"];
-const DIRETORES=["—","Rodrigo","Sr. Roberto","João","Maribel","Clóvis","Luiz","Miran","Controladoria","TI"];
+const USUARIOS=["Rodrigo","Sr. Roberto","João","Maribel","Clóvis","Luiz","Miran"];
+const DIRETORES=["—","Rodrigo","Sr. Roberto","João","Maribel","Clóvis","Luiz","Miran","TI"];
 const SEED={user:"Rodrigo",online:true,queue:[],scale:1,marked:{},edits:{},notes:{},hidden:{},answers:[],follow:true,liveOn:false,
   outs:[
     {id:"o1",k:"pergunta",t:"O pedido grande de Novo Hamburgo de 2025 se repete este ano?",who:"Maribel",done:false,from:"Aberta na semana de 12 a 18"},
-    {id:"o2",k:"pendencia",t:"Separar bolsas de produção e de revenda no produto pronto",who:"Controladoria",done:false},
+    {id:"o2",k:"pendencia",t:"Separar bolsas de produção e de revenda no produto pronto",who:"Clóvis",done:false},
     {id:"o3",k:"decisao",t:"Manter o ritmo de produção até a carteira de novembro fechar",who:"João",done:false,from:"Decidida na semana de 12 a 18",ind:"prod-total",base:{w:2}},
     {id:"o4",k:"decisao",t:"Liberar os pedidos travados de Candelária FL10",who:"João",done:false,from:"Decidida na semana de 12 a 18",ind:"ped-FL10",base:{w:2}}]};
 let S; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 S=S&&S.outs?Object.assign(structuredClone(SEED),S):structuredClone(SEED);
+if(!USUARIOS.includes(S.user))S.user="Rodrigo";
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const plain=o=>JSON.parse(JSON.stringify(o));
 const CFG0={variacao:30,previsto:80,maxFlags:3,maxSug:3,contexto:"",ata:{numeros:true,destaques:true,pautas:true},ataTom:"completa"};
@@ -1045,8 +1071,8 @@ let BASE=baseCards().map(c=>["pedidos","queda","producao","carteira"].includes(c
 function caixaCard(){
   const r=CAIXA.resumo,pv=CAIXA.previsto;
   if(!pecaRecebida("caixa"))return{id:"caixa",pend:true,kicker:"Fluxo de caixa",corte:"op",conf:"fin",tone:"info",
-    sentence:"Aguardando o Financeiro. O fluxo de caixa costuma chegar na segunda à tarde ou no fim do dia; raramente, na manhã da reunião. Todos são avisados quando chegar.",
-    big:"",bigU:"",chips:[["Aguardando","warn"]],ev:null};
+    sentence:"Fonte atrasada: o Financeiro ainda não lançou o fluxo de caixa desta semana no ERP. A plataforma já avisou a área. Quando lançar, o card se atualiza e todos são avisados.",
+    big:"",bigU:"",chips:[["Fonte atrasada","warn"]],ev:null};
   const de=dlt(r.entradas,pv.entradas),ds=dlt(r.saidas,pv.saidas);
   return{id:"caixa",kicker:"Fluxo de caixa",corte:"op",conf:"fin",tone:"ok",
     sentence:`O caixa fechou a semana em R$ ${nf(r.saldo_final,1)} mi, R$ ${nf(r.saldo_final-r.saldo_inicial,1)} mi acima do início. Entradas ${Math.abs(de)}% ${de>=0?"acima":"abaixo"} do previsto e saídas ${Math.abs(ds)}% ${ds>=0?"acima":"abaixo"}.`,
@@ -1108,14 +1134,14 @@ function computeFlags(){
   const r=FIL.map((f,i)=>{const avg=(PED[1][1][i]+PED[2][1][i])/2;return{i,l:f[1],ratio:avg?PED[W][1][i]/avg:1}}).sort((a,b)=>Math.abs(Math.log(b.ratio))-Math.abs(Math.log(a.ratio)));
   const t=r[0];if(t&&Math.abs(t.ratio-1)>iacfg().variacao/100)fl.push({id:"var-"+FIL[t.i][0],tipo:"negocio",card:"pedidos",key:`f:${t.i}:${SEM[W]}`,titulo:`${t.l}: pedidos fora do normal`,
     motivo:`A semana ficou em ${nf(t.ratio,1).replace(".",",")}× a média das duas semanas anteriores. Não é erro de dado: é um movimento do negócio que vale entender.`});
-  fl.push({id:"soma-pessoas",tipo:"dado",card:"pessoas",key:"pessoas:big",titulo:"Pessoas: a soma não fecha",motivo:`O total do Excel do RH difere da soma das unidades em ${PESSOAS_TOTAL_EXCEL_DELTA} funcionários.`});
+  fl.push({id:"soma-pessoas",tipo:"dado",card:"pessoas",key:"pessoas:big",titulo:"Pessoas: a soma não fecha",motivo:`O total do RH no ERP difere da soma das unidades em ${PESSOAS_TOTAL_EXCEL_DELTA} funcionários.`});
   fl.push({id:"fl17",tipo:"dado",card:"pedidos",key:null,titulo:"Sapiranga FL17 zerada",motivo:"Sem pedidos e sem produção há quatro semanas: filial desativada ou dado faltando?"});
   CONFERENCIA.forEach(([g,l])=>l.forEach(([n,d])=>{if(d!==0)fl.push({id:"conf-"+n,tipo:"dado",card:null,key:null,titulo:`Conferência: ${g} · ${n}`,motivo:`Diferença de ${nf(d,2)} entre o Mapa Diário e o POI (GER4002).`})}));
   if(RANKING_CHECK.semFoto)fl.push({id:"rank-foto",tipo:"dado",card:"ranking",key:null,titulo:"Ranking: item sem foto",motivo:`${RANKING_CHECK.semFoto} item do ranking chegou sem foto.`});
   return fl;
 }
 const flagState=id=>(live()?LIVE.flags?.[id]:S.flags?.[id])||{status:"aberto"};
-const FLAG_ST={justificado:"Justificado pela área",aberto:"Em verificação pela Controladoria",corrigir:"A Controladoria pediu correção à área",conferido:"Conferido pela Controladoria",explicado:"Explicado pela Controladoria"};
+const FLAG_ST={justificado:"Justificado pela área",aberto:"Área dona da fonte avisada",corrigir:"Correção pedida à área dona da fonte",conferido:"Conferido pela área dona da fonte",explicado:"Explicado pela área dona da fonte"};
 function flagsVisiveis(){ // o que chega ao diretor: no máximo 3
   const out=computeFlags().filter(f=>f.card&&(f.tipo==="negocio"||["aberto","corrigir"].includes(flagState(f.id).status)));return out.slice(0,iacfg().maxFlags);
 }
@@ -1210,19 +1236,19 @@ function relRanking(){
     ${rtable("r-rank",["Marca","Categoria","Pares","Margem"],rs.map((r,i)=>({l:`${i+1}. ${r.l}`,c:[{t:r.m,nv:false},{t:r.c,nv:false},nf(r.p),{t:r.mg+"%",k:r.mg<0?"bad":r.mg<10?"warn":"ok"}]})),{first:"Linha"})}</div>`;
 }
 function relCaixa(){
-  if(!pecaRecebida("caixa"))return`<div class="rmsg">O fluxo de caixa desta semana ainda não chegou do Financeiro. Todos são avisados quando chegar.</div>`;
+  if(!pecaRecebida("caixa"))return`<div class="rmsg">O Financeiro ainda não lançou o fluxo de caixa desta semana no ERP. A plataforma já avisou a área, e todos são avisados quando ele entrar.</div>`;
   const r=CAIXA.resumo,pv=CAIXA.previsto,det=!ehDiretor()||recebe(S.user).caixa==="detalhado";
   const res=rtable("r-cxres",["Previsto","Realizado","vs previsto"],[{l:"Saldo inicial",c:["",nf(r.saldo_inicial,1),""]},{l:"Entradas",c:[nf(pv.entradas,1),nf(r.entradas,1),vsCell(r.entradas,pv.entradas)]},{l:"Saídas",c:[nf(pv.saidas,1),nf(r.saidas,1),{t:sg(dlt(r.saidas,pv.saidas)),k:r.saidas>pv.saidas?"bad":"ok"}]},{l:"Saldo final",cls:"tot",c:["",nf(r.saldo_final,1),""]}],{first:"R$ mi"});
   const linhas=[];CAIXA_ESTR.forEach(g=>{linhas.push({grp:g.g});g.l.forEach(([l,v])=>linhas.push({l,c:[{t:nf(v,1),k:v<0?"bad":""}]}));linhas.push({l:g.tot[0],cls:"sub",c:[{t:nf(g.tot[1],1),k:g.tot[1]<0?"bad":"ok"}]})});
   return`<div class="rsec" data-sec="caixa"><div class="rhead"><h3>Resumo do caixa</h3><span class="rnote">R$ mi · semana ${CAIXA.semana}</span></div>${res}</div>
-    ${det?`<div class="rsec"><div class="rhead"><h3>Linha a linha</h3><span class="rnote">R$ mi · estrutura do Excel do Financeiro</span></div>${rtable("r-cxdet",["Realizado"],linhas,{first:"Linha"})}</div>`:`<div class="rmsg">O detalhamento linha a linha não está no seu jogo. Quem define é a Controladoria.</div>`}`;
+    ${det?`<div class="rsec"><div class="rhead"><h3>Linha a linha</h3><span class="rnote">R$ mi · estrutura do fluxo do Financeiro</span></div>${rtable("r-cxdet",["Realizado"],linhas,{first:"Linha"})}</div>`:`<div class="rmsg">O detalhamento linha a linha não está no seu jogo. Quem define é o admin, em Configuração › Acessos.</div>`}`;
 }
 function renderRel(){
   const el=document.getElementById("rel");if(!el)return;
   if(!REL.some(([k])=>k===S.rtab))S.rtab="poi";
   const disp=relDisp(),k=S.rtab;
   document.getElementById("rtabs").innerHTML=REL.map(([id,l])=>`<button type="button" data-rtab="${id}" aria-pressed="${id===k}">${esc(l)}</button>`).join("");
-  if(!disp(k)){el.innerHTML=`<div class="rmsg">Este relatório não está no seu jogo nesta semana. Quem define é a Controladoria.</div>`;return}
+  if(!disp(k)){el.innerHTML=`<div class="rmsg">Este relatório não está no seu jogo nesta semana. Quem define é o admin, em Configuração › Acessos.</div>`;return}
   const hist=k==="poi"?"":(arquivo()?`<div class="rmsg">No protótipo, este relatório só tem a semana em pauta (${SEMLONG[W]} de outubro).</div>`:"");
   const ds=new Set(baseMine().map(c=>c.id));
   const bar=SRCHL&&SRCHL.rel===k?`<div class="srcbar">${IC.table}<span>Origem do card <b>${esc(SRCHL.card)}</b>: ${esc(SRCHL.l)}${SRCHL.rows?.length?`. Linhas em destaque: ${esc(SRCHL.rows.join(", "))}`:""}.</span><button type="button" class="linkbtn" data-srcclear>Limpar destaque</button></div>`:"";
@@ -1376,7 +1402,7 @@ function renderPlan(){
     ${shown.length?`<div class="pgrid">${shown.map(s=>pcardHTML(s,acts(s),{badge:"Sugerido pela IA"})).join("")}</div>`:`<div class="emptybox">Você já levou ou descartou todas as sugestões desta semana.</div>`}
     ${desc.length?`<p class="meta2 descl">${desc.length} descartado${desc.length>1?"s":""}. <button type="button" class="linkbtn" data-restaurar>Trazer de volta</button></p>`:""}`;
   const fl=computeFlags().filter(f=>f.tipo==="negocio"),je=document.getElementById("plan-just");
-  je.innerHTML=fl.length?`<div class="sechead"><div><h2>Conferência de dados</h2><p>A IA apontou movimentos fora do normal. Qualquer diretor pode justificar, não só o da área: a justificativa vai junto para a reunião. Erros de dado ficam com a Controladoria.</p></div></div>
+  je.innerHTML=fl.length?`<div class="sechead"><div><h2>Conferência de dados</h2><p>A IA apontou movimentos fora do normal. Qualquer diretor pode justificar, não só o da área: a justificativa vai junto para a reunião. Erros de dado vão direto para a área dona da fonte, que corrige no ERP.</p></div></div>
     <div class="jlist">${fl.map(f=>{const st=flagState(f.id),ok=st.status==="justificado";return`<div class="jitem${ok?" ok":""}"><div class="jtx"><b>${esc(f.titulo)}</b><span class="meta2">${esc(f.motivo)}</span>
       ${ok?`<p class="justif"><b>Justificado por ${esc(who(st.by))}:</b> ${esc(st.nota)}</p>`:""}</div>
       <form class="jform" data-jflag="${esc(f.id)}"><input type="text" placeholder="${ok?"Editar a justificativa":"Escreva a justificativa"}" aria-label="Justificativa" value=""><button class="act${ok?"":" on"}">${ok?"Atualizar":"Justificar"}</button></form>
@@ -1512,7 +1538,7 @@ async function actEdicao(patch){
   if(live()){const ref=LIVE.db.doc(`${P}/estado/edicao`);return guard(()=>ref.set({...(LIVE.edicao||{}),...patch,by:LIVE.me}))}
   S.edicao={...(S.edicao||{}),...patch};save();renderAll();
 }
-const ORIGEM={base:"Sistema",rh:"Excel do RH",fin:"Excel do Financeiro",com:"E-mail do Comercial"};
+const ORIGEM={base:"ERP",rh:"ERP · RH",fin:"ERP · Financeiro",com:"ERP · Comercial"};
 function edicaoHTML(){
   const e=edicao(),off=new Set(e.off||[]),ordem=[...baseAll(),...baseRaw().filter(c=>off.has(c.id))];
   const status=c=>c.conf==="fin"?(pecaRecebida("caixa")?"chegou · entregue à parte pelo Financeiro":"aguardando · entregue à parte pelo Financeiro"):c.conf==="rh"?"chegou na sexta":c.conf==="com"?`chegou · ${RANKING_CHECK.linhas} linhas${RANKING_CHECK.semFoto?` · ${RANKING_CHECK.semFoto} sem foto`:" · completo"}`:c.conf?"chegou":"gerado pela mesa";
@@ -1535,7 +1561,7 @@ function recebeHTML(pecas){
   const sw=(on,attrs,label)=>`<button type="button" class="sw" role="switch" aria-checked="${on}" ${attrs} aria-label="${esc(label)}"><span></span></button>`;
   const nRec=pecas.filter(c=>!r.off.has(c.id)).length;
   return`<div class="col ed receb"><div class="colhead"><h3>Quem recebe o quê</h3></div>
-    <p class="sub">Aqui você monta o jogo de cada um. Escolha a pessoa e ligue ou desligue as peças. Fica valendo para as próximas edições até você mudar.</p>
+    <p class="sub">O sistema monta o jogo de cada um a partir do ERP; aqui o admin define o que cada pessoa vê. Escolha a pessoa e ligue ou desligue as peças. Vale para as próximas semanas até alguém mudar.</p>
     <div class="wkdots pessoas" role="group" aria-label="Pessoa">${JOGADORES.map(d=>{const rr=recebe(d);const n=pecas.filter(c=>!rr.off.has(c.id)).length+rr.extras.size;return`<button type="button" data-cfgp="${esc(d)}" aria-pressed="${d===p}">${esc(d)} · ${n}</button>`}).join("")}</div>
     <div class="rgrid">
       <div class="rbox"><h4>Da edição da semana</h4><p class="meta2">${nRec} de ${pecas.length} peças</p>
@@ -1560,8 +1586,7 @@ const PAPEIS={
   "Maribel":{foco:"Comercial: você apresenta entrada de pedidos e carteira.",le:["pedidos","queda","carteira","ranking","proximas"],extra:"carteira"},
   "Clóvis":{foco:"Devoluções, produto pronto e a conferência do caixa com o Financeiro.",le:["caixa"],extra:"devol"},
   "Luiz":{foco:"Acompanhe a semana e fixe o que importa para a sua área.",le:[],extra:null},
-  "Miran":{foco:"Acompanhe a semana e fixe o que importa para a sua área.",le:[],extra:null},
-  "Controladoria":{foco:"Você monta a edição da semana: as peças, a ordem, quem recebe o quê e a publicação. Os diretores veem só o resultado publicado.",le:[],extra:null}};
+  "Miran":{foco:"Acompanhe a semana e fixe o que importa para a sua área.",le:[],extra:null}};
 // Estrutura das páginas 3, 5 e 6 do relatório; todos os valores são fictícios
 const DEVOL={"sem":["Sem. ant.","01–04","05–11","12–18","19–25"],"saldoQ":[131579,159716,173794,174595,197540],"saldoV":[6587697,8183540,10099554,8471472,10110467],"entQ":[19335,38217,86175,54996,76138],"saiQ":[28961,2449,58591,75158,40630]}; // FICTÍCIO
 const MP={"consumo":[8971933,27509350,24347502,31882784],"consumo25":[15894139,26054817,23575788,30399838],"disp":168687978,"disp25":162103361}; // FICTÍCIO
@@ -1580,7 +1605,7 @@ const excl=[["Só para você","info"]];
 function personalCards(){
   if(!ehDiretor())return[];const xs=recebe(S.user).extras;const out=[];
   if(xs.has("caixa")&&!pecaRecebida("caixa"))out.push({id:"x-caixa",dark:true,pend:true,kicker:"Informativo do caixa · Presidência",tone:"info",excl:true,corte:"op",conf:"fin",
-    sentence:"O Informativo chega junto com o fluxo de caixa do Financeiro. Você será avisado quando chegar.",big:"",bigU:"",chips:[["Aguardando","warn"]],ev:null});
+    sentence:"O Informativo entra junto com o fluxo de caixa, que o Financeiro ainda não lançou no ERP. Você será avisado quando entrar.",big:"",bigU:"",chips:[["Fonte atrasada","warn"]],ev:null});
   else if(xs.has("caixa")){const r=CAIXA.resumo;out.push({id:"x-caixa",dark:true,kicker:"Informativo do caixa · Presidência",tone:"ok",excl:true,corte:"op",conf:"fin",
     sentence:`O caixa fechou a semana em R$ ${nf(r.saldo_final,1)} mi, com saldo operacional de R$ ${nf(CAIXA_ESTR[1].tot[1],1)} mi. O capital de giro cresceu R$ ${nf(INFORMATIVO.capitalGiro,1)} mi; as aplicações somam R$ ${nf(INFORMATIVO.aplicacoes,1)} mi.`,
     big:"R$ "+nf(r.saldo_final,1)+" mi",bigU:"saldo final da semana",chips:[["Dado fictício","info"]],
@@ -1705,7 +1730,7 @@ const REUSUBS=["semana","pautas","anteriores","saidas"];
 const areaOf=t=>REUSUBS.includes(t)?"reuniao":t;
 const CONDUTOR="Rodrigo";
 const conduz=()=>S.user===CONDUTOR;
-const naReuniao=()=>S.user!=="Controladoria";
+const naReuniao=()=>true;
 function setTab(t){
   if(t==="insights")t="minha";
   if(t==="reuniao")t=REUSUB;
@@ -1823,7 +1848,7 @@ function renderCards(){
   const all=baseMine();
   const vis=all.filter(c=>!S.hidden[c.id]),hid=all.filter(c=>S.hidden[c.id]);
   document.getElementById("cards").innerHTML=vis.map(c=>tileHTML(c)).join("");
-  document.getElementById("hiddenrow").innerHTML=(hid.length?`Ocultos só para você: ${hid.map(c=>`<button type="button" class="act" data-show="${esc(c.id)}">${esc(c.kicker.split(" · ")[0])}</button>`).join(" ")}`:"")+(naoRecebe.length?`<span class="naorec">Fora do seu jogo, por escolha da Controladoria: ${esc(naoRecebe.map(c=>c.kicker.split(" · ")[0]).join(", "))}.</span>`:"");
+  document.getElementById("hiddenrow").innerHTML=(hid.length?`Ocultos só para você: ${hid.map(c=>`<button type="button" class="act" data-show="${esc(c.id)}">${esc(c.kicker.split(" · ")[0])}</button>`).join(" ")}`:"")+(naoRecebe.length?`<span class="naorec">Fora do seu jogo, por definição do admin: ${esc(naoRecebe.map(c=>c.kicker.split(" · ")[0]).join(", "))}.</span>`:"");
 }
 let pending="";
 function renderExtras(){
@@ -1912,13 +1937,10 @@ function renderJogoStrip(){
 }
 function renderMine(){
   renderJogoStrip();renderPlan();
-  const isCtrl=S.user==="Controladoria";
+  const isCtrl=false;
   document.querySelectorAll('[data-pane="minha"] [data-normal]').forEach(el=>el.hidden=isCtrl);
   const ed=document.getElementById("edicao");ed.hidden=!isCtrl;
-  if(isCtrl){document.getElementById("mine-name").textContent="Controladoria";document.getElementById("mine-foco").textContent=PAPEIS.Controladoria.foco;
-    document.getElementById("mine-stats").innerHTML="";ed.innerHTML=edicaoHTML();
-    const n=document.getElementById("n-minha");n.hidden=pecaRecebida("caixa");n.textContent="1";return}
-  const papel=PAPEIS[S.user]||{foco:"",le:[]},m=meu();
+    const papel=PAPEIS[S.user]||{foco:"",le:[]},m=meu();
   document.getElementById("mine-name").textContent=S.user;
   document.getElementById("mine-foco").textContent=papel.foco;
   const parte=[...personalCards(),...baseMine().filter(c=>papel.le.includes(c.id))];
@@ -1983,16 +2005,18 @@ function ataHTML(a){
 }
 /* fase 4: configuração da IA (admin) */
 let CFGTAB="empresa";
-const REGRAS_FIXAS=["A IA usa só os números do jogo publicado pela Controladoria. Não inventa números nem nomes.",
+const REGRAS_FIXAS=["A IA usa só os números da fotografia da semana, puxada do ERP. Não inventa números nem nomes.",
   "Cada pessoa só recebe da IA o que o seu jogo permite ver (ex.: o fluxo de caixa completo só para quem recebe).",
   "Perguntas e respostas são privadas até a pessoa levar à Mesa.",
-  "Erros de dado ficam com a Controladoria; a IA sinaliza, mas não corrige o número.",
+  "Erros de dado vão para a área dona da fonte; a IA sinaliza, mas não corrige o número.",
   "A ata só sai depois que quem conduz confere e encerra a reunião."];
 function cfgPreview(){
   const fl=computeFlags(),neg=fl.filter(f=>f.tipo==="negocio").length;
   return`<div class="cfgprev"><span><b>${flagsVisiveis().length}</b> sinalizações chegam aos diretores</span><span><b>${neg}</b> fora do normal para justificar</span>${ehDiretor()?`<span><b>${sugestoes().length}</b> cards sugeridos para ${esc(S.user)}</span>`:""}</div>`;
 }
 function cfgHTML(){
+  if(CFGTAB==="acessos")return recebeHTML(baseAll());
+  if(CFGTAB==="fontes")return fontesHTML(true);
   const c=iacfg();
   if(CFGTAB==="empresa")return`${cfgPreview()}
   <div class="cfggrid">
@@ -2067,10 +2091,10 @@ function renderPautasDir(){
 const ATAS_ANT={
   2:{resumo:"Pedidos abaixo de 2025 pela terceira semana, puxados por Novo Hamburgo. A fábrica rodou perto do plano. A mesa combinou manter o ritmo até a carteira de novembro fechar e destravar Candelária.",
     decisoes:[{t:"Manter o ritmo de produção até a carteira de novembro fechar",who:"João"},{t:"Liberar os pedidos travados de Candelária FL10",who:"João"}],
-    pendencias:[{t:"Trazer o plano comercial para Novo Hamburgo",who:"Maribel"},{t:"Separar bolsas de produção e de revenda no produto pronto",who:"Controladoria"}],
+    pendencias:[{t:"Trazer o plano comercial para Novo Hamburgo",who:"Maribel"},{t:"Separar bolsas de produção e de revenda no produto pronto",who:"Clóvis"}],
     perguntas:[{t:"O pedido grande de Novo Hamburgo de 2025 se repete este ano?",who:"Maribel"}]},
   1:{resumo:"Semana boa de produção e pedidos dentro do previsto. A mesa pediu para olhar a carteira por mês e acompanhar o lucro líquido das marcas no negativo.",
-    decisoes:[{t:"Mostrar a carteira por mês de entrega no jogo",who:"Controladoria"}],
+    decisoes:[{t:"Mostrar a carteira por mês de entrega no jogo",who:"TI"}],
     pendencias:[{t:"Revisar o preço das marcas com lucro líquido negativo",who:"Sr. Roberto"}],perguntas:[]},
   0:{resumo:"Primeira semana do mês, curta. Sem combinados novos: a mesa só revisou o fechamento de setembro.",decisoes:[],pendencias:[{t:"Fechar a previsão de outubro por filial",who:"Maribel"}],perguntas:[]}};
 function ataDaSemana(w){
@@ -2201,6 +2225,7 @@ function renderDrawer(){
   const d=document.getElementById("drawer"),sc=document.getElementById("scrim");
   if(OPEN==="__busca"){BUSCA_LISTA=null;d.innerHTML=buscaHTML();d.hidden=false;sc.hidden=false;return}
   if(OPEN==="__montar"){d.innerHTML=montarHTML();d.hidden=false;sc.hidden=false;return}
+  if(OPEN==="__fontes"){d.innerHTML=fontesHTML(false);d.hidden=false;sc.hidden=false;return}
   if(String(OPEN).startsWith("__ata")){const a=OPEN==="__ata"?ataAtual():ataDaSemana(+OPEN.slice(6));if(a){d.innerHTML=ataHTML(a);d.hidden=false;sc.hidden=false;return}OPEN=null}
   const x=OPEN&&extras().find(e=>e.card?.id===OPEN);const c=OPEN&&findCard(OPEN);
   if(!c){OPEN=null;d.hidden=true;sc.hidden=true;return}
@@ -2236,7 +2261,10 @@ function renderTV(){
       <div class="tvbody">${c.big?`<div class="tvbig">${esc(c.big)}<span>${esc(c.bigU||"")}</span></div>`:""}${ev}</div></div>
     <div class="tvnav"><button type="button" class="round" id="tvprev" aria-label="Anterior">←</button><span>${list.indexOf(c)+1} de ${list.length}</span><button type="button" class="round" id="tvnext" aria-label="Próximo">→</button></div>`;
 }
-function renderPub(){const e=edicao();if(arquivo()){document.getElementById("pubstamp").textContent=`Edição publicada pela Controladoria para a reunião da semana de ${SEMLONG[VIEW]}`;return}document.getElementById("pubstamp").textContent=e.publicada?`Edição publicada pela Controladoria às ${new Date(e.at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}`:"Edição em montagem pela Controladoria"}
+function renderPub(){const el=document.getElementById("pubstamp");
+  if(arquivo()){el.textContent=`Fotografia da semana de ${SEMLONG[VIEW]}, fechada pelo sistema a partir do ERP.`;return}
+  const n=fontes().filter(f=>!f.ok).length;
+  el.innerHTML=`Fotografia fechada pelo sistema em ${FECHAMENTO}, puxada do ERP · ${n?`<b class="stwarn">${n} fonte${n>1?"s":""} atrasada${n>1?"s":""}</b>`:"todas as fontes em dia"} · <button type="button" class="linkbtn" data-fontes>Ver situação das fontes</button>`}
 function renderPresenting(){
   const on=presenting();
   document.querySelector('[data-tab="minha"]').hidden=on;
@@ -2503,21 +2531,25 @@ document.getElementById("tv").addEventListener("click",e=>{
   if(e.target.closest("#tvprev")){TVI--;renderTV()}if(e.target.closest("#tvnext")){TVI++;renderTV()}
 });
 document.addEventListener("keydown",e=>{const t=document.getElementById("tv");if(t.hidden)return;if(e.key==="ArrowRight"){TVI++;renderTV()}if(e.key==="ArrowLeft"){TVI--;renderTV()}if(e.key==="Escape"){t.hidden=true;try{document.fullscreenElement&&document.exitFullscreen()}catch(err){}}});
-document.querySelector('[data-pane="minha"]').addEventListener("click",e=>{
+function admClick(e){
+  const ra=e.target.closest("[data-reavisar]");if(ra){setHint(`Aviso enviado de novo ao ${ra.dataset.reavisar}.`);return}
   const mv=e.target.closest("[data-mv]");const tg=e.target.closest("[data-tg]");const rc=e.target.closest("[data-recebido]");
   const fb=e.target.closest("[data-flag]");if(fb){let nota="";if(fb.dataset.st==="explicado"){const it=fb.closest(".vitem");let inp=it.querySelector("input");if(!inp){it.insertAdjacentHTML("beforeend",`<div class="add"><input type="text" placeholder="Explicação curta para a mesa"><button type="button" data-flag="${fb.dataset.flag}" data-st="explicado">+</button></div>`);it.querySelector("input").focus();return}nota=inp.value.trim();if(!nota)return}
     actFlag(fb.dataset.flag,fb.dataset.st,nota);setHint("Status atualizado.");return}
-  const cp=e.target.closest("[data-cfgp]");if(cp){CFGP=cp.dataset.cfgp;renderMine();return}
+  const cp=e.target.closest("[data-cfgp]");if(cp){CFGP=cp.dataset.cfgp;renderAll();return}
   const rp=e.target.closest("[data-rpeca]");if(rp){const off=recebe(CFGP).off;off.has(rp.dataset.rpeca)?off.delete(rp.dataset.rpeca):off.add(rp.dataset.rpeca);actRecebe(CFGP,{off:[...off]});setHint(`Jogo de ${CFGP} atualizado.`);return}
   const rx=e.target.closest("[data-rext]");if(rx){const ex=recebe(CFGP).extras;ex.has(rx.dataset.rext)?ex.delete(rx.dataset.rext):ex.add(rx.dataset.rext);actRecebe(CFGP,{extras:[...ex]});setHint(`Jogo de ${CFGP} atualizado.`);return}
   const rcx=e.target.closest("[data-rcaixa]");if(rcx){actRecebe(CFGP,{caixa:rcx.dataset.rcaixa});setHint(rcx.dataset.rcaixa==="detalhado"?`${CFGP} passa a ver o fluxo de caixa linha a linha.`:`${CFGP} passa a ver só o resumo do fluxo de caixa.`);return}
-  const vc=e.target.closest("[data-vercomo]");if(vc){const u=document.getElementById("user");u.value=vc.dataset.vercomo;u.dispatchEvent(new Event("change"));setTab("minha");setHint(`Você está vendo como ${vc.dataset.vercomo}. Para voltar, troque o papel no menu para Controladoria.`);return}
+  const vc=e.target.closest("[data-vercomo]");if(vc){const u=document.getElementById("user");u.value=vc.dataset.vercomo;u.dispatchEvent(new Event("change"));setTab("minha");setHint(`Você está vendo como ${vc.dataset.vercomo}. Para voltar, abra Configuração › Acessos no menu.`);return}
   if(e.target.closest("#ordem-manual")){actEdicao({order:null});setHint("A edição voltou à ordem do manual.");return}
   if(e.target.closest("#publicar")){actEdicao({publicada:true,at:Date.now(),order:baseAll().map(c=>c.id)});setHint("Edição publicada: os diretores já veem esta versão.");return}
   if(rc){actPeca(rc.dataset.recebido,true);return}
   if(mv){const ids=baseAll().map(c=>c.id),i=ids.indexOf(mv.dataset.pid),j=i+(+mv.dataset.mv);if(j<0||j>=ids.length)return;[ids[i],ids[j]]=[ids[j],ids[i]];actEdicao({order:ids});return}
   if(tg){const off=new Set(edicao().off||[]);off.has(tg.dataset.tg)?off.delete(tg.dataset.tg):off.add(tg.dataset.tg);actEdicao({off:[...off]})}
-});
+}
+document.querySelector('[data-pane="minha"]').addEventListener("click",admClick);
+document.querySelector('[data-pane="config"]').addEventListener("click",admClick);
+document.addEventListener("click",e=>{if(e.target.closest("[data-fontes]")){OPEN="__fontes";renderDrawer();return}if(e.target.closest("[data-fclose]")){closeCard()}});
 document.getElementById("drawer").addEventListener("click",e=>{const v=e.target.closest("[data-vis]");if(!v)return;NOTEVIS=v.dataset.vis;const inp=document.getElementById("note-in"),keep=inp?.value||"";renderDrawer();const n=document.getElementById("note-in");if(n){n.value=keep;n.focus()}});
 document.getElementById("pres-toggle").addEventListener("click",()=>{S.presenting=!S.presenting;save();renderAll();setHint(S.presenting?"Sua tela está na Mesa: anotações pessoais e o Meu jogo estão ocultos.":"Você saiu da Mesa. Sua tela voltou a ser só sua.")});
 document.getElementById("pres-off").addEventListener("click",()=>{S.presenting=false;save();renderAll();setHint("Você saiu da Mesa. Sua tela voltou a ser só sua.")});

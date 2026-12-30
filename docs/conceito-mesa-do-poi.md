@@ -10,21 +10,26 @@ As seções abaixo contam a história das versões. Hoje o protótipo está assi
 
 | Área | Quando | Quem usa |
 |---|---|---|
-| **Planejamento** | Antes da reunião | Cada diretor, só para si: jogo completo, Conferência de dados, cards sugeridos pela IA, Montar card, pauta em ordem, o que ficou da reunião anterior, Minhas perguntas. Para a Controladoria, é a bancada de montagem e publicação da edição |
-| **Reunião** | Terça | A diretoria: Dados gerais, Pautas dos diretores, Semanas anteriores e Encerrar reunião. A Controladoria vê só Dados gerais e Semanas anteriores |
+| **Planejamento** | Antes da reunião | Cada diretor, só para si: jogo completo, Conferência de dados, cards sugeridos pela IA, Montar card, pauta em ordem, o que ficou da reunião anterior, Minhas perguntas |
+| **Reunião** | Terça | A diretoria: Dados gerais, Pautas dos diretores, Semanas anteriores e Encerrar reunião |
 | **Relatórios** | A qualquer momento | Cada um com os relatórios do seu jogo: dados sinalizados, perguntar à IA sobre um número, criar card a partir de linhas |
-| **Configuração da IA** | Quando precisar | Admin (ainda sem dono definido) e as preferências de cada diretor |
+| **Configuração (admin)** | Quando precisar | Regras da IA, Acessos (quem vê o quê), Fontes do ERP e as preferências de cada diretor. O dono do admin ainda não está definido |
 
 Decisões tomadas com a diretoria do projeto:
 
-- A Controladoria monta e publica a edição, mas **não participa da reunião**. Quem conduz é **sempre o Rodrigo**.
-- Os diretores montam os próprios cards a partir do que a IA gera e do que a Controladoria publica. Os cards vão à reunião **sem validação** da Controladoria.
+- **Não existe mais o perfil Controladoria.** As áreas lançam os dados no ERP, inclusive o RH, e a plataforma puxa tudo por API. O sistema monta sozinho o jogo de cada diretor. O que cada um vê é configurado no admin, em **Acessos**.
+- **Fotografia da semana:** o sistema fecha os números na **segunda às 18h**, e a reunião usa essa fotografia, para todos discutirem os mesmos valores. O que a área corrigir depois aparece como "atualizado depois do fechamento".
+- **Fonte atrasada:** a plataforma avisa a área responsável e a reunião segue com o último dado, marcado como **desatualizado**. A situação de cada fonte aparece para todos ("Ver situação das fontes") e, completa, no admin em **Fontes do ERP**.
+- Quem conduz a reunião é **sempre o Rodrigo**.
+- Os diretores montam os próprios cards a partir do que a IA gera. Os cards vão à reunião **sem validação**.
 - Todo card traz a **tag da tabela** de onde vem o dado e abre aquela parte do relatório.
-- **Card preto = só para você.** O preto marca só as peças que a Controladoria liga para um diretor. "Onde está a queda" deixou de ser preto e virou card largo.
+- **Card preto = só para você.** O preto marca só as peças ligadas para um único diretor em Acessos. "Onde está a queda" deixou de ser preto e virou card largo.
+- **"Quero falar"**, no canto do card, avisa a mesa que você quer discutir aquele card, e ele entra na ata. Não é favorito: o privado é "Fixar no meu jogo".
 - Anotações em duas categorias: **Combinado** e **Pendência**. A pendência tem responsável e **não tem prazo**.
 - A ata é gerada pela IA no encerramento; quem conduz confere e encerra, e a **ata completa** vai automaticamente para os **e-mails do cadastro de login**, sem escolher destinatários.
-- A configuração da IA é uma **área de admin**; quem vai configurar ainda não está definido.
-- As surpresas do negócio podem ser justificadas por **qualquer diretor**, não só o da área. Erros de dado ficam com a Controladoria.
+- As surpresas do negócio podem ser justificadas por **qualquer diretor**, não só o da área. **Erros de dado vão direto para a área dona da fonte**, que corrige no ERP.
+
+> As seções mais abaixo são o histórico das versões e ainda citam a Controladoria, que montava e publicava a edição nas versões antigas.
 
 Mapas da estrutura: [EAP](https://claude.ai/artifact/3JAx52Y9Vop7CYxWgS3K6k) (menus, blocos e ações) e [Jornada da semana](https://claude.ai/artifact/NhMPbrZTnxuV5WPr6RYLQ3) (o caminho por etapas e papéis). Cópias em [prototipos/](../prototipos/).
 

@@ -113,7 +113,7 @@ h1{font-weight:500;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spac
     </div>
   </nav>
   <div class="under">
-    <a class="pill" href="#b7"><span class="pin">7</span>Configuração da IA (no Perfil)</a>
+    <a class="pill" href="#b7"><span class="pin">7</span>Configuração (no Perfil)</a>
     <a class="pill" href="#b8"><span class="pin">8</span>‹ Semana de 19 a 25 de outubro ›</a>
     <a class="pill" href="#b9"><span class="pin">9</span>Pergunte ou peça à IA…</a>
   </div>
@@ -144,14 +144,14 @@ const BR=[
   {t:"Da reunião anterior",o:"O que ficou combinado e pendente.",i:["Ver o que está em seu nome","Marcar como feito","Ver o que segue aberto com os colegas"]},
   {t:"Minhas perguntas",o:"As respostas da IA às suas perguntas. Só você vê.",i:["Ler as respostas","Pedir à IA que procure novidades","Usar uma resposta na pauta","Levar uma resposta à Mesa"]},
   {t:"Sua parte e fixados",o:"O que você apresenta, o que só você recebe e o que fixou.",i:["Ver os cartões da sua parte","Ver os cartões fixados"]},
-  {t:"Edição da semana",tag:"Só Controladoria",o:"No lugar do planejamento, a Controladoria monta e publica.",i:["Conferir erros de dado","Comparar o Mapa Diário com o POI","Escolher e ordenar as peças","Registrar quando uma peça chega","Definir o que cada diretor recebe","Publicar a edição"]}]},
- {n:2,t:"Reunião",s:"Na terça, com a diretoria. A Controladoria não participa.",f:[
+  {t:"Fotografia da semana",tag:"Automático",o:"O sistema puxa do ERP e fecha os números na segunda às 18h.",i:["Ver a situação das fontes","Ver o que está desatualizado"]}]},
+ {n:2,t:"Reunião",s:"Na terça, com a diretoria.",f:[
   {t:"Dados gerais",o:"A leitura da semana, igual para todos.",i:["Ler os cartões da semana","Abrir o detalhe e de onde vem o dado","Marcar, comentar e fixar","Tocar em qualquer número (número vivo)","Ver o que foi trazido para a mesa"]},
   {t:"Pautas dos diretores",o:"Os cards que cada diretor levou, na ordem de apresentação.",i:["Ver a pauta de cada diretor","Ler o porquê de cada card","Abrir a tabela de onde vem o dado"]},
   {t:"Semanas anteriores",o:"A ata e os números-chave de cada semana.",i:["Ler resumo, combinados e pendências","Abrir a ata completa","Voltar aos dados daquela semana"]},
   {t:"Anotar",o:"Combinados e pendências para a próxima reunião.",i:["Escrever e escolher o responsável","Gravar a conversa e deixar a IA separar","Filtrar, trocar a categoria e marcar como feito","Acompanhar um indicador ligado ao combinado"]},
   {t:"Encerrar a reunião",tag:"Quem conduz",o:"Só quem conduz (Rodrigo) encerra.",i:["Encerrar e gerar a ata com a IA","Conferir e ajustar o resumo","Encerrar e enviar a ata para os e-mails do cadastro"]},
-  {t:"Ata",o:"Chega por e-mail para todos, inclusive a Controladoria.",i:["Ver o andamento (gerando, conferindo, enviada)","Abrir e copiar o texto"]}]},
+  {t:"Ata",o:"Chega por e-mail para todos.",i:["Ver o andamento (gerando, conferindo, enviada)","Abrir e copiar o texto"]}]},
  {n:3,t:"Relatórios",s:"O relatório completo, como no papel.",f:[
   {t:"Tabelas",o:"POI, lucro líquido, funcionários, ranking e fluxo de caixa.",i:["Ver por filial e por mercado","Alternar entre semana e mês","Ver o caixa quando o Financeiro envia"]},
   {t:"Dados sinalizados",o:"O que a IA apontou aparece marcado na tabela.",i:["Ver as linhas destacadas de um card","Limpar o destaque"]},
@@ -169,14 +169,16 @@ const BR=[
   {t:"Mesa na TV",o:"Leva os cartões para a TV da sala.",i:["Abrir a Mesa na TV","Passar os cartões com as setas"]},
   {t:"Levar a tela à Mesa",o:"Para mostrar o tablet aos outros.",i:["Esconder notas pessoais e o Planejamento","Sair da Mesa"]},
   {t:"Conexão e texto",o:"Funciona sem internet e com letra maior.",i:["Ver se está online","Aumentar a letra"]},
-  {t:"Simulações",tag:"Só no protótipo",o:"Servem só para testar o protótipo.",i:["Trocar de papel (diretor ou Controladoria)","Simular a chegada do fluxo de caixa"]}]}]},
+  {t:"Simulações",tag:"Só no protótipo",o:"Servem só para testar o protótipo.",i:["Trocar de diretor","Simular o Financeiro lançando o caixa no ERP"]}]}]},
 {t:"Administração e toda a tela",s:"A configuração da IA e o que aparece em todas as áreas",items:[
- {n:7,t:"Configuração da IA",s:"Área de admin. Quem configura ainda não foi definido.",tool:1,f:[
+ {n:7,t:"Configuração (admin)",s:"Área de admin. Quem administra ainda não foi definido.",tool:1,f:[
   {t:"Sinalização",o:"Quando algo é fora do normal.",i:["Variação contra a média das semanas anteriores","Limite de abaixo do previsto","Máximo de sinalizações por diretor"]},
   {t:"Cards sugeridos",o:"Quantos a IA sugere por página.",i:["Escolher de 1 a 3 por página"]},
   {t:"Contexto da empresa",o:"O que a IA precisa saber.",i:["Escrever o contexto que vai em toda pergunta"]},
   {t:"Modelo da ata",o:"O que entra na ata por e-mail.",i:["Ligar números, destaques e pautas","Resumo completo ou curto"]},
   {t:"Regras fixas",o:"Só leitura.",i:["Ver o que a IA sempre respeita"]},
+  {t:"Acessos",o:"Quem vê o quê.",i:["Ligar e desligar relatórios por pessoa","Peças só para um diretor","Fluxo de caixa em resumo ou detalhado","Ver como a pessoa"]},
+  {t:"Fontes do ERP",o:"Se cada área atualizou.",i:["Ver a última atualização de cada fonte","Avisar de novo a área atrasada","Acompanhar os avisos de erro de dado","Conferência Mapa Diário × POI"]},
   {t:"Suas preferências",o:"Cada diretor ajusta para si.",i:["Respostas curtas ou com detalhe","Menos sugestões por página","Escolher as páginas que a IA analisa"]}]},
  {n:8,t:"Seletor de semana",s:"Escolher qual semana ver.",common:1,f:[
   {t:"Trocar de semana",o:"Setas e botões com as semanas do mês.",i:["Usar as setas ao lado do título","Tocar na semana desejada"]},

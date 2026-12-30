@@ -37,7 +37,7 @@ Para não construir duas vezes, a recomendação é fazer desde o início **um a
 - **A IA não recebe o banco inteiro.** Ela recebe **ferramentas** (tool use), como `consultar_pedidos`, `consultar_producao`, `consultar_carteira` e `buscar_pedido_do_cliente`. O backend executa cada consulta e devolve só o resultado. É assim que "o pedido do cliente X faturou?" passa a ter resposta.
 - **A permissão fica nas ferramentas, não no texto do prompt.** Se o fluxo de caixa completo é só do Sr. Roberto, a ferramenta de caixa devolve o nível de detalhe conforme o usuário logado. A IA não consegue "pular" essa regra.
 - **Dois momentos de IA:**
-  - **Edição da semana (segunda-feira):** o modelo mais capaz escreve as frases e os destaques. A Controladoria revisa e publica. Com isso o tablet tem tudo **offline** na terça.
+  - **Edição da semana (segunda-feira):** o modelo mais capaz escreve as frases e os destaques. O sistema puxa os dados do ERP, fecha a fotografia da semana na segunda às 18h e publica sozinho; fonte atrasada vai com aviso de desatualizado. Com isso o tablet tem tudo **offline** na terça.
   - **Perguntas na reunião:** um modelo rápido, para responder em segundos. Sem internet, a pergunta entra numa fila e é respondida quando a conexão voltar.
 - **Cache de prompt:** o contexto da semana (dados e instruções) é o mesmo para todas as perguntas da reunião. Reaproveitá-lo deixa as respostas mais rápidas e mais baratas.
 

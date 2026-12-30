@@ -1,5 +1,5 @@
 <title>Jornada da semana no Mesa POI</title>
-<meta name="claude:search" content="Fluxo da jornada do usuário no protótipo Mesa POI ao longo da semana: montagem da edição pela Controladoria, preparação do diretor, a reunião de terça, o fechamento com a ata e a semana seguinte. Um mapa em raias (Controladoria, Diretor, Todos na mesa) por etapa, e um passo a passo com anterior e próximo que mostra onde cada passo acontece na tela. Parece um mapa de jornada ou um fluxograma em raias.">
+<meta name="claude:search" content="Fluxo da jornada do usuário no protótipo Mesa POI ao longo da semana: dados puxados do ERP pelo sistema, preparação do diretor, a reunião de terça, o fechamento com a ata e a semana seguinte. Um mapa em raias (Sistema, Diretor, Todos na mesa) por etapa, e um passo a passo com anterior e próximo que mostra onde cada passo acontece na tela. Parece um mapa de jornada ou um fluxograma em raias.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -7,7 +7,7 @@
 /* VOICE work: a walkthrough for the project team and the directors
    IDEA the week of the POI meeting as a swimlane journey; a token walks the path step by step
    PICTURE the swimlane map (stages as chevrons, lanes as rows) with the current step lit, and a large step card above it
-   COLOUR the prototype's grey ground, near-black ink, its yellow for the director, dark for Controladoria, white outlined for the whole table
+   COLOUR the prototype's grey ground, near-black ink, its yellow for the director, dark for the system, white outlined for the whole table
    TYPE Outfit, the prototype's face
    LAYOUT laptop: title and persona switch, step card full width, map beneath; phone: card first, map stacked by stage */
 :root{color-scheme:light dark;--bg:light-dark(#F2F2EF,#151516);--ink:light-dark(#222325,#ECECEC);--muted:light-dark(#6B6E73,#A0A4AA);--card:light-dark(#FFFFFF,#1F2022);--line:light-dark(#D9D9D4,#34363A);--yellow:light-dark(#FFD64A,#F2C93B);--on-yellow:light-dark(#2A2200,#231C00);--dark:light-dark(#222325,#ECECEC);--on-dark:light-dark(#F4F4F4,#151516);--tint:light-dark(#E8E8E4,#26282B)}
@@ -93,14 +93,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--yellow);outline-off
   <div class="top">
     <div>
       <h1>Jornada da semana no Mesa POI</h1>
-      <p class="lead">O caminho de quem usa o sistema, da montagem da edição até a semana seguinte, nas áreas Planejamento, Reunião e Relatórios. Siga passo a passo ou toque em qualquer etapa do mapa.</p>
+      <p class="lead">O caminho de quem usa o sistema, da montagem automática pelo ERP até a semana seguinte, nas áreas Planejamento, Reunião e Relatórios. Siga passo a passo ou toque em qualquer etapa do mapa.</p>
     </div>
     <div class="who">
       <span>Seguir o caminho de</span>
       <div class="seg" role="group" aria-label="Seguir o caminho de">
         <button type="button" data-p="all">Todos</button>
         <button type="button" data-p="d">Diretor</button>
-        <button type="button" data-p="c">Controladoria</button>
+        <button type="button" data-p="c">Sistema</button>
       </div>
     </div>
   </div>
@@ -108,14 +108,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--yellow);outline-off
   <section class="step" id="step" aria-live="polite"></section>
 
   <div class="map" id="map"></div>
-  <p class="loop">↻ Depois da etapa 5, a Controladoria monta a próxima edição e o ciclo recomeça.</p>
+  <p class="loop">↻ Depois da etapa 5, o sistema puxa a próxima semana do ERP e o ciclo recomeça.</p>
   <div class="legend">
-    <span><i class="dot c"></i>Controladoria</span>
+    <span><i class="dot c"></i>Sistema (ERP)</span>
     <span><i class="dot d"></i>Diretor</span>
     <span><i class="dot m"></i>Diretoria na mesa</span>
     <span>Os números entre parênteses nos botões de "Onde" são os da EAP.</span>
   </div>
-  <p class="note">Fluxo baseado no protótipo atual. Os números do protótipo são fictícios. A reunião é presencial às terças, conduzida pelo Rodrigo; a Controladoria não participa. A última peça pode chegar na manhã da própria reunião.</p>
+  <p class="note">Fluxo baseado no protótipo atual. Os números do protótipo são fictícios. A reunião é presencial às terças, conduzida pelo Rodrigo. Os dados vêm do ERP; a fotografia fecha na segunda às 18h.</p>
 </div>
 </div>
 
@@ -123,11 +123,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--yellow);outline-off
 {
 const EAP="https://claude.ai/artifact/3JAx52Y9Vop7CYxWgS3K6k";
 const STG=[["Montagem","Antes da reunião"],["Planejamento","Até terça de manhã"],["Reunião","Terça, com a diretoria"],["Encerramento","Fim da reunião"],["Semana seguinte","Até a próxima terça"]];
-const LN={c:"Controladoria",d:"Diretor",m:"Diretoria na mesa"};
+const LN={c:"Sistema (ERP)",d:"Diretor",m:"Diretoria na mesa"};
 const S=[
-{s:0,l:"c",t:"Recebe as peças",x:"Os relatórios chegam do sistema, do RH, do Comercial e do Financeiro. O sistema mostra o que já chegou e o que falta.",w:[[1,"Planejamento › Edição da semana"]]},
-{s:0,l:"c",t:"Confere os dados",x:"A IA aponta erros de dado. A Controladoria marca como conferido, corrige ou explica, e compara o Mapa Diário com o POI. Surpresas do negócio ficam para os diretores justificarem.",w:[[1,"Edição › Conferir erros de dado"]]},
-{s:0,l:"c",t:"Monta e publica a edição",x:"Escolhe e ordena as peças, define o que cada diretor recebe e publica. Se uma peça chega depois, marca como recebida e publica de novo. A Controladoria não participa da reunião.",w:[[1,"Edição › Publicar"]]},
+{s:0,l:"c",t:"Puxa os dados do ERP",x:"As áreas lançam no ERP, inclusive o RH. A plataforma puxa tudo por API e monta sozinha o jogo de cada diretor, conforme os Acessos do admin.",w:[[7,"Configuração › Acessos"]]},
+{s:0,l:"c",t:"Confere e avisa",x:"Compara o Mapa Diário com o POI. Possível erro de dado vira aviso para a área dona da fonte; fonte atrasada também. Surpresas do negócio ficam para os diretores justificarem.",w:[[7,"Configuração › Fontes do ERP"]]},
+{s:0,l:"c",t:"Fecha a fotografia",x:"Na segunda às 18h, o sistema fecha os números da semana. A reunião usa essa fotografia; fonte atrasada segue com o último dado, marcado como desatualizado.",w:[[8,"Ver situação das fontes"]]},
 {s:1,l:"d",t:"Abre o Planejamento",x:"Vê o seu jogo completo, com cada relatório que recebe na semana. Só ele vê esta página.",w:[[1,"Planejamento › Seu jogo completo"]]},
 {s:1,l:"d",t:"Confere e justifica",x:"Na Conferência de dados, a IA mostra o que está fora do normal. O diretor escreve a justificativa, que vai junto para a reunião, e pode ver o dado na tabela.",w:[[1,"Planejamento › Conferência de dados"],[3,"Relatórios › Dados sinalizados"]]},
 {s:1,l:"d",t:"Escolhe os cards sugeridos",x:"A IA analisa cada página do jogo e sugere cards. Ele leva à reunião os que importam, com o porquê, e descarta o resto.",w:[[1,"Planejamento › Sugeridos pela IA"]]},
@@ -141,11 +141,11 @@ const S=[
 {s:2,l:"m",t:"Anotam combinados e pendências",x:"Escrevendo ou gravando a conversa. A IA separa o que é combinado e o que é pendência, cada um com responsável. Pendência não tem prazo.",w:[[2,"Reunião › Anotar"]]},
 {s:3,l:"d",t:"Quem conduz encerra",x:"Rodrigo toca em Encerrar e gerar a ata. A IA escreve a ata completa: resumo, números, combinados, pendências, destaques e pautas.",w:[[2,"Reunião › Encerrar a reunião"]]},
 {s:3,l:"d",t:"Confere e envia a ata",x:"Rodrigo confere, ajusta o resumo e toca em Encerrar reunião e enviar ata. Ela vai para os e-mails do cadastro, sem escolher ninguém.",w:[[2,"Reunião › Encerrar a reunião"],[7,"Configuração da IA › Modelo da ata"]]},
-{s:3,l:"c",t:"Recebe a ata",x:"A Controladoria, que não esteve na reunião, recebe a ata por e-mail e vê em Semanas anteriores.",w:[[2,"Reunião › Semanas anteriores"]]},
+{s:3,l:"c",t:"Envia a ata",x:"Quando o Rodrigo encerra, o sistema manda a ata completa para os e-mails do cadastro e guarda em Semanas anteriores.",w:[[2,"Reunião › Semanas anteriores"]]},
 {s:4,l:"d",t:"Cumpre e marca como feito",x:"O que ficou em seu nome aparece em Da reunião anterior, no Planejamento. Ele resolve e marca como feito.",w:[[1,"Planejamento › Da reunião anterior"]]},
 {s:4,l:"m",t:"Acompanham os combinados",x:"Um combinado ligado a um indicador mostra o valor no dia e o de agora. O que ficou aberto volta na reunião seguinte.",w:[[2,"Reunião › Anotar"]]},
 {s:4,l:"d",t:"Consulta o histórico",x:"O seletor de semana abre as semanas passadas, e a busca encontra o que foi falado e combinado.",w:[[8,"Seletor de semana"],[4,"Buscar"]]},
-{s:4,l:"c",t:"Começa a nova edição",x:"As peças da nova semana começam a chegar e o ciclo volta para a montagem.",w:[[1,"Planejamento › Edição da semana"]]}
+{s:4,l:"c",t:"Puxa a nova semana",x:"As áreas lançam a nova semana no ERP, o sistema puxa e o ciclo volta para a montagem.",w:[[7,"Configuração › Fontes do ERP"]]}
 ];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 let P="all",cur=0;
@@ -165,7 +165,7 @@ const render=()=>{
       <h2>${esc(x.t)}</h2><p>${esc(x.x)}</p>
       <div class="where"><b>Onde</b>${x.w.map(([n,l])=>`<a class="chip" href="${EAP}#b${n}">(${n}) ${esc(l)}</a>`).join("")}</div>
       <div class="next">${nx?`Depois: ${esc(nx.t)} (${esc(LN[nx.l])})`:"Fim da semana. O ciclo recomeça na montagem."}</div></div></div></div>
-    <div class="nav"><button type="button" id="prev" ${k===0?"disabled":""}>Anterior</button><span class="smeta">${k+1} de ${p.length}${P==="all"?"":P==="d"?" do diretor":" da Controladoria"}</span><button type="button" class="go" id="nextb">${k===p.length-1?"Recomeçar":"Próximo"}</button></div>
+    <div class="nav"><button type="button" id="prev" ${k===0?"disabled":""}>Anterior</button><span class="smeta">${k+1} de ${p.length}${P==="all"?"":P==="d"?" do diretor":" do sistema"}</span><button type="button" class="go" id="nextb">${k===p.length-1?"Recomeçar":"Próximo"}</button></div>
     <div class="prog" aria-hidden="true">${per.map(v=>`<i><b style="--w:${Math.round(v*100)}%"></b></i>`).join("")}</div>`;
   map.querySelectorAll(".box").forEach(b=>{const i=+b.dataset.i;b.classList.toggle("on",i===cur);b.classList.toggle("dim",!vis(i));b.classList.toggle("done",vis(i)&&p.indexOf(i)<k);b.setAttribute("aria-current",i===cur?"step":"false")});
   map.querySelectorAll(".stg").forEach(s=>s.classList.toggle("on",+s.dataset.s===x.s));
