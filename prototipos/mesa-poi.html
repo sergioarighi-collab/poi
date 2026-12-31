@@ -542,9 +542,10 @@ tr.hlrow td{background:color-mix(in srgb,var(--yellow) 45%,transparent)}
 /* ask dock */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));padding-top:14px;background:linear-gradient(to top,var(--bg2) 62%,transparent)}
 .dock .wrap{display:flex;flex-direction:column;gap:8px}
-.cestabar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--dark);color:var(--on-dark);border-radius:16px;padding:8px 10px 8px 14px;font-size:.86rem;align-self:flex-start;max-width:100%}
-.cestabar svg{width:16px;height:16px;flex:none}.cestabar .ct{display:inline-flex;gap:8px;align-items:center;min-width:0}
-.cestabar .act{background:var(--yellow);color:var(--on-yellow)}.cestabar .linkbtn{color:var(--on-dark);opacity:.8}
+.cestabar{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;background:var(--solid);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.06);border-radius:14px;padding:6px 8px 6px 12px;font-size:.8rem;align-self:flex-end;max-width:100%}
+.cestabar svg{width:14px;height:14px;flex:none;color:var(--muted)}.cestabar .ct{display:inline-flex;gap:6px;align-items:center;min-width:0}
+.cestabar .act{background:var(--yellow);color:var(--on-yellow);padding:5px 12px;font-size:.78rem}.cestabar .linkbtn{color:var(--muted);font-size:.78rem}
+@media (max-width:560px){.cestabar{align-self:stretch}}
 .cestabar.pulse{animation:cpulse .9s ease}@keyframes cpulse{0%{transform:scale(1)}30%{transform:scale(1.05);box-shadow:0 0 0 6px color-mix(in srgb,var(--yellow) 45%,transparent)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.cestabar.pulse{animation:none}}
 .sugs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
