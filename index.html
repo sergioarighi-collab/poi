@@ -107,7 +107,14 @@ svg{width:1em;height:1em;flex:none}
 .arqbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;background:var(--surface);box-shadow:var(--shadow);border-radius:20px;padding:8px 8px 8px 16px;margin:-6px 0 18px;font-size:.86rem}
 .arqbar .act{background:var(--yellow);color:var(--on-yellow)}
 @media (max-width:560px){.weeknav h1{font-size:1.45rem;flex:1 1 0;min-width:0}.weeknav{gap:8px}.wkbtn{width:36px;height:36px}}
-.herorow{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:18px 40px;align-items:start}
+.herol{min-width:0}
+.herorow{display:flex;flex-direction:column;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px 18px}
+.herorow .meters{flex:none;max-width:none;gap:8px}.herorow .mbar{height:26px}.herorow .meter .mlabel{font-size:.74rem;margin-bottom:4px}
+.herorow .stats{gap:12px;justify-content:space-between;flex-wrap:nowrap;border-top:1px solid var(--line);padding-top:12px}
+.herorow .stat .n{font-size:1.7rem}.herorow .stat .l{font-size:.72rem}
+@media (max-width:900px){.hero{grid-template-columns:1fr}}
+@media (max-width:560px){.herorow .meter .mlabel{flex-direction:column;gap:1px}.herorow .meter .mlabel span:last-child{font-size:.7rem}}
 .meters{display:flex;flex-direction:column;gap:10px;flex:1 1 420px;min-width:0;max-width:640px}
 .meter .mlabel{font-size:.8rem;color:var(--muted);margin-bottom:5px;display:flex;justify-content:space-between;gap:10px}
 .mbar{display:flex;height:34px;gap:4px}
@@ -592,6 +599,7 @@ tr.hlrow td{background:color-mix(in srgb,var(--yellow) 45%,transparent)}
 </header>
 
 <section class="hero wrap" id="hero" aria-label="Resumo">
+  <div class="herol">
   <div class="weeknav">
     <button type="button" class="round wkbtn" id="wk-prev" aria-label="Semana anterior"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <h1 id="wk-title">Semana de 19 a 25 de outubro</h1>
@@ -601,7 +609,8 @@ tr.hlrow td{background:color-mix(in srgb,var(--yellow) 45%,transparent)}
   <div class="wkdots" id="wk-dots" role="group" aria-label="Semanas de outubro"></div>
   <p class="pubstamp" id="pubstamp"></p>
   <div class="arqbar" id="arqbar" hidden><span id="arq-txt"></span><button type="button" class="act" id="arq-back">Voltar para a semana em pauta</button></div>
-  <div class="herorow">
+  </div>
+  <div class="herorow" aria-label="Números do mês e da semana">
     <div class="meters" id="meters"></div>
     <div class="stats" id="stats"></div>
   </div>
