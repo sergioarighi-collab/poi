@@ -1050,7 +1050,15 @@ const SEED={user:"Rodrigo",online:true,queue:[],scale:1,marked:{},edits:{},notes
 let S; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 S=S&&S.outs?Object.assign(structuredClone(SEED),S):structuredClone(SEED);
 if(!USUARIOS.includes(S.user))S.user="Rodrigo";
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let DEV;try{DEV=localStorage.getItem("mesa-poi-dev")||Math.random().toString(36).slice(2);localStorage.setItem("mesa-poi-dev",DEV)}catch(e){DEV="x"}
+let PESS_T=null,PESS_SUB=null;
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{S.meuAt=Date.now();saveLocal();if(typeof LIVE!=="undefined"&&LIVE.db&&LIVE.me){clearTimeout(PESS_T);PESS_T=setTimeout(()=>{LIVE.db.doc(`${P}/pessoal/${LIVE.me}`).set({meu:plain(S.meu||{}),pins:null,at:S.meuAt,dev:DEV}).catch(()=>{})},600)}};
+function ouvirPessoal(){if(PESS_SUB||!LIVE.db||!LIVE.me)return;let primeiro=true;
+  PESS_SUB=LIVE.db.doc(`${P}/pessoal/${LIVE.me}`).onSnapshot(d=>{const x=d.exists?d.data():null;
+    if(x&&x.dev!==DEV&&(x.at||0)>(S.meuAt||0)){S.meu=x.meu||{};S.meuAt=x.at;saveLocal();renderAll();setHint("Seu Planejamento foi atualizado com o que você fez em outro aparelho.")}
+    else if(primeiro&&(!x||(S.meuAt||0)>(x.at||0))&&S.meu)save();
+    primeiro=false},()=>{})}
 const plain=o=>JSON.parse(JSON.stringify(o));
 const CFG0={variacao:30,previsto:80,maxFlags:3,maxSug:3,contexto:"",ata:{numeros:true,destaques:true,pautas:true},ataTom:"completa"};
 const iacfg=()=>{const c=S.cfg||{};return{...CFG0,...c,ata:{...CFG0.ata,...(c.ata||{})}}};
@@ -1400,7 +1408,7 @@ function levarCard(c,just,origem){
   m.shared=true;
   if(origem==="montado")m.rasc=m.rasc.filter(r=>r.id!==c.id);if(origem==="montado-direto")origem="montado";
   m.pauta.at(-1).origem=origem;
-  save();syncPauta();JUSTOPEN=null;renderMine();renderOuts();setHint("Card levado à reunião: está na sua pauta e em Reunião › Pautas dos diretores.");renderPautaAviso();
+  save();syncPauta();JUSTOPEN=null;renderMine();renderOuts();renderPautaAviso();const pid=m.pauta.at(-1).id;document.getElementById("hint").innerHTML=`Card levado à reunião: está na sua pauta e em Reunião › Pautas dos diretores. <button type="button" class="linkbtn" data-desfazer="${esc(pid)}">Desfazer</button>`;
 }
 function renderPlan(){
   const el=document.getElementById("plan-cards");if(!el)return;
@@ -1424,7 +1432,7 @@ function renderPlan(){
       <button type="button" class="linkbtn" data-src="${esc(f.card)}">Ver na tabela →</button></div>`}).join("")}</div>`:"";
 }
 function pautaCardHTML(p,i,n){
-  return`<div class="item pcitem" data-pauta="${esc(p.id)}"><span class="ord">${i+1}</span><div class="pcwrap">${pcardHTML(p.card,`<button type="button" class="round" data-pmv="-1" data-pid="${esc(p.id)}" aria-label="Subir" ${i===0?"disabled":""}>↑</button><button type="button" class="round" data-pmv="1" data-pid="${esc(p.id)}" aria-label="Descer" ${i===n-1?"disabled":""}>↓</button><button type="button" class="levar" data-tirarpauta="${esc(p.id)}">Tirar da pauta</button>`,{cls:"mini",just:p.just,badge:p.origem==="ia"?"Sugerido pela IA":p.origem==="pergunta"?"Da sua pergunta":"Card seu"})}</div></div>`;
+  return`<div class="item pcitem" data-pauta="${esc(p.id)}"><span class="ord">${i+1}</span><div class="pcwrap">${pcardHTML(p.card,`<button type="button" class="round" data-pmv="-1" data-pid="${esc(p.id)}" aria-label="Subir" ${i===0?"disabled":""}>↑</button><button type="button" class="round" data-pmv="1" data-pid="${esc(p.id)}" aria-label="Descer" ${i===n-1?"disabled":""}>↓</button><button type="button" class="levar" data-pobs="${esc(p.id)}">${p.just?"Editar observação":"+ Observação"}</button><button type="button" class="levar" data-tirarpauta="${esc(p.id)}">Tirar da pauta</button>${OBSOPEN===p.id?`<form class="justform" data-obsform="${esc(p.id)}"><label for="obs-${esc(p.id)}">Observação <span class="meta2">(opcional): por que levar este card</span></label><textarea id="obs-${esc(p.id)}" rows="2" placeholder="Ex.: quero decidir se mantemos a meta de Igrejinha">${esc(p.just||"")}</textarea><div class="pcacts"><button class="act on">Salvar</button><button type="button" class="act" data-obscancel>Cancelar</button></div></form>`:""}`,{cls:"mini",just:OBSOPEN===p.id?"":p.just,badge:p.origem==="ia"?"Sugerido pela IA":p.origem==="pergunta"?"Da sua pergunta":"Card seu"})}</div></div>`;
 }
 /* montar card */
 function montarHTML(){
@@ -1470,10 +1478,16 @@ function cardDeLinhas(sel){
     ev:pc.every(x=>x.p)?{cap:[sel.cols.find(c=>c.includes("previsto"))||"%",""],rows:pc.map(x=>({l:x.l,v:toN(x.p),t:toneP(toN(x.p)),txt:x.p}))}:null,
     src:{rel:sel.rel,sec:sel.sec,l:`${REL.find(r=>r[0]===sel.rel)[1]} › ${sel.tabela}`,rows:sel.rows.map(r=>r.l)}};
 }
+let OBSOPEN=null;
+function tirarDaPauta(pid,desfeito){const m=mp(),p=m.pauta.find(x=>x.id===pid);if(!p)return;m.pauta=m.pauta.filter(x=>x!==p);
+  if(p.origem==="ia")delete m.sug[p.ref];else if(p.origem==="montado")m.rasc.unshift({...p.card,id:p.ref});
+  save();syncPauta();renderMine();renderOuts();renderPautaAviso();setHint(desfeito?"Desfeito: o card saiu da pauta.":p.origem==="ia"?"O card voltou para as sugestões.":p.origem==="montado"?"O card voltou para os seus rascunhos.":"Card tirado da pauta.")}
 function fase2Click(e){
   const t=e.target,q=sel=>t.closest(sel),stop=()=>{e.stopPropagation();e.preventDefault();return true};
   let b;
-  if(b=q("[data-levarcard]")){JUSTOPEN=b.dataset.levarcard;renderMine();setTimeout(()=>document.getElementById("just-"+JUSTOPEN)?.focus(),0);return stop()}
+  if(b=q("[data-levarcard]")){const c=CARDREG[b.dataset.levarcard];if(c)levarCard(c,"",c.sug?"ia":"montado");return stop()}
+  if(b=q("[data-pobs]")){OBSOPEN=b.dataset.pobs;renderMine();setTimeout(()=>document.getElementById("obs-"+OBSOPEN)?.focus(),0);return stop()}
+  if(b=q("[data-obscancel]")){OBSOPEN=null;renderMine();return stop()}
   if(q("[data-justcancel]")){JUSTOPEN=null;renderMine();return stop()}
   if(b=q("[data-descartar]")){mp().sug[b.dataset.descartar]="descartado";save();renderMine();setHint("Sugestão descartada. Dá para trazer de volta no fim da lista.");return stop()}
   if(q("[data-restaurar]")){const m=mp();for(const k in m.sug)if(m.sug[k]==="descartado")delete m.sug[k];save();renderMine();return stop()}
@@ -1481,9 +1495,7 @@ function fase2Click(e){
   if(q("#montar")){abrirMontar();return stop()}
   if(b=q("[data-delrasc]")){const m=mp();m.rasc=m.rasc.filter(r=>r.id!==b.dataset.delrasc);save();renderMine();return stop()}
   if(b=q("[data-pmv]")){const m=meu(),i=m.pauta.findIndex(p=>p.id===b.dataset.pid),j=i+(+b.dataset.pmv);if(i<0||j<0||j>=m.pauta.length)return stop();[m.pauta[i],m.pauta[j]]=[m.pauta[j],m.pauta[i]];save();syncPauta();renderMine();renderOuts();return stop()}
-  if(b=q("[data-tirarpauta]")){const m=mp(),p=m.pauta.find(x=>x.id===b.dataset.tirarpauta);if(!p)return stop();m.pauta=m.pauta.filter(x=>x!==p);
-    if(p.origem==="ia")delete m.sug[p.ref];else if(p.origem==="montado")m.rasc.unshift({...p.card,id:p.ref});
-    save();syncPauta();renderMine();renderOuts();setHint(p.origem==="ia"?"O card voltou para as sugestões.":p.origem==="montado"?"O card voltou para os seus rascunhos.":"Card tirado da pauta.");return stop()}
+  if(b=q("[data-tirarpauta]")){tirarDaPauta(b.dataset.tirarpauta);return stop()}
   if(q("[data-mclose]")){MONT=null;OPEN=null;renderDrawer();return stop()}
   if(b=q("[data-mmodo]")){MONT={modo:b.dataset.mmodo};renderDrawer();return stop()}
   if(b=q("[data-mq]")){montarConversa(b.dataset.mq);return stop()}
@@ -1510,6 +1522,7 @@ function fase2Click(e){
 }
 function fase2Submit(e){
   const f=e.target;
+  if(f.matches("[data-obsform]")){e.preventDefault();e.stopPropagation();const m=mp(),p=m.pauta.find(x=>x.id===f.dataset.obsform);if(p){p.just=f.querySelector("textarea").value.trim();OBSOPEN=null;save();syncPauta();renderMine();setHint(p.just?"Observação salva. Ela vai junto com o card para a reunião.":"Observação apagada.")}return}
   if(f.matches("[data-justform]")){e.preventDefault();e.stopPropagation();const id=f.dataset.justform,c=CARDREG[id];if(!c)return;levarCard(c,f.querySelector("textarea").value.trim(),c.sug?"ia":"montado");return}
   if(f.matches("[data-jflag]")){e.preventDefault();e.stopPropagation();const v=f.querySelector("input").value.trim();if(!v)return;actFlag(f.dataset.jflag,"justificado",v);setHint("Justificativa registrada. Ela vai junto com o card para a reunião.");return}
   if(f.id==="m-conv"){e.preventDefault();e.stopPropagation();montarConversa(document.getElementById("m-q").value);return}
@@ -2564,7 +2577,7 @@ function admClick(e){
 }
 document.querySelector('[data-pane="minha"]').addEventListener("click",admClick);
 document.querySelector('[data-pane="config"]').addEventListener("click",admClick);
-document.addEventListener("click",e=>{const sg=e.target.closest("[data-sub-go]");if(sg){document.querySelector(`#reu-sub [data-sub="${sg.dataset.subGo}"]`)?.click();return}if(e.target.closest("[data-fontes]")){OPEN="__fontes";renderDrawer();return}if(e.target.closest("[data-fclose]")){closeCard()}});
+document.addEventListener("click",e=>{const dz=e.target.closest("[data-desfazer]");if(dz){tirarDaPauta(dz.dataset.desfazer,true);return}const sg=e.target.closest("[data-sub-go]");if(sg){document.querySelector(`#reu-sub [data-sub="${sg.dataset.subGo}"]`)?.click();return}if(e.target.closest("[data-fontes]")){OPEN="__fontes";renderDrawer();return}if(e.target.closest("[data-fclose]")){closeCard()}});
 document.getElementById("drawer").addEventListener("click",e=>{const v=e.target.closest("[data-vis]");if(!v)return;NOTEVIS=v.dataset.vis;const inp=document.getElementById("note-in"),keep=inp?.value||"";renderDrawer();const n=document.getElementById("note-in");if(n){n.value=keep;n.focus()}});
 document.getElementById("pres-toggle").addEventListener("click",()=>{S.presenting=!S.presenting;save();renderAll();setHint(S.presenting?"Sua tela está na Mesa: anotações pessoais e o Meu jogo estão ocultos.":"Você saiu da Mesa. Sua tela voltou a ser só sua.")});
 document.getElementById("pres-off").addEventListener("click",()=>{S.presenting=false;save();renderAll();setHint("Você saiu da Mesa. Sua tela voltou a ser só sua.")});
@@ -2676,7 +2689,7 @@ renderAll();setTab(TAB);
   const [s,db,u,room,d]=await Promise.all(["sample","db","user","room","dictation"].map(n=>claude.use(n).catch(()=>null)));
   if(s){sample=s;const l=await s.limits().catch(()=>null);toolsOK=!!l?.tools;setHint("Pergunte qualquer coisa. A IA consulta o sistema com as permissões do papel escolhido.")}
   if(u){LIVE.user=u;LIVE.me=await u.id()}
-  if(db&&LIVE.me)LIVE.db=db;
+  if(db&&LIVE.me){LIVE.db=db;ouvirPessoal()}
   if(room){LIVE.room=room;room.onPeers(ch=>{LIVE.peers=ch.peers;if(live())sched()},()=>{})}
   if(S.liveOn&&LIVE.db)enterLive();
   if(d){

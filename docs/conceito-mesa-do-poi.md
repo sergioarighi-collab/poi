@@ -22,6 +22,8 @@ Decisões tomadas com a diretoria do projeto:
 - **Fonte atrasada:** a plataforma avisa a área responsável e a reunião segue com o último dado, marcado como **desatualizado**. A situação de cada fonte aparece para todos ("Ver situação das fontes") e, completa, no admin em **Fontes do ERP**.
 - Quem conduz a reunião é **sempre o Rodrigo**.
 - Os diretores montam os próprios cards a partir do que a IA gera. Os cards vão à reunião **sem validação**.
+- **Levar à reunião é um toque só**, com "Desfazer" logo em seguida. A observação ("por que levar") é opcional e se escreve depois, no próprio card da pauta.
+- **O Planejamento acompanha a pessoa, não o aparelho.** No protótipo, aberto pelo link do Claude, ele é salvo na conta e aparece no computador e no tablet. No produto, fica no servidor, ligado ao login de cada diretor.
 - Todo card traz a **tag da tabela** de onde vem o dado e abre aquela parte do relatório.
 - **Card preto = só para você.** O preto marca só as peças ligadas para um único diretor em Acessos. "Onde está a queda" deixou de ser preto e virou card largo.
 - **"Quero falar"**, no canto do card, avisa a mesa que você quer discutir aquele card, e ele entra na ata. Não é favorito: o privado é "Fixar no meu jogo".
