@@ -551,6 +551,11 @@ tr.hlrow td{background:color-mix(in srgb,var(--yellow) 45%,transparent)}
 /* ask dock */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));padding-top:14px;background:linear-gradient(to top,var(--bg2) 62%,transparent)}
 .dock .wrap{display:flex;flex-direction:column;gap:8px}
+.cestabar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--dark);color:var(--on-dark);border-radius:16px;padding:8px 10px 8px 14px;font-size:.86rem;align-self:flex-start;max-width:100%}
+.cestabar svg{width:16px;height:16px;flex:none}.cestabar .ct{display:inline-flex;gap:8px;align-items:center;min-width:0}
+.cestabar .act{background:var(--yellow);color:var(--on-yellow)}.cestabar .linkbtn{color:var(--on-dark);opacity:.8}
+.cestabar.pulse{animation:cpulse .9s ease}@keyframes cpulse{0%{transform:scale(1)}30%{transform:scale(1.05);box-shadow:0 0 0 6px color-mix(in srgb,var(--yellow) 45%,transparent)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.cestabar.pulse{animation:none}}
 .sugs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .sugs button{flex:none;border:0;background:var(--solid);box-shadow:var(--shadow);border-radius:999px;padding:6px 13px;font-size:.82rem}
 .askbox{display:flex;gap:6px;align-items:center;background:var(--solid);border-radius:999px;padding:5px 5px 5px 20px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
@@ -708,6 +713,7 @@ tr.hlrow td{background:color-mix(in srgb,var(--yellow) 45%,transparent)}
 
 <div class="dock">
   <div class="wrap">
+    <div class="cestabar" id="cestabar" role="status" aria-live="polite" hidden></div>
     <div class="sugs" id="sugs"></div>
     <form class="askbox" id="askform" autocomplete="off">
       <input id="ask" type="text" placeholder="Pergunte ou peça: “por que Novo Hamburgo caiu?”, “anota que…”" aria-label="Pergunte à IA">
@@ -1406,6 +1412,10 @@ function pcardHTML(c,actions,opt){
   </article>`;
 }
 function justFormHTML(id){return`<form class="justform" data-justform="${esc(id)}"><label for="just-${esc(id)}">Por que levar este card? <span class="meta2">(opcional). O card só entra na pauta quando você confirmar.</span></label><textarea id="just-${esc(id)}" rows="2" placeholder="Ex.: quero decidir se mantemos a meta de Igrejinha"></textarea><div class="pcacts"><button class="act on">Confirmar e levar</button><button type="button" class="act" data-justcancel>Cancelar</button></div></form>`}
+function renderCesta(pulse){const el=document.getElementById("cestabar");if(!el)return;const c=ehDiretor()&&!presenting()?(mp().cesta||[]):[];
+  el.hidden=!c.length;if(!c.length){el.innerHTML="";return}
+  el.innerHTML=`<span class="ct">${IC.spark}<span><b>${c.length} número${c.length>1?"s":""}</b> guardado${c.length>1?"s":""} para montar um card: ${esc(c.slice(-2).map(n=>n.valor).join(", "))}${c.length>2?"…":""}</span></span><button type="button" class="act" data-cestaopen>Ver e montar card</button><button type="button" class="linkbtn" data-cestaclear>Limpar</button>`;
+  if(pulse){el.classList.remove("pulse");void el.offsetWidth;el.classList.add("pulse")}}
 function renderPautaAviso(){const n=(meu().pauta||[]).filter(x=>x.card).length;
   const b=document.getElementById("n-pautas");if(b){b.hidden=!n;b.textContent=n}
   const el=document.getElementById("pauta-aviso");if(!el)return;
@@ -1455,9 +1465,9 @@ function montarHTML(){
   else if(M.modo==="conversa")body=`<p class="meta2">Diga o que você quer mostrar na reunião. A IA procura os dados no seu jogo e monta o card.</p>
     <form id="m-conv" class="add"><input type="text" id="m-q" placeholder="Ex.: quero mostrar quais filiais ficaram abaixo do previsto" value="${esc(M.q||"")}"><button aria-label="Montar">${IC.spark}</button></form>
     <div class="msugs">${["As filiais abaixo do previsto","A carteira de Teutônia","As marcas com LL negativo","Os afastamentos por motivo"].map(t=>`<button type="button" class="chipbtn" data-mq="${esc(t)}">${esc(t)}</button>`).join("")}</div>${M.busy?`<p class="meta2">A IA está montando o card…</p>`:""}${M.erro?`<p class="meta2">${esc(M.erro)}</p>`:""}`;
-  else if(M.modo==="numeros")body=m.cesta.length?`<p class="meta2">Números que você guardou tocando neles e escolhendo “Usar num card”.</p>
+  else if(M.modo==="numeros")body=m.cesta.length?`<p class="meta2">Números que você guardou tocando neles e escolhendo “Guardar para montar um card”.</p>
     <div class="cesta">${m.cesta.map((n,i)=>`<div class="cn"><span><b>${esc(n.valor)}</b> ${esc(n.label)}</span><span class="meta2">${esc(n.de)}</span><button type="button" class="round" data-cdel="${i}" aria-label="Tirar">${IC.close}</button></div>`).join("")}</div>
-    <div class="dactions"><button type="button" class="act on" data-mnum>Montar card com a IA</button></div>`:`<div class="emptybox">Nenhum número guardado ainda. Toque em qualquer número de um card ou de uma tabela e escolha “Usar num card”.</div>`;
+    <div class="dactions"><button type="button" class="act on" data-mnum>Montar card com a IA</button></div>`:`<div class="emptybox">Nenhum número guardado ainda. Toque em qualquer número de um card ou de uma tabela e escolha “Guardar para montar um card”.</div>`;
   else body=`<p class="meta2">Abra o relatório, toque em “Selecionar linhas” e marque as linhas que quer analisar. A IA monta o card com elas.</p>
     <div class="jschips">${REL.filter(([k])=>relDisp()(k)).map(([k,l])=>`<button type="button" class="jschip" data-msel="${k}">${IC.table}${esc(l)}</button>`).join("")}</div>`;
   return`<div style="display:contents"><div class="thead"><span class="kicker">Montar card para a reunião</span><button type="button" class="round" data-mclose aria-label="Fechar">${IC.close}</button></div>
@@ -1508,7 +1518,7 @@ function fase2Click(e){
   if(q("[data-mclose]")){MONT=null;OPEN=null;renderDrawer();return stop()}
   if(b=q("[data-mmodo]")){MONT={modo:b.dataset.mmodo};renderDrawer();return stop()}
   if(b=q("[data-mq]")){montarConversa(b.dataset.mq);return stop()}
-  if(b=q("[data-cdel]")){mp().cesta.splice(+b.dataset.cdel,1);save();renderDrawer();return stop()}
+  if(b=q("[data-cdel]")){mp().cesta.splice(+b.dataset.cdel,1);save();renderDrawer();renderCesta();return stop()}
   if(q("[data-mnum]")){const ns=mp().cesta,c0=findCard(ns[0].cid)||CARDREG[ns[0].cid];
     MONT={modo:"numeros",card:{id:"r"+uid(),kicker:"Números escolhidos · montado com a IA",tone:"info",sentence:`Para a reunião: ${ns.map(n=>`${n.de}, ${n.valor}${n.label&&n.label!=="na frase"?" "+n.label:""}`).join("; ")}.`,big:ns[0].valor,bigU:ns[0].label,ev:null,chips:[],src:srcOf(c0)}};renderDrawer();return stop()}
   if(b=q("[data-msel]")){MONT=null;OPEN=null;renderDrawer();S.rtab=b.dataset.msel;save();SELMODE=true;SELROWS=[];SRCHL=null;setTab("relatorios");renderRel();setHint("Toque nas linhas que quer analisar e depois em “Montar card com a IA”.");return stop()}
@@ -1524,8 +1534,8 @@ function fase2Click(e){
     const card={id:"r"+uid(),...cardDeLinhas(sel)};SELMODE=false;SELROWS=[];renderRel();abrirMontar({modo:"tabela",card});return stop()}
   if(SELMODE&&(b=q("#rel [data-sec] tbody tr"))&&!b.classList.contains("grp")){const r=lerLinha(b),i=SELROWS.findIndex(x=>x.sec===r.sec&&x.l===r.l);
     if(i>=0)SELROWS.splice(i,1);else{if(SELROWS.length&&SELROWS[0].sec!==r.sec)SELROWS=[];SELROWS.push(r)}renderRel();return stop()}
-  if(q("[data-cesta]")&&NVP){const c=findCard(NVP.key.split(":")[0])||null,m=mp();m.cesta.push({label:NVP.label,valor:NVP.valor,cid:NVP.key.split(":")[0],de:(c?.kicker||"").split(" · ")[0]||"Tabela"});save();closeNV();
-    setHint(`Número guardado para montar um card (${m.cesta.length}). Use em Planejamento › Montar card › Escolhendo números.`);return stop()}
+  if(q("[data-cesta]")&&NVP){const c=findCard(NVP.key.split(":")[0])||null,m=mp();m.cesta.push({label:NVP.label,valor:NVP.valor,cid:NVP.key.split(":")[0],de:(c?.kicker||"").split(" · ")[0]||"Tabela"});save();closeNV();renderCesta(true);
+    setHint(`Número guardado. Ele fica na barra acima da pergunta até você montar o card.`);return stop()}
   if(b=q("[data-paraplan]")){const x=extras().find(e=>e.card?.id===b.dataset.paraplan);if(!x)return stop();abrirMontar({modo:"conversa",origem:"pergunta",card:{...plain(x.card),id:"r"+uid(),kicker:(x.card.kicker||"").replace(" · resposta local","")+" · da sua pergunta",src:srcOf(x.card)}});return stop()}
   return false;
 }
@@ -2244,7 +2254,7 @@ function renderNV(){
   const canDel=n=>n.priv||(live()?n.by===LIVE.me:true);
   el.innerHTML=`<div class="nvhead"><span>${esc(c?.kicker?.split(" · ")[0]||"")} · ${esc(NVP.label)}</span><b>${esc(NVP.valor)}</b></div>
     ${f?`<div class="flagi ${f.tipo}"><b>${f.tipo==="negocio"?"Fora do normal":"⚠ "+esc(FLAG_ST[flagState(f.id).status])}</b><span class="meta2">${esc(f.motivo)}</span></div>`:""}
-    ${ehDiretor()?`<button type="button" class="act cestabtn" data-cesta>${IC.spark}Usar num card</button>`:""}
+    ${ehDiretor()?`<button type="button" class="act cestabtn" data-cesta>${IC.spark}Guardar para montar um card</button>`:""}
     <div class="marks" role="group" aria-label="Marca rápida">${["ok","q","at"].map(k=>`<button type="button" data-mk="${k}" class="mk-${k}"><b>${MARKS[k][0]}</b>${MARKS[k][1]}</button>`).join("")}</div>
     <div class="add"><input type="text" id="nv-in" placeholder="Nota sobre este número (opcional)"><button type="button" data-mk="n" aria-label="Salvar nota">+</button></div>
     <div class="vis" role="group" aria-label="Quem vê"><button type="button" data-nvvis="eu" aria-pressed="${NVVIS==="eu"}">${IC.lock}Só eu</button><button type="button" data-nvvis="mesa" aria-pressed="${NVVIS==="mesa"}">${IC.users}Mesa</button></div>
@@ -2322,7 +2332,7 @@ function applyScale(){
   document.querySelectorAll("[data-scale]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.scale===S.scale)));
 }
 const isEditing=()=>{const a=document.activeElement;return !!a&&(a.isContentEditable||a.tagName==="INPUT"||a.tagName==="TEXTAREA")&&!!a.closest("#drawer,#outs,#mine-pauta,#nvpop")};
-function renderAll(){try{renderPautaAviso()}catch(e){}
+function renderAll(){try{renderPautaAviso();renderCesta()}catch(e){}
   if(isEditing()){LIVE.dirty=true;renderLive();return}
   LIVE.dirty=false;if(NVP)renderNV();renderTV();renderPub();renderPresenting();renderCards();renderRel();renderExtras();renderOuts();renderAtaBanner();renderMine();renderDrawer();renderLive();renderNet();applyScale();if(TAB==="config")renderCfg();
 }
@@ -2586,7 +2596,7 @@ function admClick(e){
 }
 document.querySelector('[data-pane="minha"]').addEventListener("click",admClick);
 document.querySelector('[data-pane="config"]').addEventListener("click",admClick);
-document.addEventListener("click",e=>{const dz=e.target.closest("[data-desfazer]");if(dz){tirarDaPauta(dz.dataset.desfazer,true);return}const sg=e.target.closest("[data-sub-go]");if(sg){document.querySelector(`#reu-sub [data-sub="${sg.dataset.subGo}"]`)?.click();return}if(e.target.closest("[data-fontes]")){OPEN="__fontes";renderDrawer();return}if(e.target.closest("[data-fclose]")){closeCard()}});
+document.addEventListener("click",e=>{if(e.target.closest("[data-cestaopen]")){abrirMontar({modo:"numeros"});return}if(e.target.closest("[data-cestaclear]")){mp().cesta=[];save();renderCesta();renderDrawer();setHint("Números guardados apagados.");return}const dz=e.target.closest("[data-desfazer]");if(dz){tirarDaPauta(dz.dataset.desfazer,true);return}const sg=e.target.closest("[data-sub-go]");if(sg){document.querySelector(`#reu-sub [data-sub="${sg.dataset.subGo}"]`)?.click();return}if(e.target.closest("[data-fontes]")){OPEN="__fontes";renderDrawer();return}if(e.target.closest("[data-fclose]")){closeCard()}});
 document.getElementById("drawer").addEventListener("click",e=>{const v=e.target.closest("[data-vis]");if(!v)return;NOTEVIS=v.dataset.vis;const inp=document.getElementById("note-in"),keep=inp?.value||"";renderDrawer();const n=document.getElementById("note-in");if(n){n.value=keep;n.focus()}});
 document.getElementById("pres-toggle").addEventListener("click",()=>{S.presenting=!S.presenting;save();renderAll();setHint(S.presenting?"Sua tela está na Mesa: anotações pessoais e o Meu jogo estão ocultos.":"Você saiu da Mesa. Sua tela voltou a ser só sua.")});
 document.getElementById("pres-off").addEventListener("click",()=>{S.presenting=false;save();renderAll();setHint("Você saiu da Mesa. Sua tela voltou a ser só sua.")});
