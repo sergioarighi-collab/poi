@@ -445,9 +445,10 @@ table.rt{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeri
 .cesta{display:grid;gap:6px;margin:8px 0}
 .cn{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:.88rem}
 .cestabtn{width:100%;margin:8px 0 4px}
+.empresa-ro{background:var(--track);border-color:transparent}.empresa-ro h3{display:flex;gap:6px;align-items:center}.empresa-ro h3 svg{width:15px;height:15px}.empresa-ro .fixas li{gap:0}
 .versbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px;font-size:.8rem}.versbar .vl{color:var(--muted)}.versbar .seg button{padding:5px 14px;font-size:.8rem}
 .enx-on{display:none!important}body.enx .enx-on{display:block!important}body.enx .enx-off{display:none!important}
-body.enx [data-act="pin"],body.enx #nvpop .marks,body.enx #discover,body.enx #rec,body.enx .levarx,body.enx [data-selon],body.enx [data-mmodo="tabela"],body.enx [data-cfgtab="pessoal"],body.enx [data-opencfg],body.enx .dblock.aposta{display:none!important}
+body.enx [data-act="pin"],body.enx #nvpop .marks,body.enx #discover,body.enx #rec,body.enx .levarx,body.enx [data-selon],body.enx [data-mmodo="tabela"],body.enx .dblock.aposta{display:none!important}
 body.enx #mine-stats,body.enx #jogo-strip,body.enx #mine-cards,body.enx [data-pane="minha"]>.sechead[data-normal]:not(.enx-off),body.enx #perg-wrap{display:none!important}
 body.enx.enxmaison #jogo-strip,body.enx.enxmaison #perg-wrap{display:block!important}body.enx.enxmaison #mine-cards{display:grid!important}body.enx.enxmaison [data-pane="minha"]>.sechead[data-normal]:not(.enx-off){display:flex!important}
 .enxsteps{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px 18px;margin:0 0 22px}
@@ -597,6 +598,7 @@ tr.hlrow td{background:color-mix(in srgb,var(--yellow) 45%,transparent)}
       <div class="cfg" id="cfg" hidden>
         <div><label for="user">Papel (define o que a IA pode mostrar)</label><select id="user"></select></div>
         <div><span class="lbl">Conexão</span><div class="seg" role="group" aria-label="Conexão"><button type="button" id="net-on">Online</button><button type="button" id="net-off">Sem internet</button></div></div>
+        <div data-dironly><span class="lbl">Sua IA</span><div class="seg"><button type="button" data-opencfg>Ajustar a IA</button></div></div>
         <div><span class="lbl">Administração</span><div class="seg"><button type="button" id="iabtn">Configuração (admin)</button></div></div>
         <div><span class="lbl">Tela da sala</span><div class="seg"><button type="button" id="tvbtn">Abrir a Mesa na TV</button></div></div>
         <div><span class="lbl">Na reunião</span><div class="seg"><button type="button" id="pres-toggle" aria-pressed="false">Levar minha tela à Mesa</button></div></div>
@@ -1465,7 +1467,7 @@ function renderPlan(){
   if(SUGF!=="tudo"&&!pages.some(([k])=>k===SUGF))SUGF="tudo";
   const shown=vis.filter(s=>SUGF==="tudo"||s.page===SUGF);
   const acts=s=>JUSTOPEN===s.id?justFormHTML(s.id):`<button type="button" class="act on" data-levarcard="${esc(s.id)}">Levar à reunião</button><button type="button" class="act" data-descartar="${esc(s.id)}">Descartar</button>`;
-  el.innerHTML=`<div class="sechead"><div><h2>Direcionar a pauta</h2><p>A IA analisou cada página do seu jogo e sugere cards. Leve à reunião o que importa, descarte o resto ou monte o seu.</p></div><div class="colbtns"><button type="button" class="linkbtn" data-opencfg>Ajustar a IA para você</button><button type="button" class="btn" id="montar">${IC.spark}Montar card</button></div></div>
+  el.innerHTML=`<div class="sechead"><div><h2>Direcionar a pauta</h2><p>A IA analisou cada página do seu jogo e sugere cards. Leve à reunião o que importa, descarte o resto ou monte o seu.</p></div><div class="colbtns"><button type="button" class="linkbtn" data-opencfg>${S.enx?"Sugestões não ajudam? Ajuste a IA":"Ajustar a IA para você"}</button><button type="button" class="btn" id="montar">${IC.spark}Montar card</button></div></div>
     ${m.rasc.length?`<h3 class="plh">Seus rascunhos</h3><div class="pgrid">${m.rasc.map(r=>pcardHTML(r,JUSTOPEN===r.id?justFormHTML(r.id):`<button type="button" class="act on" data-levarcard="${esc(r.id)}">Levar à reunião</button><button type="button" class="act" data-delrasc="${esc(r.id)}">Apagar</button>`,{badge:"Rascunho seu"})).join("")}</div>`:""}
     <h3 class="plh">Sugeridos pela IA <span class="meta2">${vis.length} de ${all.length}</span></h3>
     ${pages.length>1?`<div class="fchips" role="group" aria-label="Página do relatório"><button type="button" data-sugf="tudo" aria-pressed="${SUGF==="tudo"}">Todas · ${vis.length}</button>${pages.map(([k,l])=>`<button type="button" data-sugf="${k}" aria-pressed="${SUGF===k}">${esc(l)} · ${vis.filter(s=>s.page===k).length}</button>`).join("")}</div>`:""}
@@ -2117,7 +2119,11 @@ function cfgHTML(){
   <div class="pcacts"><button type="button" class="act" data-cfgreset>Voltar ao padrão</button></div>`;
   if(!ehDiretor())return`<div class="emptybox">As preferências pessoais são dos diretores. Troque o papel para um diretor para ver.</div>`;
   const p=pref(),pages=PAGS.filter(([k])=>sugestoesTodas().some(x=>x.page===k));
+  const ctx=(c.contexto||"").trim();
   return`${cfgPreview()}<div class="cfggrid">
+    <div class="cfgbox wide empresa-ro"><h3>${IC.lock} O que a empresa definiu</h3><p class="meta2">Vale para todos os diretores. Quem muda é o admin, em Configuração (admin) › Regras da IA.</p>
+      <ul class="fixas"><li><span>Até <b>${c.maxSug}</b> sugestões por página do relatório</span></li><li><span>Fora do normal quando a filial varia mais de <b>${c.variacao}%</b></span></li><li><span>“Abaixo do previsto” quando fica abaixo de <b>${c.previsto}%</b></span></li>${ctx?`<li><span>Contexto: ${esc(ctx)}</span></li>`:""}</ul></div>
+    <div class="cfgbox wide"><h3>Seu foco</h3><p class="meta2">Só para você. A IA ajusta as suas sugestões e respostas a partir daqui.</p></div>
     <div class="cfgbox"><h3>Como a IA responde para você</h3><div class="seg" role="group" aria-label="Estilo"><button type="button" data-pref="estilo" data-v="curta" aria-pressed="${p.estilo==="curta"}">Bem curta</button><button type="button" data-pref="estilo" data-v="detalhada" aria-pressed="${p.estilo==="detalhada"}">Com mais detalhe</button></div></div>
     <div class="cfgbox"><h3>Sugestões por página</h3><p class="meta2">A empresa usa ${c.maxSug}. Você pode pedir menos.</p><div class="seg" role="group" aria-label="Sugestões por página">${[null,1,2,3].filter(n=>n===null||n<=c.maxSug).map(n=>`<button type="button" data-pref="sugPorPagina" data-v="${n??""}" aria-pressed="${(p.sugPorPagina??null)===n}">${n??"Padrão"}</button>`).join("")}</div></div>
     <div class="cfgbox wide"><h3>Páginas que a IA analisa para você</h3><p class="meta2">Desmarque as que não quer ver em Sugeridos pela IA. Os relatórios continuam no seu jogo.</p>
@@ -2141,7 +2147,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-cfgsave]")){setCfg({contexto:document.getElementById("cfg-ctx").value});setHint("Contexto salvo. A IA usa nas próximas perguntas.");return}
   if(e.target.closest("[data-cfgreset]")){S.cfg=null;save();renderAll();renderCfg();setHint("Regras da empresa de volta ao padrão.");return}
   const pf=e.target.closest("[data-pref]");if(pf){const k=pf.dataset.pref,v=pf.dataset.v;setPref({[k]:k==="sugPorPagina"?(v?+v:null):v});return}
-  if(e.target.closest("[data-opencfg]")){CFGTAB="pessoal";setTab("config");renderCfg();return}
+  if(e.target.closest("[data-opencfg]")){document.getElementById("cfg").hidden=true;document.getElementById("cfgbtn").setAttribute("aria-expanded","false");CFGTAB="pessoal";setTab("config");renderCfg();return}
 });
 /* fase 3: pautas por diretor, semanas anteriores, encerramento */
 const DEMO_PAUTAS=[
