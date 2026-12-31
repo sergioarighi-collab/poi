@@ -22,6 +22,10 @@ Decisões tomadas com a diretoria do projeto:
 - **Fonte atrasada:** a plataforma avisa a área responsável e a reunião segue com o último dado, marcado como **desatualizado**. A situação de cada fonte aparece para todos ("Ver situação das fontes") e, completa, no admin em **Fontes do ERP**.
 - Quem conduz a reunião é **sempre o Rodrigo**.
 - Os diretores montam os próprios cards a partir do que a IA gera. Os cards vão à reunião **sem validação**.
+- **Versão enxuta (oficial desde 31/12).** O Planejamento é um roteiro de 3 passos com progresso: justificar o que a IA apontou, escolher os cards e ordenar a pauta. Relatórios completos, sua parte na pauta e suas perguntas ficam em "Mais do seu jogo".
+- **Um jeito de dizer "isto importa":** "Levar à reunião" antes, "Quero falar" durante. Saíram "Fixar no meu jogo", as marcas rápidas ✓ ? ! nos números, "Selecionar linhas", "Levar à Mesa" nas respostas da IA, a aposta na previsão, "Novos insights" e "Gravar a conversa".
+- **Nomes:** "Entrar na reunião", "Mostrar minha tela", "Abrir na TV".
+- **Ajustar a IA** fica no menu do perfil e num link junto das sugestões. O painel mostra primeiro o que a empresa definiu (só leitura) e depois o foco do diretor.
 - **Levar à reunião é um toque só**, com "Desfazer" logo em seguida. A observação ("por que levar") é opcional e se escreve depois, no próprio card da pauta.
 - **O Planejamento acompanha a pessoa, não o aparelho.** No protótipo, aberto pelo link do Claude, ele é salvo na conta e aparece no computador e no tablet. No produto, fica no servidor, ligado ao login de cada diretor.
 - Todo card traz a **tag da tabela** de onde vem o dado e abre aquela parte do relatório.

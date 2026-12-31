@@ -579,7 +579,6 @@ tr.hlrow td{background:color-mix(in srgb,var(--yellow) 45%,transparent)}
 @media (prefers-reduced-motion:no-preference){.drawer{animation:slide .22s ease-out}@keyframes slide{from{transform:translateX(24px);opacity:.6}to{transform:none;opacity:1}}}
 </style>
 
-<div class="versbar wrap" role="group" aria-label="Versão do protótipo"><span class="vl">Comparar versões</span><div class="seg"><button type="button" data-vers="atual">Atual</button><button type="button" data-vers="enxuta">Enxuta</button></div><button type="button" class="linkbtn" data-vers-info>O que muda na enxuta</button></div>
 <header class="bar">
   <div class="wrap">
     <span class="brand">POI</span>
@@ -1080,7 +1079,7 @@ const SEED={user:"Rodrigo",online:true,queue:[],scale:1,marked:{},edits:{},notes
     {id:"o4",k:"decisao",t:"Liberar os pedidos travados de Candelária FL10",who:"João",done:false,from:"Decidida na semana de 12 a 18",ind:"ped-FL10",base:{w:2}}]};
 let S; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 S=S&&S.outs?Object.assign(structuredClone(SEED),S):structuredClone(SEED);
-if(!USUARIOS.includes(S.user))S.user="Rodrigo";
+if(!USUARIOS.includes(S.user))S.user="Rodrigo";S.enx=!/[?&]completa\b/.test(location.search);
 let DEV;try{DEV=localStorage.getItem("mesa-poi-dev")||Math.random().toString(36).slice(2);localStorage.setItem("mesa-poi-dev",DEV)}catch(e){DEV="x"}
 let PESS_T=null,PESS_SUB=null;
 const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
