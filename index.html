@@ -482,6 +482,7 @@ tr.selrow td:first-child{box-shadow:inset 3px 0 0 var(--dark)}
 .fixas{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.86rem}.fixas li{display:flex;gap:8px;align-items:flex-start}.fixas svg{width:14px;height:14px;flex:none;margin-top:3px;color:var(--muted)}
 .cfgbox .lbl{display:block;font-size:.8rem;color:var(--muted);margin:10px 0 6px}
 .subnote{flex-basis:100%;margin:0;font-size:.85rem;color:var(--muted)}
+.pauta-aviso{align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
 .dirpauta{background:var(--surface);border-radius:26px;box-shadow:var(--shadow);padding:18px 20px;margin-bottom:14px}
 .dphead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;margin-bottom:10px}
 .dphead h3{margin:0;font-size:1.05rem;font-weight:500}
@@ -618,7 +619,7 @@ tr.hlrow td{background:color-mix(in srgb,var(--yellow) 45%,transparent)}
 
 <main class="wrap">
   <div class="subnav" id="reu-sub" hidden>
-    <div class="seg" role="group" aria-label="Partes da reunião"><button type="button" data-sub="semana" aria-pressed="true">Dados gerais</button><button type="button" data-sub="pautas" aria-pressed="false" data-dironly>Pautas dos diretores</button><button type="button" data-sub="anteriores" aria-pressed="false">Semanas anteriores</button><button type="button" data-sub="saidas" aria-pressed="false" data-dironly>Encerrar reunião <span class="n" id="n-saidas2" hidden></span></button></div>
+    <div class="seg" role="group" aria-label="Partes da reunião"><button type="button" data-sub="semana" aria-pressed="true">Dados gerais</button><button type="button" data-sub="pautas" aria-pressed="false" data-dironly>Pautas dos diretores <span class="n" id="n-pautas" hidden></span></button><button type="button" data-sub="anteriores" aria-pressed="false">Semanas anteriores</button><button type="button" data-sub="saidas" aria-pressed="false" data-dironly>Encerrar reunião <span class="n" id="n-saidas2" hidden></span></button></div>
     <button type="button" class="linkbtn" data-goto="relatorios">Relatório completo →</button>
   </div>
   <section data-pane="minha">
@@ -649,6 +650,7 @@ tr.hlrow td{background:color-mix(in srgb,var(--yellow) 45%,transparent)}
   </section>
 
   <section data-pane="semana" hidden>
+    <div id="pauta-aviso"></div>
     <div class="sechead"><h2>O que mudou na semana</h2><p>Toque num cartão para ver o detalhe, corrigir a frase ou comentar.</p><button type="button" class="jump" id="jump-mesa" hidden></button></div>
     <div class="bento" id="cards"></div>
     <p class="foot" id="hiddenrow"></p>
@@ -1395,7 +1397,11 @@ function pcardHTML(c,actions,opt){
     ${actions?`<div class="pcacts">${actions}</div>`:""}
   </article>`;
 }
-function justFormHTML(id){return`<form class="justform" data-justform="${esc(id)}"><label for="just-${esc(id)}">Por que levar este card? <span class="meta2">(opcional)</span></label><textarea id="just-${esc(id)}" rows="2" placeholder="Ex.: quero decidir se mantemos a meta de Igrejinha"></textarea><div class="pcacts"><button class="act on">Levar à reunião</button><button type="button" class="act" data-justcancel>Cancelar</button></div></form>`}
+function justFormHTML(id){return`<form class="justform" data-justform="${esc(id)}"><label for="just-${esc(id)}">Por que levar este card? <span class="meta2">(opcional). O card só entra na pauta quando você confirmar.</span></label><textarea id="just-${esc(id)}" rows="2" placeholder="Ex.: quero decidir se mantemos a meta de Igrejinha"></textarea><div class="pcacts"><button class="act on">Confirmar e levar</button><button type="button" class="act" data-justcancel>Cancelar</button></div></form>`}
+function renderPautaAviso(){const n=(meu().pauta||[]).filter(x=>x.card).length;
+  const b=document.getElementById("n-pautas");if(b){b.hidden=!n;b.textContent=n}
+  const el=document.getElementById("pauta-aviso");if(!el)return;
+  el.innerHTML=n&&ehDiretor()?`<div class="callout pauta-aviso"><span>Você levou ${n} card${n>1?"s":""} à reunião. ${n>1?"Eles ficam":"Ele fica"} em <b>Pautas dos diretores</b>, junto com os dos colegas, e não aqui em Dados gerais.</span><button type="button" class="act" data-sub-go="pautas">Ver minha pauta</button></div>`:""}
 let JUSTOPEN=null;
 function levarCard(c,just,origem){
   const m=mp();m.pauta.push({id:"p"+uid(),t:c.sentence,card:plain({...c,id:"pc"+uid()}),just:just||"",origem,ref:c.id,done:false});
@@ -1403,7 +1409,7 @@ function levarCard(c,just,origem){
   m.shared=true;
   if(origem==="montado")m.rasc=m.rasc.filter(r=>r.id!==c.id);if(origem==="montado-direto")origem="montado";
   m.pauta.at(-1).origem=origem;
-  save();syncPauta();JUSTOPEN=null;renderMine();renderOuts();setHint("Card levado à reunião: está na sua pauta e em Reunião › Pautas dos diretores.");
+  save();syncPauta();JUSTOPEN=null;renderMine();renderOuts();setHint("Card levado à reunião: está na sua pauta e em Reunião › Pautas dos diretores.");renderPautaAviso();
 }
 function renderPlan(){
   const el=document.getElementById("plan-cards");if(!el)return;
@@ -2303,7 +2309,7 @@ function applyScale(){
   document.querySelectorAll("[data-scale]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.scale===S.scale)));
 }
 const isEditing=()=>{const a=document.activeElement;return !!a&&(a.isContentEditable||a.tagName==="INPUT"||a.tagName==="TEXTAREA")&&!!a.closest("#drawer,#outs,#mine-pauta,#nvpop")};
-function renderAll(){
+function renderAll(){try{renderPautaAviso()}catch(e){}
   if(isEditing()){LIVE.dirty=true;renderLive();return}
   LIVE.dirty=false;if(NVP)renderNV();renderTV();renderPub();renderPresenting();renderCards();renderRel();renderExtras();renderOuts();renderAtaBanner();renderMine();renderDrawer();renderLive();renderNet();applyScale();if(TAB==="config")renderCfg();
 }
@@ -2567,7 +2573,7 @@ function admClick(e){
 }
 document.querySelector('[data-pane="minha"]').addEventListener("click",admClick);
 document.querySelector('[data-pane="config"]').addEventListener("click",admClick);
-document.addEventListener("click",e=>{if(e.target.closest("[data-fontes]")){OPEN="__fontes";renderDrawer();return}if(e.target.closest("[data-fclose]")){closeCard()}});
+document.addEventListener("click",e=>{const sg=e.target.closest("[data-sub-go]");if(sg){document.querySelector(`#reu-sub [data-sub="${sg.dataset.subGo}"]`)?.click();return}if(e.target.closest("[data-fontes]")){OPEN="__fontes";renderDrawer();return}if(e.target.closest("[data-fclose]")){closeCard()}});
 document.getElementById("drawer").addEventListener("click",e=>{const v=e.target.closest("[data-vis]");if(!v)return;NOTEVIS=v.dataset.vis;const inp=document.getElementById("note-in"),keep=inp?.value||"";renderDrawer();const n=document.getElementById("note-in");if(n){n.value=keep;n.focus()}});
 document.getElementById("pres-toggle").addEventListener("click",()=>{S.presenting=!S.presenting;save();renderAll();setHint(S.presenting?"Sua tela está na Mesa: anotações pessoais e o Meu jogo estão ocultos.":"Você saiu da Mesa. Sua tela voltou a ser só sua.")});
 document.getElementById("pres-off").addEventListener("click",()=>{S.presenting=false;save();renderAll();setHint("Você saiu da Mesa. Sua tela voltou a ser só sua.")});
