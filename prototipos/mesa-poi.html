@@ -445,6 +445,19 @@ table.rt{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeri
 .cesta{display:grid;gap:6px;margin:8px 0}
 .cn{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:.88rem}
 .cestabtn{width:100%;margin:8px 0 4px}
+.versbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px;font-size:.8rem}.versbar .vl{color:var(--muted)}.versbar .seg button{padding:5px 14px;font-size:.8rem}
+.enx-on{display:none!important}body.enx .enx-on{display:block!important}body.enx .enx-off{display:none!important}
+body.enx [data-act="pin"],body.enx #nvpop .marks,body.enx #discover,body.enx #rec,body.enx .levarx,body.enx [data-selon],body.enx [data-mmodo="tabela"],body.enx [data-cfgtab="pessoal"],body.enx [data-opencfg],body.enx .dblock.aposta{display:none!important}
+body.enx #mine-stats,body.enx #jogo-strip,body.enx #mine-cards,body.enx [data-pane="minha"]>.sechead[data-normal]:not(.enx-off),body.enx #perg-wrap{display:none!important}
+body.enx.enxmaison #jogo-strip,body.enx.enxmaison #perg-wrap{display:block!important}body.enx.enxmaison #mine-cards{display:grid!important}body.enx.enxmaison [data-pane="minha"]>.sechead[data-normal]:not(.enx-off){display:flex!important}
+.enxsteps{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px 18px;margin:0 0 22px}
+.enxsteps .esh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.enxsteps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.estep{width:100%;display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--solid);border:1px solid var(--line);border-radius:16px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer}
+.estep .en{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:var(--on-yellow);font-size:.85rem}
+.estep.ok .en{background:var(--track);color:var(--ok)}.estep .en svg{width:14px;height:14px}.estep small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.enxmais{width:100%;margin:22px 0 6px;background:none;border:1px dashed var(--line);border-radius:16px;padding:12px;font:inherit;font-size:.88rem;color:var(--muted);cursor:pointer}
+@media (max-width:700px){.enxsteps ol{grid-template-columns:1fr}}
 .cn.usado{background:var(--track);border-color:transparent}.cn.usado>span{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}.cn.usado svg{width:14px;height:14px;color:var(--ok)}.cn.usado small{flex-basis:100%;color:var(--muted);font-size:.76rem}
 .cusadosh{margin:16px 0 4px;font-size:.84rem;font-weight:500}
 .toast{align-self:center;display:flex;gap:8px;align-items:center;background:var(--dark);color:var(--on-dark);border-radius:999px;padding:10px 18px;font-size:.9rem;box-shadow:0 8px 24px rgba(0,0,0,.18)}
@@ -565,6 +578,7 @@ tr.hlrow td{background:color-mix(in srgb,var(--yellow) 45%,transparent)}
 @media (prefers-reduced-motion:no-preference){.drawer{animation:slide .22s ease-out}@keyframes slide{from{transform:translateX(24px);opacity:.6}to{transform:none;opacity:1}}}
 </style>
 
+<div class="versbar wrap" role="group" aria-label="Versão do protótipo"><span class="vl">Comparar versões</span><div class="seg"><button type="button" data-vers="atual">Atual</button><button type="button" data-vers="enxuta">Enxuta</button></div><button type="button" class="linkbtn" data-vers-info>O que muda na enxuta</button></div>
 <header class="bar">
   <div class="wrap">
     <span class="brand">POI</span>
@@ -630,6 +644,7 @@ tr.hlrow td{background:color-mix(in srgb,var(--yellow) 45%,transparent)}
       <div class="stats" id="mine-stats"></div>
     </div>
     <div class="cols two" id="edicao" hidden></div>
+    <div class="enxsteps enx-on" id="enx-steps"></div>
     <div class="jogostrip" id="jogo-strip"></div>
     <div id="plan-just" data-normal></div>
     <div class="sechead" data-normal><h2>Sua parte na pauta</h2><p>O que você apresenta e o que só você recebe. “Quero falar”, no canto do card, avisa a mesa que você quer discutir aquele card na reunião, e ele entra na ata. Não é favorito: para guardar só para você, abra o card e use “Fixar no meu jogo”.</p></div>
@@ -639,6 +654,7 @@ tr.hlrow td{background:color-mix(in srgb,var(--yellow) 45%,transparent)}
       <div class="col" id="mine-pauta"></div>
       <div class="col" id="mine-pend"></div>
     </div>
+    <button type="button" class="enxmais enx-on" id="enx-mais" aria-expanded="false">Mais do seu jogo: relatórios completos, sua parte na pauta e suas perguntas</button>
     <div id="perg-wrap" class="gapblock">
       <div class="sechead"><div><h2>Minhas perguntas</h2><p>Só você vê o que pergunta à IA. Toque em “Levar à Mesa” para mostrar a todos.</p></div>
         <button type="button" class="ghost" id="discover">
@@ -646,8 +662,8 @@ tr.hlrow td{background:color-mix(in srgb,var(--yellow) 45%,transparent)}
           A IA procura novos insights</button></div>
       <div class="bento two" id="answers" aria-live="polite"></div>
     </div>
-    <div class="sechead gap" data-normal><h2>Fixados por você</h2><p>Abra qualquer cartão e toque em “Fixar no meu jogo”.</p></div>
-    <div class="bento" id="mine-pins" data-normal></div>
+    <div class="sechead gap enx-off" data-normal><h2>Fixados por você</h2><p>Abra qualquer cartão e toque em “Fixar no meu jogo”.</p></div>
+    <div class="bento enx-off" id="mine-pins" data-normal></div>
     <p class="foot">Este é o seu planejamento da semana: o seu jogo em versão digital, a sua pauta e as suas perguntas. Só você vê esta página. No protótipo ela fica neste aparelho, separada por papel; na versão final, acompanha o seu login em qualquer aparelho.</p>
   </section>
 
@@ -1212,7 +1228,7 @@ function sugestoesVenda(){
 DETALHES.proximas=()=>{const p=projecao();return[
   {t:"Como calculamos",note:"Ritmo por dia útil do mês até agora, aplicado aos dias úteis que faltam. A faixa vem do erro das semanas passadas.",rows:[["Realizado até o dia 25","R$ "+mi(p.real)+" mi"],["Ritmo por dia útil","R$ "+mi(p.ritmo)+" mi/dia"],["Dias úteis que faltam",String(p.duR)],["Faixa","−15% a +12% sobre o ritmo"],["Acerto recente",`${ACERTO.dentro} de ${ACERTO.total} semanas dentro da faixa`,"ok"]]},
   {t:"Sugestões de venda para as próximas semanas",note:"Sugestões para a mesa discutir, não decisões.",rows:sugestoesVenda()}]};
-function apostaHTML(){const v=S.apostas?.[S.user];return`<div class="dblock"><h4>Sua aposta para 26–31</h4><p class="meta2">Registre quanto você acha que entra. Na semana que vem, a mesa compara a sua aposta, a previsão e o realizado.</p>
+function apostaHTML(){const v=S.apostas?.[S.user];return`<div class="dblock aposta"><h4>Sua aposta para 26–31</h4><p class="meta2">Registre quanto você acha que entra. Na semana que vem, a mesa compara a sua aposta, a previsão e o realizado.</p>
   <div class="add"><input type="text" inputmode="decimal" id="aposta-in" placeholder="R$ mi, por exemplo 70,5" value="${v!=null?esc(nf(v,1)):""}"><button type="button" data-aposta aria-label="Registrar aposta">+</button></div>${v!=null?`<p class="meta2">Sua aposta: R$ ${esc(nf(v,1))} mi · a previsão: R$ ${mi(projecao().lo)}–${mi(projecao().hi)} mi.</p>`:""}</div>`}
 
 /* ---------- relatórios em tabela ---------- */
@@ -1428,6 +1444,19 @@ function levarCard(c,just,origem){
   m.pauta.at(-1).origem=origem;
   save();syncPauta();JUSTOPEN=null;renderMine();renderOuts();renderPautaAviso();const pid=m.pauta.at(-1).id;document.getElementById("hint").innerHTML=`Card levado à reunião: está na sua pauta e em Reunião › Pautas dos diretores. <button type="button" class="linkbtn" data-desfazer="${esc(pid)}">Desfazer</button>`;
 }
+function renderEnx(){document.body.classList.toggle("enx",!!S.enx);
+  document.querySelectorAll("[data-vers]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.vers==="enxuta")===!!S.enx)));
+  const tv=document.getElementById("tvbtn");if(tv)tv.textContent=S.enx?"Abrir na TV":"Abrir a Mesa na TV";
+  const lb=document.getElementById("livebtn");if(lb&&!live())lb.textContent=S.enx?"Entrar na reunião":"Reunião ao vivo";const pt=document.getElementById("pres-toggle");if(pt&&pt.getAttribute("aria-pressed")!=="true")pt.textContent=S.enx?"Mostrar minha tela":"Levar minha tela à Mesa";
+  const el=document.getElementById("enx-steps");if(!el)return;if(!S.enx||!ehDiretor()||arquivo()){el.innerHTML="";return}
+  const m=mp(),fl=computeFlags().filter(f=>f.tipo==="negocio"),jok=fl.filter(f=>flagState(f.id).status==="justificado").length,
+    all=sugestoes(),falta=all.filter(s=>!m.sug[s.id]).length,np=(m.pauta||[]).length;
+  const st=[{n:1,t:"Justificar o que a IA apontou",d:fl.length?`${jok} de ${fl.length} justificado${fl.length>1?"s":""}`:"Nada a justificar",ok:jok>=fl.length,go:"plan-just"},
+    {n:2,t:"Escolher os cards",d:falta?`${falta} sugest${falta>1?"ões":"ão"} para decidir`:"Todas decididas",ok:!falta,go:"plan-cards"},
+    {n:3,t:"Ordenar sua pauta",d:np?`${np} card${np>1?"s":""} na pauta`:"Nenhum card ainda",ok:np>0,go:"mine-pauta"}];
+  const feitos=st.filter(x=>x.ok).length;
+  el.innerHTML=`<div class="esh"><b>Preparar a reunião</b><span class="meta2">${feitos===3?"Pronto. Sua pauta já aparece para a mesa.":`${feitos} de 3 passos`}</span></div>
+  <ol>${st.map(x=>`<li><button type="button" class="estep${x.ok?" ok":""}" data-enxgo="${x.go}"><span class="en">${x.ok?IC.check:x.n}</span><span><b>${x.t}</b><small>${x.d}</small></span></button></li>`).join("")}</ol>`}
 function renderPlan(){
   const el=document.getElementById("plan-cards");if(!el)return;
   if(!ehDiretor()){el.innerHTML="";document.getElementById("plan-just").innerHTML="";return}
@@ -1823,7 +1852,7 @@ function tileHTML(c,x){
     <div class="tfoot">
       ${(c.chips||[]).slice(0,2).map(([t,k])=>`<span class="chip ${esc(k)}">${esc(t)}</span>`).join("")}
       <span class="spacer"></span>
-      ${isPriv(x)?`<button type="button" class="act" data-paraplan="${esc(id)}">Usar na pauta</button><button type="button" class="act levarx" data-levarx>Levar à Mesa</button>`:""}
+      ${isPriv(x)?`<button type="button" class="act" data-paraplan="${esc(id)}">${S.enx?"Levar à reunião":"Usar na pauta"}</button><button type="button" class="act levarx" data-levarx>Levar à Mesa</button>`:""}
       ${ns.length?`<span class="count">${IC.chat}${ns.length}</span>`:""}
       <button type="button" data-act="mark" aria-pressed="${mine}" aria-label="${mine?"Desmarcar: não quero mais falar deste cartão":"Marcar: quero falar deste cartão na reunião"}" title="${mine?"Você marcou este cartão para a conversa. Toque para desmarcar.":"Marcar para a conversa: todos veem quem marcou e o cartão entra na ata."}" class="round falar">${IC.mark}<span>${mine?"Vou falar":"Quero falar"}</span></button>
     </div>
@@ -1987,7 +2016,7 @@ function renderJogoStrip(){
     <div class="jschips">${ok.length?ok.map(([k,l])=>`<button type="button" class="jschip" data-openrel="${k}">${IC.table}${esc(l)}</button>`).join(""):`<span class="meta2">Nenhum relatório no seu jogo nesta semana.</span>`}</div>`;
 }
 function renderMine(){
-  renderJogoStrip();renderPlan();
+  renderJogoStrip();renderPlan();try{renderEnx()}catch(e){}
   const isCtrl=false;
   document.querySelectorAll('[data-pane="minha"] [data-normal]').forEach(el=>el.hidden=isCtrl);
   const ed=document.getElementById("edicao");ed.hidden=!isCtrl;
@@ -2276,6 +2305,14 @@ function renderDrawer(){
   const d=document.getElementById("drawer"),sc=document.getElementById("scrim");
   if(OPEN==="__busca"){BUSCA_LISTA=null;d.innerHTML=buscaHTML();d.hidden=false;sc.hidden=false;return}
   if(OPEN==="__montar"){d.innerHTML=montarHTML();d.hidden=false;sc.hidden=false;return}
+  if(OPEN==="__vers"){d.innerHTML=`<div style="display:contents"><div class="thead"><span class="kicker">Comparar versões</span><button type="button" class="round" data-fclose aria-label="Fechar">${IC.close}</button></div>
+    <h3>O que muda na versão enxuta</h3><p class="meta2">É uma proposta para comparar. Nada foi apagado: volte para “Atual” quando quiser.</p>
+    <div class="dblock"><h4>Planejamento vira um roteiro de 3 passos</h4><p>Justificar o que a IA apontou, escolher os cards e ordenar a pauta, com o progresso no topo. Relatórios completos, sua parte na pauta e suas perguntas ficam recolhidos em “Mais do seu jogo”.</p></div>
+    <div class="dblock"><h4>Um jeito de dizer “isto importa”</h4><p>Antes da reunião: “Levar à reunião”. Durante: “Quero falar”. Saem “Fixar no meu jogo” e os Fixados. Nas respostas da IA, “Usar na pauta” vira “Levar à reunião” e sai “Levar à Mesa”.</p></div>
+    <div class="dblock"><h4>Menos portas para criar card</h4><p>O Montar card fica com duas fontes: conversando com a IA e escolhendo números. Sai “Selecionar linhas”.</p></div>
+    <div class="dblock"><h4>Anotação num nível só</h4><p>Saem as marcas rápidas ✓ ? ! nos números. Fica a nota (“Só eu” ou “Mesa”).</p></div>
+    <div class="dblock"><h4>Nomes mais claros</h4><p>“Reunião ao vivo” → “Entrar na reunião”. “Levar minha tela à Mesa” → “Mostrar minha tela”. “Abrir a Mesa na TV” → “Abrir na TV”.</p></div>
+    <div class="dblock"><h4>Escondidos até ser preciso</h4><p>Aposta na previsão, “A IA procura novos insights”, “Gravar a conversa” e as preferências pessoais da IA.</p></div></div>`;d.hidden=false;sc.hidden=false;return}
   if(OPEN==="__fontes"){d.innerHTML=fontesHTML(false);d.hidden=false;sc.hidden=false;return}
   if(String(OPEN).startsWith("__ata")){const a=OPEN==="__ata"?ataAtual():ataDaSemana(+OPEN.slice(6));if(a){d.innerHTML=ataHTML(a);d.hidden=false;sc.hidden=false;return}OPEN=null}
   const x=OPEN&&extras().find(e=>e.card?.id===OPEN);const c=OPEN&&findCard(OPEN);
@@ -2286,7 +2323,7 @@ function openCard(id){OPEN=id;renderDrawer()}
 function closeCard(){OPEN=null;renderDrawer();if(LIVE.dirty)renderAll()}
 function renderLive(){
   const b=document.getElementById("livebtn");
-  b.textContent=live()?"Sair da reunião":"Reunião ao vivo";b.classList.toggle("on",live());
+  b.textContent=live()?"Sair da reunião":S.enx?"Entrar na reunião":"Reunião ao vivo";b.classList.toggle("on",live());
   const bar=document.getElementById("livebar");bar.hidden=!live();
   if(!live())return;
   const seen=new Map();
@@ -2321,7 +2358,7 @@ function renderPresenting(){
   document.querySelector('[data-tab="minha"]').hidden=on;
   if(on&&TAB==="minha")setTab("semana");
   document.getElementById("presbar").hidden=!on;
-  const b=document.getElementById("pres-toggle");b.setAttribute("aria-pressed",String(on));b.textContent=on?"Sua tela está na Mesa":"Levar minha tela à Mesa";
+  const b=document.getElementById("pres-toggle");b.setAttribute("aria-pressed",String(on));b.textContent=on?(S.enx?"Mostrando sua tela":"Sua tela está na Mesa"):(S.enx?"Mostrar minha tela":"Levar minha tela à Mesa");
 }
 function renderNet(){
   document.querySelectorAll("[data-peca]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.peca==="1")===pecaRecebida("caixa"))));
@@ -2336,7 +2373,7 @@ function applyScale(){
   document.querySelectorAll("[data-scale]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.scale===S.scale)));
 }
 const isEditing=()=>{const a=document.activeElement;return !!a&&(a.isContentEditable||a.tagName==="INPUT"||a.tagName==="TEXTAREA")&&!!a.closest("#drawer,#outs,#mine-pauta,#nvpop")};
-function renderAll(){try{renderPautaAviso();renderCesta()}catch(e){}
+function renderAll(){try{renderPautaAviso();renderCesta();renderEnx()}catch(e){}
   if(isEditing()){LIVE.dirty=true;renderLive();return}
   LIVE.dirty=false;if(NVP)renderNV();renderTV();renderPub();renderPresenting();renderCards();renderRel();renderExtras();renderOuts();renderAtaBanner();renderMine();renderDrawer();renderLive();renderNet();applyScale();if(TAB==="config")renderCfg();
 }
@@ -2600,7 +2637,11 @@ function admClick(e){
 }
 document.querySelector('[data-pane="minha"]').addEventListener("click",admClick);
 document.querySelector('[data-pane="config"]').addEventListener("click",admClick);
-document.addEventListener("click",e=>{if(e.target.closest("[data-cestaopen]")){abrirMontar({modo:"numeros"});return}if(e.target.closest("[data-cestaclear]")){mp().cesta=[];save();renderCesta();renderDrawer();setHint("Números guardados apagados.");return}const dz=e.target.closest("[data-desfazer]");if(dz){tirarDaPauta(dz.dataset.desfazer,true);return}const sg=e.target.closest("[data-sub-go]");if(sg){document.querySelector(`#reu-sub [data-sub="${sg.dataset.subGo}"]`)?.click();return}if(e.target.closest("[data-fontes]")){OPEN="__fontes";renderDrawer();return}if(e.target.closest("[data-fclose]")){closeCard()}});
+document.addEventListener("click",e=>{const vb=e.target.closest("[data-vers]");if(vb){S.enx=vb.dataset.vers==="enxuta";document.body.classList.remove("enxmaison");saveLocal();renderAll();setHint(S.enx?"Versão enxuta: menos botões, um caminho por tarefa.":"Versão atual: todas as funções.");return}
+  if(e.target.closest("[data-vers-info]")){OPEN="__vers";renderDrawer();return}
+  const eg=e.target.closest("[data-enxgo]");if(eg){document.getElementById(eg.dataset.enxgo)?.scrollIntoView({behavior:"smooth",block:"start"});return}
+  const em=e.target.closest("#enx-mais");if(em){const on=document.body.classList.toggle("enxmaison");em.setAttribute("aria-expanded",String(on));em.textContent=on?"Esconder o resto do seu jogo":"Mais do seu jogo: relatórios completos, sua parte na pauta e suas perguntas";return}
+  if(e.target.closest("[data-cestaopen]")){abrirMontar({modo:"numeros"});return}if(e.target.closest("[data-cestaclear]")){mp().cesta=[];save();renderCesta();renderDrawer();setHint("Números guardados apagados.");return}const dz=e.target.closest("[data-desfazer]");if(dz){tirarDaPauta(dz.dataset.desfazer,true);return}const sg=e.target.closest("[data-sub-go]");if(sg){document.querySelector(`#reu-sub [data-sub="${sg.dataset.subGo}"]`)?.click();return}if(e.target.closest("[data-fontes]")){OPEN="__fontes";renderDrawer();return}if(e.target.closest("[data-fclose]")){closeCard()}});
 document.getElementById("drawer").addEventListener("click",e=>{const v=e.target.closest("[data-vis]");if(!v)return;NOTEVIS=v.dataset.vis;const inp=document.getElementById("note-in"),keep=inp?.value||"";renderDrawer();const n=document.getElementById("note-in");if(n){n.value=keep;n.focus()}});
 document.getElementById("pres-toggle").addEventListener("click",()=>{S.presenting=!S.presenting;save();renderAll();setHint(S.presenting?"Sua tela está na Mesa: anotações pessoais e o Meu jogo estão ocultos.":"Você saiu da Mesa. Sua tela voltou a ser só sua.")});
 document.getElementById("pres-off").addEventListener("click",()=>{S.presenting=false;save();renderAll();setHint("Você saiu da Mesa. Sua tela voltou a ser só sua.")});
